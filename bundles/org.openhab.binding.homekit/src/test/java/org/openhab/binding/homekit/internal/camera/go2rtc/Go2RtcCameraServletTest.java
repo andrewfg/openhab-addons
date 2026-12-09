@@ -191,7 +191,7 @@ class Go2RtcCameraServletTest {
     }
 
     @Test
-    void neverPolicyRefusesWithoutCredentialPrompt() throws Exception {
+    void neverPolicyServesWithoutCredentialPrompt() throws Exception {
         AuthFilter filter = mock(AuthFilter.class);
         Go2RtcCameraServlet servlet = servlet();
         servlet.setAuthFilter(filter);
@@ -199,15 +199,14 @@ class Go2RtcCameraServletTest {
         servlet.addProvider("55bcd1cd8b1e", provider);
 
         doReturn(null).when(filter).getSecurityContext(any(HttpServletRequest.class), eq(false));
-        Captured denied = get(servlet, null, "/homekit/camera/55bcd1cd8b1e");
-        assertEquals(HttpServletResponse.SC_FORBIDDEN, denied.status);
-        verify(denied.response, never()).setHeader(eq("WWW-Authenticate"), any());
-        assertNotReached(provider);
+        Captured served = get(servlet, null, "/homekit/camera/55bcd1cd8b1e");
+        assertEquals(HttpServletResponse.SC_OK, served.status);
+        verify(served.response, never()).setHeader(eq("WWW-Authenticate"), any());
+        verify(provider).openBrowserStream();
 
         doReturn(new AnonymousUserSecurityContext()).when(filter).getSecurityContext(any(HttpServletRequest.class),
                 eq(false));
         assertEquals(HttpServletResponse.SC_OK, get(servlet, null, "/homekit/camera/55bcd1cd8b1e").status);
-        verify(provider).openBrowserStream();
     }
 
     @Test

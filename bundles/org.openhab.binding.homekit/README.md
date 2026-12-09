@@ -195,7 +195,7 @@ The **Talk** button sends your browser microphone to the camera speaker.
   Set the Camera URL channel's `requiresCredentials` parameter to choose how the viewer asks for an openHAB login:
   - `default` (the default) follows API Security. With **Implicit User Role** enabled, no login is required. Otherwise, the browser asks for openHAB credentials.
   - `always` requires an openHAB login even when API Security allows anonymous access.
-  - `never` never asks for a login. A request that API Security refuses gets an HTTP 403 response instead.
+  - `never` serves the page without a login, even when API Security refuses anonymous access. Credentials are still accepted if sent.
 
   When a login is required, the browser asks for openHAB credentials (HTTP Basic authentication), and only over HTTPS.
   Enter an openHAB API token as the username and leave the password empty. Username and password login requires **Allow Basic Authentication** in **Settings > API Security**.

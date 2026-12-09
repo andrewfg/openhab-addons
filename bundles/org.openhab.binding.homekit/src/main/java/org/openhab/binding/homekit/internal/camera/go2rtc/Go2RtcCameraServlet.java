@@ -83,7 +83,7 @@ public class Go2RtcCameraServlet extends HttpServlet {
             DEFAULT,
             /** Always require a logged-in user, even when API Security allows anonymous access. */
             ALWAYS,
-            /** Never prompt for credentials; requests that API Security refuses are answered with HTTP 403. */
+            /** Serve the page without credentials, even when API Security refuses anonymous access. */
             NEVER
         }
 
@@ -441,8 +441,8 @@ public class Go2RtcCameraServlet extends HttpServlet {
      * camera policy is {@link BrowserStreamProvider.CredentialsPolicy#ALWAYS}, in which case an anonymous context is
      * refused. A browser answers the Basic challenge with its own login dialog; an API token entered as the user name
      * with an empty password is also accepted, see {@link AuthFilter}. Credentials are challenged for and accepted only
-     * over HTTPS. Under {@link BrowserStreamProvider.CredentialsPolicy#NEVER} a refused request gets HTTP 403 instead of
-     * a challenge. The request is refused if the authentication service is unavailable.
+     * over HTTPS. Under {@link BrowserStreamProvider.CredentialsPolicy#NEVER} the request is always allowed and never
+     * challenged. The request is refused if the authentication service is unavailable.
      *
      * @return true if the request may proceed; otherwise the response has been completed
      */
@@ -486,9 +486,7 @@ public class Go2RtcCameraServlet extends HttpServlet {
             return true;
         }
         if (policy == BrowserStreamProvider.CredentialsPolicy.NEVER) {
-            reject(response, HttpServletResponse.SC_FORBIDDEN);
-            logger.debug("authorized() access refused without credential prompt");
-            return false;
+            return true;
         }
         if (!secure) {
             return rejectInsecure(response, "HTTPS required before challenging for credentials");
