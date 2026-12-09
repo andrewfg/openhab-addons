@@ -2015,10 +2015,18 @@ public class HomekitAccessoryHandler extends HomekitBaseAccessoryHandler
     }
 
     @Override
-    public boolean requiresCredentials() {
+    public CredentialsPolicy credentialsPolicy() {
         Channel channel = thing.getChannel(CHANNEL_CAMERA_URL);
-        return channel != null && Boolean.TRUE.equals(
-                ConfigParser.valueAs(channel.getConfiguration().get(CONFIG_REQUIRES_CREDENTIALS), Boolean.class));
+        @Nullable
+        String option = channel == null ? null
+                : ConfigParser.valueAs(channel.getConfiguration().get(CONFIG_REQUIRES_CREDENTIALS), String.class);
+        if ("always".equals(option)) {
+            return CredentialsPolicy.ALWAYS;
+        }
+        if ("never".equals(option)) {
+            return CredentialsPolicy.NEVER;
+        }
+        return CredentialsPolicy.DEFAULT;
     }
 
     @Override

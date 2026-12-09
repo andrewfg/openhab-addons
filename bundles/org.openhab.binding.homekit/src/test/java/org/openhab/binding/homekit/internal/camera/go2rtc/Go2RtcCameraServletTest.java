@@ -28,6 +28,7 @@ import java.util.List;
 import org.eclipse.jdt.annotation.Nullable;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
+import org.openhab.binding.homekit.internal.camera.go2rtc.Go2RtcCameraServlet.BrowserStreamProvider.CredentialsPolicy;
 import org.openhab.core.auth.AuthenticationException;
 import org.openhab.core.io.rest.auth.AnonymousUserSecurityContext;
 import org.openhab.core.io.rest.auth.AuthFilter;
@@ -190,6 +191,26 @@ class Go2RtcCameraServletTest {
     }
 
     @Test
+    void neverPolicyRefusesWithoutCredentialPrompt() throws Exception {
+        AuthFilter filter = mock(AuthFilter.class);
+        Go2RtcCameraServlet servlet = servlet();
+        servlet.setAuthFilter(filter);
+        Go2RtcCameraServlet.BrowserStreamProvider provider = mockProvider(CredentialsPolicy.NEVER);
+        servlet.addProvider("55bcd1cd8b1e", provider);
+
+        doReturn(null).when(filter).getSecurityContext(any(HttpServletRequest.class), eq(false));
+        Captured denied = get(servlet, null, "/homekit/camera/55bcd1cd8b1e");
+        assertEquals(HttpServletResponse.SC_FORBIDDEN, denied.status);
+        verify(denied.response, never()).setHeader(eq("WWW-Authenticate"), any());
+        assertNotReached(provider);
+
+        doReturn(new AnonymousUserSecurityContext()).when(filter).getSecurityContext(any(HttpServletRequest.class),
+                eq(false));
+        assertEquals(HttpServletResponse.SC_OK, get(servlet, null, "/homekit/camera/55bcd1cd8b1e").status);
+        verify(provider).openBrowserStream();
+    }
+
+    @Test
     void credentialsAreAcceptedOnlyOverHttps() throws Exception {
         AuthFilter filter = mock(AuthFilter.class);
         doReturn(new AnonymousUserSecurityContext()).when(filter).getSecurityContext(any(HttpServletRequest.class),
@@ -254,10 +275,15 @@ class Go2RtcCameraServletTest {
         return mockProvider(true);
     }
 
-    private static Go2RtcCameraServlet.BrowserStreamProvider mockProvider(boolean requiresCredentials)
+    private static Go2RtcCameraServlet.BrowserStreamProvider mockProvider(boolean requiresLogin)
+            throws InterruptedException, IOException {
+        return mockProvider(requiresLogin ? CredentialsPolicy.ALWAYS : CredentialsPolicy.DEFAULT);
+    }
+
+    private static Go2RtcCameraServlet.BrowserStreamProvider mockProvider(CredentialsPolicy policy)
             throws InterruptedException, IOException {
         Go2RtcCameraServlet.BrowserStreamProvider provider = mock(Go2RtcCameraServlet.BrowserStreamProvider.class);
-        when(provider.requiresCredentials()).thenReturn(requiresCredentials);
+        when(provider.credentialsPolicy()).thenReturn(policy);
         doReturn(true).when(provider).openBrowserStream();
         doReturn("video-answer").when(provider).answerBrowserOffer(any());
         doReturn("talk-answer").when(provider).answerBrowserTalkOffer(any());

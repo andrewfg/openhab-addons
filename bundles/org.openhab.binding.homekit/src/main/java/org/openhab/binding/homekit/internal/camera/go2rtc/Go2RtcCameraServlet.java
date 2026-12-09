@@ -76,12 +76,22 @@ public class Go2RtcCameraServlet extends HttpServlet {
     public interface BrowserStreamProvider {
 
         /**
-         * Whether this camera requires a logged-in user even when API Security allows anonymous access.
-         * {@code false}, including an unset value, inherits that policy, so Implicit User Role and Trusted Networks
-         * apply.
+         * How the viewer of this camera asks for openHAB credentials.
          */
-        default boolean requiresCredentials() {
-            return false;
+        enum CredentialsPolicy {
+            /** Follow API Security: Implicit User Role and Trusted Networks grant anonymous access. */
+            DEFAULT,
+            /** Always require a logged-in user, even when API Security allows anonymous access. */
+            ALWAYS,
+            /** Never prompt for credentials; requests that API Security refuses are answered with HTTP 403. */
+            NEVER
+        }
+
+        /**
+         * The credentials policy of this camera.
+         */
+        default CredentialsPolicy credentialsPolicy() {
+            return CredentialsPolicy.DEFAULT;
         }
 
         /**
@@ -428,10 +438,11 @@ public class Go2RtcCameraServlet extends HttpServlet {
 
     /**
      * Applies openHAB API Security to the request. Implicit User Role and Trusted Networks are accepted unless the
-     * camera requires a login, in which case an anonymous context is refused. A browser answers the Basic challenge
-     * with its own login dialog; an API token entered as the user name with an empty password is also accepted, see
-     * {@link AuthFilter}. Credentials are challenged for and accepted only over HTTPS. The request is refused if the
-     * authentication service is unavailable.
+     * camera policy is {@link BrowserStreamProvider.CredentialsPolicy#ALWAYS}, in which case an anonymous context is
+     * refused. A browser answers the Basic challenge with its own login dialog; an API token entered as the user name
+     * with an empty password is also accepted, see {@link AuthFilter}. Credentials are challenged for and accepted only
+     * over HTTPS. Under {@link BrowserStreamProvider.CredentialsPolicy#NEVER} a refused request gets HTTP 403 instead of
+     * a challenge. The request is refused if the authentication service is unavailable.
      *
      * @return true if the request may proceed; otherwise the response has been completed
      */
@@ -449,8 +460,10 @@ public class Go2RtcCameraServlet extends HttpServlet {
         if (!secure && presentedCredentials) {
             return rejectInsecure(response, "refusing credentials on an insecure connection");
         }
+        BrowserStreamProvider.CredentialsPolicy policy = provider.credentialsPolicy();
+        boolean requireLogin = policy == BrowserStreamProvider.CredentialsPolicy.ALWAYS;
         String client = request.getRemoteAddr();
-        if ((provider.requiresCredentials() || presentedCredentials) && loginFailureCoolingDown(client)) {
+        if ((requireLogin || presentedCredentials) && loginFailureCoolingDown(client)) {
             reject(response, 429); // Too Many Requests
             return false;
         }
@@ -465,12 +478,17 @@ public class Go2RtcCameraServlet extends HttpServlet {
         if (failed) {
             recordLoginFailure(client);
         }
-        if (accessGranted(context, provider.requiresCredentials())) {
+        if (accessGranted(context, requireLogin)) {
             // A real user context was built from credentials, so accept it only over HTTPS.
             if (!secure && !(context instanceof AnonymousUserSecurityContext)) {
                 return rejectInsecure(response, "refusing an authenticated session on an insecure connection");
             }
             return true;
+        }
+        if (policy == BrowserStreamProvider.CredentialsPolicy.NEVER) {
+            reject(response, HttpServletResponse.SC_FORBIDDEN);
+            logger.debug("authorized() access refused without credential prompt");
+            return false;
         }
         if (!secure) {
             return rejectInsecure(response, "HTTPS required before challenging for credentials");
