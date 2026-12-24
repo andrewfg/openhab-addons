@@ -92,6 +92,7 @@ import org.slf4j.LoggerFactory;
  *
  * @author Andrew Fiddian-Green - Initial contribution.
  * @author Arne Seime - Recognise the bridge's own software update when it closes the connection
+ * @author Andrew Fiddian-Green - Restore update state when an install request fails
  */
 @NonNullByDefault
 public class Clip2BridgeHandler extends BaseBridgeHandler {
@@ -385,12 +386,6 @@ public class Clip2BridgeHandler extends BaseBridgeHandler {
     }
 
     /**
-     * Get the Clip2Bridge connection and throw an exception if it is null.
-     *
-     * @return the Clip2Bridge.
-     * @throws AssetNotLoadedException if the Clip2Bridge is null.
-     */
-    /**
      * Use the given Clip2Bridge instead of creating one from the configuration. Only for tests.
      */
     void setClip2Bridge(Clip2Bridge clip2Bridge) {
@@ -398,6 +393,12 @@ public class Clip2BridgeHandler extends BaseBridgeHandler {
         assetsLoaded = true;
     }
 
+    /**
+     * Get the Clip2Bridge connection and throw an exception if it is null.
+     *
+     * @return the Clip2Bridge.
+     * @throws AssetNotLoadedException if the Clip2Bridge is null.
+     */
     private Clip2Bridge getClip2Bridge() throws AssetNotLoadedException {
         Clip2Bridge clip2Bridge = this.clip2Bridge;
         if (Objects.nonNull(clip2Bridge)) {
@@ -1199,13 +1200,23 @@ public class Clip2BridgeHandler extends BaseBridgeHandler {
         refreshSoftwareStatusUI();
 
         try {
-            getClip2Bridge().installUpdate();
+            getClip2Bridge().installUpdate(doBridge);
         } catch (IOException | AssetNotLoadedException e) {
             if (logger.isDebugEnabled()) {
                 logger.debug("installUpdate() error: {}", e.getMessage(), e);
             } else {
                 logger.warn("installUpdate() error: {}", e.getMessage());
             }
+            if (doBridge) {
+                ownFirmwareUpdateStarted = null;
+                putSoftwareStatus(BridgeConfig.V1_BRIDGE, UpdateStatusV2.READY_TO_INSTALL);
+                setStatusOfflineWithCommunicationError(e);
+                onConnectionOffline();
+            }
+            if (doDevices) {
+                putSoftwareStatus(BridgeConfig.V1_ANY_DEVICE, UpdateStatusV2.READY_TO_INSTALL);
+            }
+            refreshSoftwareStatusUI();
             return getText("install.update.error.install-failed");
         }
 

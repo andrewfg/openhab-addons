@@ -17,6 +17,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 import static org.openhab.binding.hue.internal.HueBindingConstants.THING_TYPE_BRIDGE_API2;
 
+import java.io.IOException;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -194,5 +195,60 @@ class Clip2BridgeHandlerSoftwareUpdateTest {
         assertEquals(ThingStatus.OFFLINE, statusInfo.get().getStatus());
         assertEquals(ThingStatusDetail.COMMUNICATION_ERROR, statusInfo.get().getStatusDetail());
         assertFalse(handler.isUpdatingOwnFirmware());
+    }
+
+    @Test
+    void installingOwnUpdateTellsTheConnectionThatTheBridgeWillRestart() throws Exception {
+        Clip2Bridge clip2Bridge = mock(Clip2Bridge.class);
+        handler.setClip2Bridge(clip2Bridge);
+        handler.putSoftwareStatus(BridgeConfig.V1_BRIDGE, UpdateStatusV2.READY_TO_INSTALL);
+
+        handler.installUpdate();
+
+        verify(clip2Bridge).installUpdate(true);
+        assertEquals(ThingStatusDetail.FIRMWARE_UPDATING, statusInfo.get().getStatusDetail());
+    }
+
+    @Test
+    void installingDeviceUpdatesTellsTheConnectionThatTheBridgeWillNotRestart() throws Exception {
+        Clip2Bridge clip2Bridge = mock(Clip2Bridge.class);
+        handler.setClip2Bridge(clip2Bridge);
+        handler.putSoftwareStatus(BridgeConfig.V1_ANY_DEVICE, UpdateStatusV2.READY_TO_INSTALL);
+
+        handler.installUpdate();
+
+        verify(clip2Bridge).installUpdate(false);
+        assertEquals(ThingStatus.ONLINE, statusInfo.get().getStatus());
+    }
+
+    @Test
+    void failedInstallOfOwnUpdateIsACommunicationErrorNotAnUpdate() throws Exception {
+        Clip2Bridge clip2Bridge = mock(Clip2Bridge.class);
+        doThrow(new IOException("Connect Timeout")).when(clip2Bridge).installUpdate(true);
+        handler.setClip2Bridge(clip2Bridge);
+        handler.putSoftwareStatus(BridgeConfig.V1_BRIDGE, UpdateStatusV2.READY_TO_INSTALL);
+
+        assertEquals("install.update.error.install-failed", handler.installUpdate());
+
+        assertEquals(ThingStatus.OFFLINE, statusInfo.get().getStatus());
+        assertEquals(ThingStatusDetail.COMMUNICATION_ERROR, statusInfo.get().getStatusDetail());
+        assertFalse(handler.isUpdatingOwnFirmware());
+    }
+
+    @Test
+    void failedInstallOfDeviceUpdatesCanBeRetried() throws Exception {
+        Clip2Bridge clip2Bridge = mock(Clip2Bridge.class);
+        doThrow(new IOException("Connect Timeout")).doNothing().when(clip2Bridge).installUpdate(false);
+        handler.setClip2Bridge(clip2Bridge);
+        handler.putSoftwareStatus(BridgeConfig.V1_ANY_DEVICE, UpdateStatusV2.READY_TO_INSTALL);
+
+        handler.installUpdate();
+
+        assertEquals(ThingStatus.ONLINE, statusInfo.get().getStatus());
+        assertEquals(UpdateStatusV2.READY_TO_INSTALL.i18nKey(), statusInfo.get().getDescription());
+
+        handler.installUpdate();
+
+        verify(clip2Bridge, times(2)).installUpdate(false);
     }
 }

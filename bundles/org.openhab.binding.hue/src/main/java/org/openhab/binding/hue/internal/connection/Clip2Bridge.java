@@ -115,6 +115,7 @@ import jakarta.ws.rs.core.MediaType;
  * </ul>
  *
  * @author Andrew Fiddian-Green - Initial Contribution
+ * @author Andrew Fiddian-Green - Exclusive session access while a software update is sent
  */
 @NonNullByDefault
 public class Clip2Bridge implements Closeable {
@@ -1551,11 +1552,33 @@ public class Clip2Bridge implements Closeable {
     }
 
     /**
-     * Send a PUT request to trigger the bridge to update its software.
-     * 
-     * @throws IOException if there was a communications error.
+     * Send a PUT request to trigger the bridge to update its software. If the bridge will restart, the session and
+     * event stream are closed first. The request is sent while holding the exclusive session lock, so that it does not
+     * overlap other requests to the bridge.
+     *
+     * @param bridgeWillRestart true if the bridge is updating itself, false if only its devices are updating.
+     * @throws IOException if there was a communications error, or the lock could not be acquired in time.
      */
-    public void installUpdate() throws IOException {
-        putBridgeConfig(hostName, applicationKey, new BridgeConfig().setInstallUpdate(), hueContext);
+    public void installUpdate(boolean bridgeWillRestart) throws IOException {
+        if (bridgeWillRestart) {
+            LOGGER.debug("installUpdate() closing session before the bridge restarts");
+            // done before taking the lock, since close2() also synchronizes on this object
+            close2();
+        }
+        Lock writeLock = sessionUseCreateLock.writeLock();
+        try {
+            if (!writeLock.tryLock(TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+                throw new IOException("Timed out waiting for bridge requests to finish");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while waiting for bridge requests to finish", e);
+        }
+        try {
+            LOGGER.debug("installUpdate() sending update request");
+            putBridgeConfig(hostName, applicationKey, new BridgeConfig().setInstallUpdate(), hueContext);
+        } finally {
+            writeLock.unlock();
+        }
     }
 }
