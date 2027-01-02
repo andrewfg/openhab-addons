@@ -15,8 +15,8 @@ package org.openhab.binding.shelly.internal.manager;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ACCEPT_RANGES;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ETAG;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_LAST_MODIFIED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWUPDATE_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_OFFLINE_STATUS_ERROR_FWUPGRADE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_FWUPDATE_FAILED;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_OFFLINE_STATUS_ERROR_FWUPGRADE;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
@@ -146,7 +146,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
             if (VALUE_YES.equalsIgnoreCase(update)) {
                 // do the update
                 th.setThingOfflineAndDisconnect(ThingStatusDetail.FIRMWARE_UPDATING,
-                        MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
+                        I18N_OFFLINE_STATUS_ERROR_FWUPGRADE);
                 html += loadHTML(FWUPDATE2_HTML, properties);
 
                 new Thread(() -> { // schedule asynchronous reboot
@@ -189,7 +189,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
         if (url == null) {
             return new ShellyMgrResponse("Firmware download link is invalid or expired.", HttpStatus.FORBIDDEN_403);
         }
-        String failure = getMessage(MSG_FWUPDATE_FAILED, "download");
+        String failure = getMessage(I18N_FWUPDATE_FAILED, "download");
         try {
             Request request = httpClient.newRequest(url).followRedirects(false).method(HttpMethod.GET)
                     .timeout(SHELLY_API_TIMEOUT_MS, TimeUnit.MILLISECONDS);

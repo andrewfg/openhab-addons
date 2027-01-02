@@ -729,7 +729,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                     break;
                 case SHELLY2_EVENT_OTASTART:
                     logger.debug("{}: Firmware update started: {}", thingName, getString(e.msg));
-                    getThing().setThingStatus(ThingStatusDetail.FIRMWARE_UPDATING, MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
+                    getThing().setThingStatus(ThingStatusDetail.FIRMWARE_UPDATING, I18N_OFFLINE_STATUS_ERROR_FWUPGRADE);
                     break;
                 case SHELLY2_EVENT_OTAPROGRESS:
                     logger.debug("{}: Firmware update in progress: {}", thingName, getString(e.msg));
@@ -740,7 +740,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                     break;
                 case SHELLY2_EVENT_RESTART:
                     logger.debug("{}: Device was restarted: {}", thingName, getString(e.msg));
-                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, MSG_OFFLINE_STATUS_ERROR_RESTARTED);
+                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, I18N_OFFLINE_STATUS_ERROR_RESTARTED);
                     getThing().postEvent(ALARM_TYPE_RESTARTED, true);
                     break;
                 case SHELLY2_EVENT_SLEEP:
@@ -882,7 +882,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         ShellyThingInterface thing = this.thing;
         if (thing != null && !thing.isStopping()) { // do not reinit of battery powered devices with sleep mode
             thing.setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR,
-                    MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR, reason);
+                    I18N_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR, reason);
         }
     }
 

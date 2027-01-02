@@ -427,7 +427,9 @@ public class ShellyBindingConstants {
     public static final String CHANNEL_TYPE_TIMERAUTOOFF = "timerAutoOff";
     public static final String CHANNEL_TYPE_TIMERAUTOON = "timerAutoOn";
     public static final String CHANNEL_TYPE_WHITEBRIGHTNESS = "whiteBrightness";
+
     public static final String CHARSET_UTF_8 = "UTF-8";
+
     public static final String COIOT_EXTERNAL_TEMPERATURE = "external_temperature";
     public static final String COIOT_EXTERNAL_TEMPERATURE_C = "external temperature c";
     public static final String COIOT_MULTICAST = "Multicast";
@@ -435,11 +437,14 @@ public class ShellyBindingConstants {
     public static final String COIOT_RELAY0 = "relay0";
     public static final String COIOT_SENSORERROR = "sensorerror";
     public static final String COIOT_VSWITCH = "vswitch";
+
     public static final String DEVICE_TYPE_BLU = "BLU";
+
     public static final String ERR_API_CALL_NOT_IMPLEMENTED = "API call not implemented";
     public static final String ERR_REQUEST_NOT_SUPPORTED = "Request not supported";
     public static final String ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT = "Unable to convert API result to object";
     public static final String ERR_UPDATE_FOR_INVALID_RELAY_INDEX = "Update for invalid relay index";
+
     public static final String HTTP_ACCEPT_RANGES = "accept-ranges";
     public static final String HTTP_CACHE_CONTROL = "Cache-Control";
     public static final String HTTP_ETAG = "ETag";
@@ -449,11 +454,15 @@ public class ShellyBindingConstants {
     public static final String HTTP_ORIGIN = "Origin";
     public static final String HTTP_POST = "POST";
     public static final String HTTP_X_FRAME_OPTIONS = "X-Frame-Options";
+
     public static final String KEY_CODE = "code";
     public static final String KEY_IMGWIFI = "imgWiFi";
+
     public static final String LABEL_DEVICE_ALARM = "Device Alarm";
     public static final String LABEL_OK = "Ok";
+
     public static final String LANG_EN = "en";
+
     public static final String MODEL_SHELLY1 = "shelly1";
     public static final String MODEL_SHELLY1L = "shelly1l";
     public static final String MODEL_SHELLY1MINI = "shelly1mini";
@@ -539,13 +548,16 @@ public class ShellyBindingConstants {
     public static final String MODEL_SHELLYUNI = "shellyuni";
     public static final String MODEL_SHELLYVINTAGE = "shellyvintage";
     public static final String MODEL_SHELLYWALLDISPLAY = "shellywalldisplay";
-    public static final String MSG_ACTION_RESTART_INFO = "action.restart.info";
-    public static final String MSG_FWUPDATE_FAILED = "fwupdate.failed";
-    public static final String MSG_OFFLINE_STATUS_ERROR_FWUPGRADE = "offline.status-error-fwupgrade";
-    public static final String MSG_OFFLINE_STATUS_ERROR_RESTARTED = "offline.status-error-restarted";
-    public static final String MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
-    public static final String MSG_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
+
+    public static final String I18N_ACTION_RESTART_INFO = "action.restart.info";
+    public static final String I18N_FWUPDATE_FAILED = "fwupdate.failed";
+    public static final String I18N_OFFLINE_STATUS_ERROR_FWUPGRADE = "offline.status-error-fwupgrade";
+    public static final String I18N_OFFLINE_STATUS_ERROR_RESTARTED = "offline.status-error-restarted";
+    public static final String I18N_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
+    public static final String I18N_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
+
     public static final String MSG_SOCKET_CLOSED = "Socket closed";
+
     public static final String SENSOR_BATTERY = "Battery";
     public static final String SENSOR_BUTTON = "Button";
     public static final String SENSOR_COUNT = "Count";
@@ -563,11 +575,13 @@ public class ShellyBindingConstants {
     public static final String SENSOR_TEMPERATURE = "Temperature";
     public static final String SENSOR_VOLTAGE = "Voltage";
     public static final String SENSOR_VOLUME = "Volume";
+
     public static final String VALUE_CONNECTED = "connected";
     public static final String VALUE_ENABLED = "enabled";
     public static final String VALUE_FAILED = "failed";
     public static final String VALUE_NO = "no";
     public static final String VALUE_OK = "ok";
     public static final String VALUE_YES = "yes";
+
     public static final String VERSION_MASTER = "master";
 }

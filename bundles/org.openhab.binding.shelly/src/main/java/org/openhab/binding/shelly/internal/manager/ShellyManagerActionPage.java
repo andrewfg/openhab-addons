@@ -14,8 +14,8 @@ package org.openhab.binding.shelly.internal.manager;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.COIOT_MULTICAST;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_OK;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESTART_INFO;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_OFFLINE_STATUS_ERROR_RESTARTED;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_ACTION_RESTART_INFO;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_OFFLINE_STATUS_ERROR_RESTARTED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.PROPERTY_SERVICE_NAME;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_ENABLED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_NO;
@@ -104,7 +104,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     break;
                 case ACTION_RESTART:
                     if (VALUE_YES.equalsIgnoreCase(update)) {
-                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                        message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
                         actionButtonLabel = LABEL_OK;
                         new Thread(() -> { // schedule asynchronous reboot
                             try {
@@ -177,7 +177,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-reboot").start();
 
                         // The device needs a restart after changing the peer mode
-                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                        message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
                         refreshTimer = 30;
                     }
                     break;
@@ -308,7 +308,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             boolean res = api.setWiFiRangeExtender(enable);
                             if (res) {
-                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
@@ -332,7 +332,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             boolean res = api.setEthernet(enable);
                             if (res) {
-                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
@@ -355,7 +355,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             boolean res = api.setBluetooth(enable);
                             if (res) {
-                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
@@ -473,7 +473,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
     }
 
     private void setRestarted(ShellyManagerInterface th, String uid) {
-        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, MSG_OFFLINE_STATUS_ERROR_RESTARTED);
+        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, I18N_OFFLINE_STATUS_ERROR_RESTARTED);
         scheduleUpdate(th, uid + "_upgrade", 25); // wait 25s before refresh
     }
 }
