@@ -179,7 +179,7 @@ public class Shelly1CoIoTProtocol {
                                     sen.id);
                         }
                         break;
-                    case "sensorerror":
+                    case COIOT_SENSORERROR:
                         String sensorError = s.valueStr != null ? getString(s.valueStr) : "" + s.value;
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ERROR, getStringType(sensorError));
                         break;
@@ -377,7 +377,7 @@ public class Shelly1CoIoTProtocol {
         int idx = 0;
         for (Map.Entry<String, CoIotDescrSen> se : sensorMap.entrySet()) {
             CoIotDescrSen sen = se.getValue();
-            if ("external_temperature".equalsIgnoreCase(sen.desc) || "external temperature c".equalsIgnoreCase(sen.desc)
+            if (COIOT_EXTERNAL_TEMPERATURE.equalsIgnoreCase(sen.desc) || COIOT_EXTERNAL_TEMPERATURE_C.equalsIgnoreCase(sen.desc)
                     || ("extTemp".equalsIgnoreCase(sen.desc) && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
                 idx++; // iterate from temperature1..2..n
             }

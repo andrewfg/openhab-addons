@@ -519,7 +519,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public void loraSendData(int id, String data) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     /**
@@ -558,17 +558,17 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public void muteSmokeAlarm(int id) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     @Override
     public void setPresenceSensor(boolean enable) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     @Override
     public void setFloodConfig(int id, @Nullable String alarmMode, int reportHoldoff) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     /**

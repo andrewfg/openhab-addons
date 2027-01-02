@@ -138,7 +138,7 @@ public class ShellyThingCreator {
         addProperty(properties, PROPERTY_SERVICE_NAME, serviceName);
         addProperty(properties, PROPERTY_DEV_NAME, data.name);
         addProperty(properties, PROPERTY_DEV_TYPE, thingTypeUID.getId());
-        addProperty(properties, PROPERTY_DEV_GEN, "BLU");
+        addProperty(properties, PROPERTY_DEV_GEN, DEVICE_TYPE_BLU);
         addProperty(properties, PROPERTY_GW_DEVICE, gateway);
         addProperty(properties, CONFIG_DEVICEADDRESS, mac);
 

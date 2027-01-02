@@ -263,7 +263,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         boolean calibrationError = false;
         if (e.isJsonError()) { // invalid JSON format
             logger.debug("{}: Unable to parse API response: {}; json={}", thingName, res.getUrl(), res.response, e);
-            status = "offline.status-error-unexpected-error";
+            status = MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR;
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (res.isHttpAccessUnauthorized()) {
@@ -271,7 +271,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (isWatchdogExpired()) {
-            status = profile.isBlu ? "offline.status-error-blu-timeout" : "offline.status-error-watchdog";
+            status = profile.isBlu ? "offline.status-error-blu-timeout" : MSG_OFFLINE_STATUS_ERROR_WATCHDOG;
         } else if (res.isNotCalibrated()) {
             calibrationError = true; // device needs calibration; don't go offline, keep retrying
         } else if (res.isHttpTooManyRequests()) {
@@ -733,7 +733,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
                     if (isWatchdogExpired()) {
                         logger.debug("{}: Device missed its wakeup window, going offline", thingName);
                         setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR,
-                                "offline.status-error-watchdog");
+                                MSG_OFFLINE_STATUS_ERROR_WATCHDOG);
                     } else {
                         logger.trace("{}: Sleep device, skip periodic poll, waiting for next wakeup", thingName);
                     }
@@ -1072,7 +1072,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             logger.debug("{}: Handler is shutting down, ignore", thingName);
             return;
         }
-        updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get("offline.status-error-restarted"));
+        updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get(MSG_OFFLINE_STATUS_ERROR_RESTARTED));
         requestUpdates(0, true);
     }
 
@@ -1879,7 +1879,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         Map<String, String> properties = fillDeviceProperties(profile);
         String deviceName = getString(profile.settings.name);
         properties.put(PROPERTY_SERVICE_NAME, apiConfig.getRealm());
-        properties.put(PROPERTY_DEV_AUTH, getBool(profile.device.auth) ? "yes" : "no");
+        properties.put(PROPERTY_DEV_AUTH, getBool(profile.device.auth) ? VALUE_YES : VALUE_NO);
         if (!deviceName.isEmpty()) {
             properties.put(PROPERTY_DEV_NAME, deviceName);
         }
@@ -1890,7 +1890,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         }
         if (status.update != null) {
             properties.put(PROPERTY_UPDATE_STATUS, getString(status.update.status));
-            properties.put(PROPERTY_UPDATE_AVAILABLE, getBool(status.update.hasUpdate) ? "yes" : "no");
+            properties.put(PROPERTY_UPDATE_AVAILABLE, getBool(status.update.hasUpdate) ? VALUE_YES : VALUE_NO);
             properties.put(PROPERTY_UPDATE_CURR_VERS, getString(status.update.oldVersion));
             properties.put(PROPERTY_UPDATE_NEW_VERS, getString(status.update.newVersion));
         }

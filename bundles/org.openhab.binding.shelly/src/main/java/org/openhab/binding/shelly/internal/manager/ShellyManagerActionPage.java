@@ -12,7 +12,14 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.COIOT_MULTICAST;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_OK;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESTART_INFO;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_OFFLINE_STATUS_ERROR_RESTARTED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.PROPERTY_SERVICE_NAME;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_ENABLED;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_NO;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
 import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_COIOT_MCAST;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
@@ -96,9 +103,9 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     refreshTimer = 3;
                     break;
                 case ACTION_RESTART:
-                    if ("yes".equalsIgnoreCase(update)) {
-                        message = getMessageP("action.restart.info", MCINFO);
-                        actionButtonLabel = "Ok";
+                    if (VALUE_YES.equalsIgnoreCase(update)) {
+                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                        actionButtonLabel = LABEL_OK;
                         new Thread(() -> { // schedule asynchronous reboot
                             try {
                                 api.deviceReboot();
@@ -122,10 +129,10 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         break;
                     }
 
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         ShellySettingsLogin status = api.getLoginSettings();
                         message = getHtmlMessage("action.protect.state",
-                                getBool(status.enabled) ? "enabled" : "disabled")
+                                getBool(status.enabled) ? VALUE_ENABLED : "disabled")
                                 + getMessageP("action.protect.apply-configured", MCINFO);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
@@ -145,7 +152,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     String peer = getString(profile.settings.coiot.peer);
                     boolean mcast = peer.isEmpty() || SHELLY_COIOT_MCAST.equalsIgnoreCase(peer) || profile.isMotion;
                     String newPeer = mcast ? localIp + ":" + Shelly1CoapJSonDTO.COIOT_PORT : SHELLY_COIOT_MCAST;
-                    String displayPeer = mcast ? newPeer : "Multicast";
+                    String displayPeer = mcast ? newPeer : COIOT_MULTICAST;
 
                     if (profile.isMotion && action.equalsIgnoreCase(ACTION_SETCOIOT_MCAST)) {
                         // feature not available
@@ -153,8 +160,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         break;
                     }
 
-                    if (!"yes".equalsIgnoreCase(update)) {
-                        message = getMessageP("coiot.current-peer", MCMESSAGE, mcast ? "Multicast" : peer)
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
+                        message = getMessageP("coiot.current-peer", MCMESSAGE, mcast ? COIOT_MULTICAST : peer)
                                 + getMessageP("coiot.new-peer", MCINFO, displayPeer)
                                 + getMessageP(mcast ? "coiot.mode-peer" : "coiot.mode-mcast", MCMESSAGE);
                         actionUrl = buildActionUrl(uid, action);
@@ -170,7 +177,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-reboot").start();
 
                         // The device needs a restart after changing the peer mode
-                        message = getMessageP("action.restart.info", MCINFO);
+                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                         refreshTimer = 30;
                     }
                     break;
@@ -178,11 +185,11 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_DISCLOUD:
                     boolean enabled = action.equals(ACTION_ENCLOUD);
                     api.setCloud(enabled);
-                    message = getMessageP("action.setcloud.config", MCINFO, enabled ? "enabled" : "disabled");
+                    message = getMessageP("action.setcloud.config", MCINFO, enabled ? VALUE_ENABLED : "disabled");
                     refreshTimer = 20;
                     break;
                 case ACTION_RESET:
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getMessageP("action.reset.warning", MCWARNING, serviceName);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
@@ -211,7 +218,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENDEBUG:
                 case ACTION_DISDEBUG:
                     boolean enable = ACTION_ENDEBUG.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enable ? "action.debug-enable" : "action.debug-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
@@ -223,21 +230,21 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                             }
                         }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-setDebug").start();
 
-                        message = getHtmlMessage("action.debug-confirm", enable ? "enabled" : "disabled");
+                        message = getHtmlMessage("action.debug-confirm", enable ? VALUE_ENABLED : "disabled");
                         refreshTimer = 3;
                     }
                     break;
                 case ACTION_ENDEBUGLOG:
                 case ACTION_DISDEBUGLOG:
                     boolean enableDebugLog = ACTION_ENDEBUGLOG.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enableDebugLog ? "action.debuglog-enable" : "action.debuglog-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             api.setDebugLogEnabled(enableDebugLog);
                             message = getHtmlMessage("action.debuglog-confirm",
-                                    enableDebugLog ? "enabled" : "disabled");
+                                    enableDebugLog ? VALUE_ENABLED : "disabled");
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage("action.debuglog-failed", e.toString());
                         }
@@ -245,7 +252,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     }
                     break;
                 case ACTION_RESSTA:
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage("action.resetsta-info");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
@@ -261,13 +268,13 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENWIFIREC:
                 case ACTION_DISWIFIREC:
                     enable = ACTION_ENWIFIREC.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enable ? "action.setwifirec-enable" : "action.setwifirec-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             api.setWiFiRecovery(enable);
-                            message = getHtmlMessage("action.setwifirec-confirm", enable ? "enabled" : "disabled");
+                            message = getHtmlMessage("action.setwifirec-confirm", enable ? VALUE_ENABLED : "disabled");
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage("action.setwifirec-failed", e.toString());
                         }
@@ -277,13 +284,13 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENAPROAMING:
                 case ACTION_DISAPROAMING:
                     enable = ACTION_ENAPROAMING.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enable ? "action.aproaming-enable" : "action.aproaming-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             api.setApRoaming(enable);
-                            message = getHtmlMessage("action.aproaming-confirm", enable ? "enabled" : "disabled");
+                            message = getHtmlMessage("action.aproaming-confirm", enable ? VALUE_ENABLED : "disabled");
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage("action.aproaming-failed", e.toString());
                         }
@@ -293,7 +300,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENRANGEEXT:
                 case ACTION_DISRANGEEXT:
                     enable = ACTION_ENRANGEEXT.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(
                                 enable ? "action.setwifirangeext-enable" : "action.setwifirangeext-disable");
                         actionUrl = buildActionUrl(uid, action);
@@ -301,11 +308,11 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             boolean res = api.setWiFiRangeExtender(enable);
                             if (res) {
-                                message = getMessageP("action.restart.info", MCINFO);
-                                actionButtonLabel = "Ok";
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
-                                message = getHtmlMessage("action.setwifirangeext-confirm", res ? "yes" : "no");
+                                message = getHtmlMessage("action.setwifirangeext-confirm", res ? VALUE_YES : VALUE_NO);
                                 refreshTimer = 5;
                             }
                         } catch (ShellyApiException e) {
@@ -318,18 +325,18 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENETHERNET:
                 case ACTION_DISETHERNET:
                     enable = ACTION_ENETHERNET.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enable ? "action.setethernet-enable" : "action.setethernet-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             boolean res = api.setEthernet(enable);
                             if (res) {
-                                message = getMessageP("action.restart.info", MCINFO);
-                                actionButtonLabel = "Ok";
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
-                                message = getHtmlMessage("action.setethernet-confirm", res ? "yes" : "no");
+                                message = getHtmlMessage("action.setethernet-confirm", res ? VALUE_YES : VALUE_NO);
                                 refreshTimer = 5;
                             }
                         } catch (ShellyApiException e) {
@@ -341,18 +348,18 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_ENBLUETOOTH:
                 case ACTION_DISBLUETOOTH:
                     enable = ACTION_ENBLUETOOTH.equalsIgnoreCase(action);
-                    if (!"yes".equalsIgnoreCase(update)) {
+                    if (!VALUE_YES.equalsIgnoreCase(update)) {
                         message = getHtmlMessage(enable ? "action.setbluetooth-enable" : "action.setbluetooth-disable");
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             boolean res = api.setBluetooth(enable);
                             if (res) {
-                                message = getMessageP("action.restart.info", MCINFO);
-                                actionButtonLabel = "Ok";
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
+                                actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
-                                message = getHtmlMessage("action.setbluetooth-confirm", res ? "yes" : "no");
+                                message = getHtmlMessage("action.setbluetooth-confirm", res ? VALUE_YES : VALUE_NO);
                                 refreshTimer = 5;
                             }
                         } catch (ShellyApiException e) {
@@ -466,7 +473,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
     }
 
     private void setRestarted(ShellyManagerInterface th, String uid) {
-        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, "offline.status-error-restarted");
+        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, MSG_OFFLINE_STATUS_ERROR_RESTARTED);
         scheduleUpdate(th, uid + "_upgrade", 25); // wait 25s before refresh
     }
 }

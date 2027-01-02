@@ -104,8 +104,8 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     case "external temperature f": // Shelly 1/1PM external temp sensors
                         // ignore F, we use C only
                         break;
-                    case "external temperature c": // Shelly 1/1PM external temp sensors
-                    case "external_temperature":
+                    case COIOT_EXTERNAL_TEMPERATURE_C: // Shelly 1/1PM external temp sensors
+                    case COIOT_EXTERNAL_TEMPERATURE:
                         int idx = getExtTempId(sen.id);
                         if (idx > 0) {
                             updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_TEMP + idx,
@@ -230,7 +230,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_PPM,
                                 toQuantityType(getDouble(s.value), DIGITS_NONE, Units.PARTS_PER_MILLION));
                         break;
-                    case "sensorerror":
+                    case COIOT_SENSORERROR:
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ERROR, getStringType(s.valueStr));
                         break;
                     default:
@@ -279,7 +279,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
         // RGBW2 reports Power_0, Power_1, Power_2, Power_3; same for VSwitch and Brightness, all of them linkted to L:0
         // we break it up to Power with L:0, Power with L:1...
         if (desc.contains("_")
-                && (desc.contains("power") || desc.contains("vswitch") || desc.contains(SHELLY_COLOR_BRIGHTNESS))) {
+                && (desc.contains("power") || desc.contains(COIOT_VSWITCH) || desc.contains(SHELLY_COLOR_BRIGHTNESS))) {
             String newDesc = substringBefore(sen.desc, "_");
             String newLink = substringAfter(sen.desc, "_");
             sen.desc = newDesc;
@@ -299,7 +299,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
         switch (sen.type.toLowerCase(Locale.ROOT)) {
             case "w": // old devices/firmware releases use "W", new ones "P"
                 sen.type = "P";
-                sen.desc = "Power";
+                sen.desc = SENSOR_POWER;
                 break;
             case "tc":
                 sen.type = "T";
@@ -309,36 +309,36 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 sen.type = "T";
                 sen.desc = "Temperature F";
                 break;
-            case "overtemp":
+            case COIOT_OVERTEMP:
                 sen.type = "S";
-                sen.desc = "Overtemp";
+                sen.desc = COIOT_OVERTEMP;
                 break;
-            case "relay0":
+            case COIOT_RELAY0:
             case "switch":
-            case "vswitch":
+            case COIOT_VSWITCH:
                 sen.type = "S";
-                sen.desc = "State";
+                sen.desc = SENSOR_STATE;
                 break;
         }
 
         switch (sen.desc.toLowerCase(Locale.ROOT)) {
             case "motion": // fix acc to spec it's T=M
                 sen.type = "M";
-                sen.desc = "Motion";
+                sen.desc = SENSOR_MOTION;
                 break;
             case "battery": // fix: type is B not H
                 sen.type = "B";
-                sen.desc = "Battery";
+                sen.desc = SENSOR_BATTERY;
                 break;
-            case "overtemp":
+            case COIOT_OVERTEMP:
                 sen.type = "S";
-                sen.desc = "Overtemp";
+                sen.desc = COIOT_OVERTEMP;
                 break;
-            case "relay0":
+            case COIOT_RELAY0:
             case "switch":
-            case "vswitch":
+            case COIOT_VSWITCH:
                 sen.type = "S";
-                sen.desc = "State";
+                sen.desc = SENSOR_STATE;
                 break;
             case "e cnt 0 [w-min]": // 4 Pro
             case "e cnt 1 [w-min]":
@@ -352,10 +352,10 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
         if (sen.desc.isEmpty()) {
             switch (sen.type.toLowerCase(Locale.ROOT)) {
                 case "p":
-                    sen.desc = "Power";
+                    sen.desc = SENSOR_POWER;
                     break;
                 case "T":
-                    sen.desc = "Temperature";
+                    sen.desc = SENSOR_TEMPERATURE;
                     break;
                 case "input":
                     sen.type = "S";
@@ -378,7 +378,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     sen.desc = sen.type;
                     sen.type = "S";
                     break;
-                case "vswitch":
+                case COIOT_VSWITCH:
                     // it seems that Shelly tends to break their own spec: T is the description and D is no longer
                     // included -> map D to sen.T and set CatchAll for T
                     sen.desc = sen.type;

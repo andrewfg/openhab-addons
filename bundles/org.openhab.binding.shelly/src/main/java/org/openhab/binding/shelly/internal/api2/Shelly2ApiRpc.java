@@ -243,7 +243,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
             if (alwaysOn && ble != null) {
                 boolean enableBluGateway = config.getEnableBluGateway();
                 logger.debug("{}: BLU Gateway support is {} for this device", thingName,
-                        enableBluGateway ? "enabled" : "disabled");
+                        enableBluGateway ? VALUE_ENABLED : "disabled");
                 if (enableBluGateway) {
                     if (profile.fwVersion.isEmpty()) {
                         // fw version not resolved yet (e.g. transient during device boot); skip for now rather
@@ -729,7 +729,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                     break;
                 case SHELLY2_EVENT_OTASTART:
                     logger.debug("{}: Firmware update started: {}", thingName, getString(e.msg));
-                    getThing().setThingStatus(ThingStatusDetail.FIRMWARE_UPDATING, "offline.status-error-fwupgrade");
+                    getThing().setThingStatus(ThingStatusDetail.FIRMWARE_UPDATING, MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
                     break;
                 case SHELLY2_EVENT_OTAPROGRESS:
                     logger.debug("{}: Firmware update in progress: {}", thingName, getString(e.msg));
@@ -740,7 +740,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                     break;
                 case SHELLY2_EVENT_RESTART:
                     logger.debug("{}: Device was restarted: {}", thingName, getString(e.msg));
-                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, "offline.status-error-restarted");
+                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, MSG_OFFLINE_STATUS_ERROR_RESTARTED);
                     getThing().postEvent(ALARM_TYPE_RESTARTED, true);
                     break;
                 case SHELLY2_EVENT_SLEEP:
@@ -882,7 +882,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         ShellyThingInterface thing = this.thing;
         if (thing != null && !thing.isStopping()) { // do not reinit of battery powered devices with sleep mode
             thing.setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR,
-                    "offline.status-error-unexpected-error", reason);
+                    MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR, reason);
         }
     }
 
@@ -1072,7 +1072,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
             return buildSingleLightStatus(lightChannel, ison);
         }
         if (!profile.isRGBW2) {
-            throw new ShellyApiException("API call not implemented");
+            throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
         }
         ShellyStatusLight status = new ShellyStatusLight();
         status.lights = new ArrayList<>();
@@ -1377,7 +1377,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         Shelly2DeviceStatusSysAvlUpdate status = apiRequest(SHELLYRPC_METHOD_CHECKUPD, null,
                 Shelly2DeviceStatusSysAvlUpdate.class);
         ShellyOtaCheckResult result = new ShellyOtaCheckResult();
-        result.status = status.stable != null || status.beta != null ? "new" : "ok";
+        result.status = status.stable != null || status.beta != null ? "new" : VALUE_OK;
         return result;
     }
 
@@ -1402,12 +1402,12 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
     public String setCloud(boolean enable) throws ShellyApiException {
         Shelly2ConfigParms config = new Shelly2ConfigParms();
         config.enable = enable;
-        return setConfig(SHELLYRPC_METHOD_CLOUDSET, config) ? "restart required" : "ok";
+        return setConfig(SHELLYRPC_METHOD_CLOUDSET, config) ? "restart required" : VALUE_OK;
     }
 
     @Override
     public String setDebug(boolean enabled) throws ShellyApiException {
-        return "failed";
+        return VALUE_FAILED;
     }
 
     @Override
@@ -1509,7 +1509,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
             return;
         }
         if (!profile.isRGBW2) {
-            throw new ShellyApiException("API call not implemented");
+            throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
         }
         params.id = profile.getLightComponentId(lightIndex);
         ShellyLightApiComponent tag = lightComponentTag(profile, lightIndex);
@@ -1576,42 +1576,42 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
             setLightParms(0, Map.of(SHELLY_API_MODE, mode));
             return;
         }
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void setValveMode(int valveId, boolean auto) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void setValvePosition(int valveId, double value) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void setValveTemperature(int valveId, double value) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void setValveProfile(int valveId, int value) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void setValveBoostTime(int valveId, int value) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public void startValveBoost(int valveId, int value) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public String resetStaCache() throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
@@ -1632,12 +1632,12 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
 
     @Override
     public void sendIRKey(String keyCode) throws ShellyApiException {
-        throw new ShellyApiException("API call not implemented");
+        throw new ShellyApiException(ERR_API_CALL_NOT_IMPLEMENTED);
     }
 
     @Override
     public String setWiFiRecovery(boolean enable) throws ShellyApiException {
-        return "failed"; // not supported by Gen2
+        return VALUE_FAILED; // not supported by Gen2
     }
 
     @Override
@@ -1717,7 +1717,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         }
         Shelly2RpcBaseMessage response = gson.fromJson(json, Shelly2RpcBaseMessage.class);
         if (response == null) {
-            throw new ShellyApiException("Unable to convert API result to object");
+            throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
         }
         if (response.result != null) {
             // return sub element result as requested class type
@@ -1730,7 +1730,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
             @Nullable
             T result = gson.fromJson(json, classOfT == String.class ? Shelly2RpcBaseMessage.class : classOfT);
             if (result == null) {
-                throw new ShellyApiException("Unable to convert API result to object");
+                throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
             }
             return result;
         }
@@ -1808,7 +1808,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         }
         if (initialized || rpcSocket.isConnected()) {
             logger.debug("{}: Closing Rpc API (socket is {})", thingName,
-                    rpcSocket.isConnected() ? "connected" : "disconnected");
+                    rpcSocket.isConnected() ? VALUE_CONNECTED : "disconnected");
         }
         disconnect();
         initialized = false;

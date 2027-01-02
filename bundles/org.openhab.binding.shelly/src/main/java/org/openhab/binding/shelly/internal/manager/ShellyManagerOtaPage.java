@@ -12,7 +12,13 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ACCEPT_RANGES;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ETAG;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_LAST_MODIFIED;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWUPDATE_FAILED;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_OFFLINE_STATUS_ERROR_FWUPGRADE;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
@@ -110,7 +116,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
                     break;
                 case CONNECTION_TYPE_LOCAL:
                     uri = getFirmwareUrl(deviceType, mode, version, true);
-                    if ("yes".equalsIgnoreCase(update)) {
+                    if (VALUE_YES.equalsIgnoreCase(update)) {
                         String ticket = issueDownloadTicket(uri);
                         if (ticket == null) {
                             return new ShellyMgrResponse(getHtmlMessage("fwupdate.notfound", deviceType, version, ""),
@@ -125,7 +131,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
                     url = URLPARM_URL + "=" + uri;
                     break;
                 default:
-                    if ("yes".equalsIgnoreCase(update)) {
+                    if (VALUE_YES.equalsIgnoreCase(update)) {
                         return new ShellyMgrResponse("Select a firmware connection type.", HttpStatus.BAD_REQUEST_400);
                     }
                     uri = getFirmwareUrl(deviceType, mode, version, false);
@@ -137,9 +143,9 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
             properties.put(ATTRIBUTE_FW_URL, uri);
             properties.put(URLPARM_CONNECTION, connection);
 
-            if ("yes".equalsIgnoreCase(update)) {
+            if (VALUE_YES.equalsIgnoreCase(update)) {
                 // do the update
-                th.setThingOfflineAndDisconnect(ThingStatusDetail.FIRMWARE_UPDATING, "offline.status-error-fwupgrade");
+                th.setThingOfflineAndDisconnect(ThingStatusDetail.FIRMWARE_UPDATING, MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
                 html += loadHTML(FWUPDATE2_HTML, properties);
 
                 new Thread(() -> { // schedule asynchronous reboot
@@ -182,7 +188,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
         if (url == null) {
             return new ShellyMgrResponse("Firmware download link is invalid or expired.", HttpStatus.FORBIDDEN_403);
         }
-        String failure = getMessage("fwupdate.failed", "download");
+        String failure = getMessage(MSG_FWUPDATE_FAILED, "download");
         try {
             Request request = httpClient.newRequest(url).followRedirects(false).method(HttpMethod.GET)
                     .timeout(SHELLY_API_TIMEOUT_MS, TimeUnit.MILLISECONDS);
@@ -193,12 +199,12 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
             }
             HttpFields fields = contentResponse.getHeaders();
             Map<String, String> headers = new TreeMap<>();
-            String etag = getString(fields.get("ETag"));
-            String ranges = getString(fields.get("accept-ranges"));
-            String modified = getString(fields.get("Last-Modified"));
-            headers.put("ETag", etag);
-            headers.put("accept-ranges", ranges);
-            headers.put("Last-Modified", modified);
+            String etag = getString(fields.get(HTTP_ETAG));
+            String ranges = getString(fields.get(HTTP_ACCEPT_RANGES));
+            String modified = getString(fields.get(HTTP_LAST_MODIFIED));
+            headers.put(HTTP_ETAG, etag);
+            headers.put(HTTP_ACCEPT_RANGES, ranges);
+            headers.put(HTTP_LAST_MODIFIED, modified);
             byte[] data = contentResponse.getContent();
             logger.info("ShellyManager: {}", getMessage("fwupdate.success", data.length, etag, modified));
             return new ShellyMgrResponse(data, HttpStatus.OK_200, contentResponse.getMediaType(), headers);

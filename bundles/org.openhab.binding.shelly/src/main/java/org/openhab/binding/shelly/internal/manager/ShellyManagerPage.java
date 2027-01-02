@@ -324,7 +324,7 @@ public class ShellyManagerPage {
         String wiFiSignal = getString(properties.get(CHANNEL_DEVST_RSSI));
         if (!wiFiSignal.isEmpty()) {
             properties.put("wifiSignalRssi", wiFiSignal + " / " + stats.wifiRssi + " dBm");
-            properties.put("imgWiFi", "imgWiFi" + wiFiSignal);
+            properties.put(KEY_IMGWIFI, KEY_IMGWIFI + wiFiSignal);
         }
 
         if (profile.settings.sntp != null) {
@@ -337,15 +337,15 @@ public class ShellyManagerPage {
             coiotEnabled = profile.settings.coiot.enabled;
         }
         properties.put(ATTRIBUTE_COIOT_STATUS, !coiotEnabled ? "Disabled in settings"
-                : "Events are " + (config.getEnableCoIOT() ? "enabled" : "disabled"));
+                : "Events are " + (config.getEnableCoIOT() ? VALUE_ENABLED : "disabled"));
         properties.put(ATTRIBUTE_COIOT_PEER,
                 (profile.settings.coiot != null) && !getString(profile.settings.coiot.peer).isEmpty()
                         ? profile.settings.coiot.peer
-                        : "Multicast");
+                        : COIOT_MULTICAST);
         if (profile.status.cloud != null) {
             properties.put(ATTRIBUTE_CLOUD_STATUS,
                     getBool(profile.settings.cloud.enabled)
-                            ? getBool(profile.status.cloud.connected) ? "connected" : "enabled"
+                            ? getBool(profile.status.cloud.connected) ? VALUE_CONNECTED : VALUE_ENABLED
                             : "disabled");
         } else {
             properties.put(ATTRIBUTE_CLOUD_STATUS, "unknown");
@@ -353,7 +353,7 @@ public class ShellyManagerPage {
         if (profile.status.mqtt != null) {
             properties.put(ATTRIBUTE_MQTT_STATUS,
                     getBool(profile.settings.mqtt.enable)
-                            ? getBool(profile.status.mqtt.connected) ? "connected" : "enabled"
+                            ? getBool(profile.status.mqtt.connected) ? VALUE_CONNECTED : VALUE_ENABLED
                             : "disabled");
         } else {
             properties.put(ATTRIBUTE_MQTT_STATUS, "unknown");
@@ -414,8 +414,8 @@ public class ShellyManagerPage {
                     }
                     break;
                 case PROPERTY_UPDATE_AVAILABLE:
-                    value = value.replace(OnOffType.ON.toString(), "yes");
-                    value = value.replace(OnOffType.OFF.toString(), "no");
+                    value = value.replace(OnOffType.ON.toString(), VALUE_YES);
+                    value = value.replace(OnOffType.OFF.toString(), VALUE_NO);
                     break;
                 case CHANNEL_DEVST_HEARTBEAT:
                     break;
@@ -631,7 +631,7 @@ public class ShellyManagerPage {
         if (option == null) {
             return "n/a";
         }
-        return option ? "enabled" : "disabled";
+        return option ? VALUE_ENABLED : "disabled";
     }
 
     protected static String getOption(@Nullable Integer option) {

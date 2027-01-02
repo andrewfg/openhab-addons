@@ -137,7 +137,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
         ShellySettingsDevice info = new ShellySettingsDevice();
         info.hostname = config.getRealm();
         info.fw = "";
-        info.type = "BLU";
+        info.type = DEVICE_TYPE_BLU;
         info.mac = config.getBdAddr() instanceof String bdAddr ? bdAddr : "";
         info.auth = false;
         info.gen = 2;

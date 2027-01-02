@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.api2;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.api2.dto.Shelly2DeviceJsonDTO.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
@@ -94,7 +95,7 @@ public class Shelly2DebugLogSocket {
         }
         ClientUpgradeRequest request = new ClientUpgradeRequest();
         request.setHeader(HttpHeaders.HOST, hostHeader);
-        request.setHeader("Origin", "http://" + hostHeader);
+        request.setHeader(HTTP_ORIGIN, "http://" + hostHeader);
         if (authHeader != null && !authHeader.isEmpty()) {
             // Password-protected devices reject the /debug/log upgrade with 401; the endpoint uses the same
             // HTTP digest as /rpc, so a precomputed Authorization header on the upgrade request unblocks it
@@ -120,7 +121,7 @@ public class Shelly2DebugLogSocket {
             disconnected = true;
         }
         if (session != null && session.isOpen()) {
-            session.close(StatusCode.NORMAL, "Socket closed", Callback.NOOP);
+            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
         }
     }
 
@@ -136,7 +137,7 @@ public class Shelly2DebugLogSocket {
         }
         if (abandoned) {
             logger.debug("{}: Closing Debug Log WebSocket connected after disconnect", thingName);
-            session.close(StatusCode.NORMAL, "Socket closed", Callback.NOOP);
+            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
             return;
         }
         session.setIdleTimeout(Duration.ofMillis(Shelly2RpcSocket.MAX_IDLE_TIME_MS));

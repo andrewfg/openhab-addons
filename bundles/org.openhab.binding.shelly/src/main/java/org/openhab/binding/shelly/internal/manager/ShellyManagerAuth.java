@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.SHELLY_MANAGER_URI;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.UTF_8;
 
@@ -127,15 +128,15 @@ final class ShellyManagerAuth {
 
     void handleLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         switch (request.getMethod()) {
-            case "GET" -> renderLogin(request, response);
-            case "POST" -> completeLogin(request, response);
+            case HTTP_GET -> renderLogin(request, response);
+            case HTTP_POST -> completeLogin(request, response);
             default -> response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
         }
     }
 
     private void renderLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String page;
-        if (request.getParameter("code") != null) {
+        if (request.getParameter(KEY_CODE) != null) {
             HttpSession session = request.getSession(false);
             if (session == null || !(session.getAttribute(PENDING_LOGIN) instanceof PendingLogin pending)
                     || !pending.matches(request.getParameter("state"))) {
@@ -154,7 +155,7 @@ final class ShellyManagerAuth {
             page = START_PAGE.formatted(challenge(verifier), state);
         }
         response.setHeader("Referrer-Policy", "no-referrer");
-        response.setHeader("X-Frame-Options", "DENY");
+        response.setHeader(HTTP_X_FRAME_OPTIONS, "DENY");
         response.setContentType("text/html");
         response.setCharacterEncoding(UTF_8);
         response.getWriter().write(page);

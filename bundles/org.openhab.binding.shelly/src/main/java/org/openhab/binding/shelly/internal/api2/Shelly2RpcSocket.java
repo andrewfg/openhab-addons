@@ -12,6 +12,10 @@
  */
 package org.openhab.binding.shelly.internal.api2;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_CACHE_CONTROL;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_NO_CACHE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ORIGIN;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_SOCKET_CLOSED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
 import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.api2.dto.ShellyBluJsonDTO.*;
@@ -166,9 +170,9 @@ public class Shelly2RpcSocket implements Callback {
         }
         ClientUpgradeRequest request = new ClientUpgradeRequest();
         request.setHeader(HttpHeaders.HOST, hostHeader);
-        request.setHeader("Origin", "http://" + hostHeader);
-        request.setHeader("Pragma", "no-cache");
-        request.setHeader("Cache-Control", "no-cache");
+        request.setHeader(HTTP_ORIGIN, "http://" + hostHeader);
+        request.setHeader("Pragma", HTTP_NO_CACHE);
+        request.setHeader(HTTP_CACHE_CONTROL, HTTP_NO_CACHE);
 
         if (logger.isDebugEnabled()) {
             logger.debug("{}: Connect WebSocket, URI={}", thingName, uri);
@@ -359,7 +363,7 @@ public class Shelly2RpcSocket implements Callback {
                 logger.trace("{}: Closing WebSocket session ({} -> {})", thingName, session.getLocalSocketAddress(),
                         session.getRemoteSocketAddress());
             }
-            session.close(StatusCode.NORMAL, "Socket closed", Callback.NOOP);
+            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
         }
     }
 

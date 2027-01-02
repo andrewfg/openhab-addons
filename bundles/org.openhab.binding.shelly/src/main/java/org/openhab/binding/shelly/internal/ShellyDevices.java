@@ -13,6 +13,91 @@
 package org.openhab.binding.shelly.internal;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.BINDING_ID;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY1;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY1L;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY1MINI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY1PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY1PMMINI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLY4PRO;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUBUTTON;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUDISTANCE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUDW;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUGW;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUHT;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUMOTION;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLURCBUTTON4;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUREMOTE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUWALLSWITCH4;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBLUWS90;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBULB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBULBDUO;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBUTTON1;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYBUTTON2;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYCOLORBULB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYDIMMER;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYDIMMER2;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYDW;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYDW2;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYEM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYEM3;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYEMMINI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYFLOOD;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYGAS;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYHT;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYIX3;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYMOTION;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUGUSG4;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS1;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS10V;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS1L;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS1PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS2L;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS2PM_RELAY;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS2PM_ROLLER;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUS3EM63;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSCOLORBULB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSDIMMER;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSDUOBULB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSEM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSFLOOD;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSHT;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSI4;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSI4DC;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSPLUG;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSPLUGCPM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSPLUGPM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSPLUGUS;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSPRESENCE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSRGBWPM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSSHUTTER;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSSMOKE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSSTRIP;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSUNI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPLUSWDUS;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPMMINI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO1;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO1CB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO1PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO2;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO2PM_RELAY;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO2PM_ROLLER;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO3;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO3EM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO3EM400;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO3EM63;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRO4PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPROCB;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRODIMMER10V;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRODIMMER1PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRODM2PM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPROEM50;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYPRORGBWWPM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYSENSE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYSMOKE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYTRV;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYUNI;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYVINTAGE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MODEL_SHELLYWALLDISPLAY;
 
 import java.util.HashSet;
 import java.util.Map;
@@ -227,38 +312,38 @@ public class ShellyDevices {
     public static final String THING_TYPE_SHELLYUNKNOWN_STR = "shellyunknown";
 
     // List of all Thing Type UIDs
-    public static final ThingTypeUID THING_TYPE_SHELLY1 = new ThingTypeUID(BINDING_ID, "shelly1");
-    public static final ThingTypeUID THING_TYPE_SHELLY1L = new ThingTypeUID(BINDING_ID, "shelly1l");
-    public static final ThingTypeUID THING_TYPE_SHELLY1PM = new ThingTypeUID(BINDING_ID, "shelly1pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYEM = new ThingTypeUID(BINDING_ID, "shellyem");
-    public static final ThingTypeUID THING_TYPE_SHELLY3EM = new ThingTypeUID(BINDING_ID, "shellyem3");
+    public static final ThingTypeUID THING_TYPE_SHELLY1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLY1);
+    public static final ThingTypeUID THING_TYPE_SHELLY1L = new ThingTypeUID(BINDING_ID, MODEL_SHELLY1L);
+    public static final ThingTypeUID THING_TYPE_SHELLY1PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLY1PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYEM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYEM);
+    public static final ThingTypeUID THING_TYPE_SHELLY3EM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYEM3);
     public static final ThingTypeUID THING_TYPE_SHELLY2_RELAY = new ThingTypeUID(BINDING_ID, "shelly2-relay");
     public static final ThingTypeUID THING_TYPE_SHELLY2_ROLLER = new ThingTypeUID(BINDING_ID, "shelly2-roller");
     public static final ThingTypeUID THING_TYPE_SHELLY25_RELAY = new ThingTypeUID(BINDING_ID, "shelly25-relay");
     public static final ThingTypeUID THING_TYPE_SHELLY25_ROLLER = new ThingTypeUID(BINDING_ID, "shelly25-roller");
-    public static final ThingTypeUID THING_TYPE_SHELLY4PRO = new ThingTypeUID(BINDING_ID, "shelly4pro");
+    public static final ThingTypeUID THING_TYPE_SHELLY4PRO = new ThingTypeUID(BINDING_ID, MODEL_SHELLY4PRO);
     public static final ThingTypeUID THING_TYPE_SHELLYPLUG = new ThingTypeUID(BINDING_ID, "shellyplug");
     public static final ThingTypeUID THING_TYPE_SHELLYPLUGS = new ThingTypeUID(BINDING_ID, "shellyplugs");
     public static final ThingTypeUID THING_TYPE_SHELLYPLUGU1 = new ThingTypeUID(BINDING_ID, "shellyplugu1");
-    public static final ThingTypeUID THING_TYPE_SHELLYUNI = new ThingTypeUID(BINDING_ID, "shellyuni");
-    public static final ThingTypeUID THING_TYPE_SHELLYDIMMER = new ThingTypeUID(BINDING_ID, "shellydimmer");
-    public static final ThingTypeUID THING_TYPE_SHELLYDIMMER2 = new ThingTypeUID(BINDING_ID, "shellydimmer2");
-    public static final ThingTypeUID THING_TYPE_SHELLYIX3 = new ThingTypeUID(BINDING_ID, "shellyix3");
-    public static final ThingTypeUID THING_TYPE_SHELLYBULB = new ThingTypeUID(BINDING_ID, "shellybulb");
-    public static final ThingTypeUID THING_TYPE_SHELLYDUO = new ThingTypeUID(BINDING_ID, "shellybulbduo");
-    public static final ThingTypeUID THING_TYPE_SHELLYVINTAGE = new ThingTypeUID(BINDING_ID, "shellyvintage");
-    public static final ThingTypeUID THING_TYPE_SHELLYDUORGBW = new ThingTypeUID(BINDING_ID, "shellycolorbulb");
-    public static final ThingTypeUID THING_TYPE_SHELLYHT = new ThingTypeUID(BINDING_ID, "shellyht");
-    public static final ThingTypeUID THING_TYPE_SHELLYSENSE = new ThingTypeUID(BINDING_ID, "shellysense");
-    public static final ThingTypeUID THING_TYPE_SHELLYSMOKE = new ThingTypeUID(BINDING_ID, "shellysmoke");
-    public static final ThingTypeUID THING_TYPE_SHELLYGAS = new ThingTypeUID(BINDING_ID, "shellygas");
-    public static final ThingTypeUID THING_TYPE_SHELLYFLOOD = new ThingTypeUID(BINDING_ID, "shellyflood");
-    public static final ThingTypeUID THING_TYPE_SHELLYDOORWIN = new ThingTypeUID(BINDING_ID, "shellydw");
-    public static final ThingTypeUID THING_TYPE_SHELLYDOORWIN2 = new ThingTypeUID(BINDING_ID, "shellydw2");
-    public static final ThingTypeUID THING_TYPE_SHELLYTRV = new ThingTypeUID(BINDING_ID, "shellytrv");
-    public static final ThingTypeUID THING_TYPE_SHELLYBUTTON1 = new ThingTypeUID(BINDING_ID, "shellybutton1");
-    public static final ThingTypeUID THING_TYPE_SHELLYBUTTON2 = new ThingTypeUID(BINDING_ID, "shellybutton2");
-    public static final ThingTypeUID THING_TYPE_SHELLYMOTION = new ThingTypeUID(BINDING_ID, "shellymotion");
+    public static final ThingTypeUID THING_TYPE_SHELLYUNI = new ThingTypeUID(BINDING_ID, MODEL_SHELLYUNI);
+    public static final ThingTypeUID THING_TYPE_SHELLYDIMMER = new ThingTypeUID(BINDING_ID, MODEL_SHELLYDIMMER);
+    public static final ThingTypeUID THING_TYPE_SHELLYDIMMER2 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYDIMMER2);
+    public static final ThingTypeUID THING_TYPE_SHELLYIX3 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYIX3);
+    public static final ThingTypeUID THING_TYPE_SHELLYBULB = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBULB);
+    public static final ThingTypeUID THING_TYPE_SHELLYDUO = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBULBDUO);
+    public static final ThingTypeUID THING_TYPE_SHELLYVINTAGE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYVINTAGE);
+    public static final ThingTypeUID THING_TYPE_SHELLYDUORGBW = new ThingTypeUID(BINDING_ID, MODEL_SHELLYCOLORBULB);
+    public static final ThingTypeUID THING_TYPE_SHELLYHT = new ThingTypeUID(BINDING_ID, MODEL_SHELLYHT);
+    public static final ThingTypeUID THING_TYPE_SHELLYSENSE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYSENSE);
+    public static final ThingTypeUID THING_TYPE_SHELLYSMOKE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYSMOKE);
+    public static final ThingTypeUID THING_TYPE_SHELLYGAS = new ThingTypeUID(BINDING_ID, MODEL_SHELLYGAS);
+    public static final ThingTypeUID THING_TYPE_SHELLYFLOOD = new ThingTypeUID(BINDING_ID, MODEL_SHELLYFLOOD);
+    public static final ThingTypeUID THING_TYPE_SHELLYDOORWIN = new ThingTypeUID(BINDING_ID, MODEL_SHELLYDW);
+    public static final ThingTypeUID THING_TYPE_SHELLYDOORWIN2 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYDW2);
+    public static final ThingTypeUID THING_TYPE_SHELLYTRV = new ThingTypeUID(BINDING_ID, MODEL_SHELLYTRV);
+    public static final ThingTypeUID THING_TYPE_SHELLYBUTTON1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBUTTON1);
+    public static final ThingTypeUID THING_TYPE_SHELLYBUTTON2 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBUTTON2);
+    public static final ThingTypeUID THING_TYPE_SHELLYMOTION = new ThingTypeUID(BINDING_ID, MODEL_SHELLYMOTION);
     public static final ThingTypeUID THING_TYPE_SHELLYRGBW2_COLOR = new ThingTypeUID(BINDING_ID, "shellyrgbw2-color");
     public static final ThingTypeUID THING_TYPE_SHELLYRGBW2_WHITE = new ThingTypeUID(BINDING_ID, "shellyrgbw2-white");
     public static final ThingTypeUID THING_TYPE_SHELLYPROTECTED = new ThingTypeUID(BINDING_ID,
@@ -267,84 +352,84 @@ public class ShellyDevices {
             THING_TYPE_SHELLYUNKNOWN_STR);
 
     // Shelly Plus
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1 = new ThingTypeUID(BINDING_ID, "shellyplus1");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1PM = new ThingTypeUID(BINDING_ID, "shellyplus1pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1L = new ThingTypeUID(BINDING_ID, "shellyplus1l");
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS1);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS1PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUS1L = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS1L);
     public static final ThingTypeUID THING_TYPE_SHELLYPLUS2PM_RELAY = new ThingTypeUID(BINDING_ID,
-            "shellyplus2pm-relay");
+            MODEL_SHELLYPLUS2PM_RELAY);
     public static final ThingTypeUID THING_TYPE_SHELLYPLUS2PM_ROLLER = new ThingTypeUID(BINDING_ID,
-            "shellyplus2pm-roller");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUS2L = new ThingTypeUID(BINDING_ID, "shellyplus2l");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSHUTTER = new ThingTypeUID(BINDING_ID, "shellyplusshutter");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSI4 = new ThingTypeUID(BINDING_ID, "shellyplusi4");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSI4DC = new ThingTypeUID(BINDING_ID, "shellyplusi4dc");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSHT = new ThingTypeUID(BINDING_ID, "shellyplusht");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSUNI = new ThingTypeUID(BINDING_ID, "shellyplusuni");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSMOKE = new ThingTypeUID(BINDING_ID, "shellyplussmoke");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSFLOOD = new ThingTypeUID(BINDING_ID, "shellyplusflood");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPRESENCE = new ThingTypeUID(BINDING_ID, "shellypluspresence");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGS = new ThingTypeUID(BINDING_ID, "shellyplusplug");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGUS = new ThingTypeUID(BINDING_ID, "shellyplusplugus");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGCPM = new ThingTypeUID(BINDING_ID, "shellyplusplugcpm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGPM = new ThingTypeUID(BINDING_ID, "shellyplusplugpm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUGUSG4 = new ThingTypeUID(BINDING_ID, "shellyplugusg4");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMERUS = new ThingTypeUID(BINDING_ID, "shellypluswdus");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMER10V = new ThingTypeUID(BINDING_ID, "shellyplus10v");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMER = new ThingTypeUID(BINDING_ID, "shellyplusdimmer");
+            MODEL_SHELLYPLUS2PM_ROLLER);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUS2L = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS2L);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSHUTTER = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSSHUTTER);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSI4 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSI4);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSI4DC = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSI4DC);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSHT = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSHT);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSUNI = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSUNI);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSMOKE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSSMOKE);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSFLOOD = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSFLOOD);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPRESENCE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSPRESENCE);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGS = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSPLUG);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGUS = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSPLUGUS);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGCPM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSPLUGCPM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSPLUGPM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSPLUGPM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUGUSG4 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUGUSG4);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMERUS = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSWDUS);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMER10V = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS10V);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDIMMER = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSDIMMER);
     public static final ThingTypeUID THING_TYPE_SHELLYPLUSDALIDIMMER = new ThingTypeUID(BINDING_ID,
             "shellyplusdalidimmer");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSRGBWPM = new ThingTypeUID(BINDING_ID, "shellyplusrgbwpm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRORGBWWPM = new ThingTypeUID(BINDING_ID, "shellyprorgbwwpm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSTRIP = new ThingTypeUID(BINDING_ID, "shellyplusstrip");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSEM = new ThingTypeUID(BINDING_ID, "shellyplusem");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUS3EM63 = new ThingTypeUID(BINDING_ID, "shellyplus3em63");
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSBLUGW = new ThingTypeUID(BINDING_ID, "shellyblugw");
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSRGBWPM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSRGBWPM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRORGBWWPM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRORGBWWPM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSSTRIP = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSSTRIP);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSEM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSEM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUS3EM63 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUS3EM63);
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSBLUGW = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUGW);
 
     // Shelly Wall Display
     public static final ThingTypeUID THING_TYPE_SHELLYPLUSWALLDISPLAY = new ThingTypeUID(BINDING_ID,
-            "shellywalldisplay");
+            MODEL_SHELLYWALLDISPLAY);
 
     // Shelly Plus Mini Series
-    public static final ThingTypeUID THING_TYPE_SHELLYMINI_1 = new ThingTypeUID(BINDING_ID, "shelly1mini");
-    public static final ThingTypeUID THING_TYPE_SHELLYMINI_PM = new ThingTypeUID(BINDING_ID, "shellypmmini");
-    public static final ThingTypeUID THING_TYPE_SHELLYMINI_1PM = new ThingTypeUID(BINDING_ID, "shelly1pmmini");
-    public static final ThingTypeUID THING_TYPE_SHELLYMINI_EM = new ThingTypeUID(BINDING_ID, "shellyemmini");
+    public static final ThingTypeUID THING_TYPE_SHELLYMINI_1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLY1MINI);
+    public static final ThingTypeUID THING_TYPE_SHELLYMINI_PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPMMINI);
+    public static final ThingTypeUID THING_TYPE_SHELLYMINI_1PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLY1PMMINI);
+    public static final ThingTypeUID THING_TYPE_SHELLYMINI_EM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYEMMINI);
 
     // Shelly Pro
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO1 = new ThingTypeUID(BINDING_ID, "shellypro1");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO1PM = new ThingTypeUID(BINDING_ID, "shellypro1pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO1CB = new ThingTypeUID(BINDING_ID, "shellypro1cb");
-    public static final ThingTypeUID THING_TYPE_SHELLYPROCB = new ThingTypeUID(BINDING_ID, "shellyprocb");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO2 = new ThingTypeUID(BINDING_ID, "shellypro2");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO2PM_RELAY = new ThingTypeUID(BINDING_ID, "shellypro2pm-relay");
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO1);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO1PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO1PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO1CB = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO1CB);
+    public static final ThingTypeUID THING_TYPE_SHELLYPROCB = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPROCB);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO2 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO2);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO2PM_RELAY = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO2PM_RELAY);
     public static final ThingTypeUID THING_TYPE_SHELLYPRO2PM_ROLLER = new ThingTypeUID(BINDING_ID,
-            "shellypro2pm-roller");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO3 = new ThingTypeUID(BINDING_ID, "shellypro3");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO4PM = new ThingTypeUID(BINDING_ID, "shellypro4pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPROEM50 = new ThingTypeUID(BINDING_ID, "shellyproem50");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM = new ThingTypeUID(BINDING_ID, "shellypro3em");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM63 = new ThingTypeUID(BINDING_ID, "shellypro3em63");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM400 = new ThingTypeUID(BINDING_ID, "shellypro3em400");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER1PM = new ThingTypeUID(BINDING_ID, "shellyprodimmer1pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER2PM = new ThingTypeUID(BINDING_ID, "shellyprodm2pm");
-    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER10V = new ThingTypeUID(BINDING_ID, "shellyprodimmer10v");
+            MODEL_SHELLYPRO2PM_ROLLER);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO3 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO3);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO4PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO4PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPROEM50 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPROEM50);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO3EM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM63 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO3EM63);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRO3EM400 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRO3EM400);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER1PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRODIMMER1PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER2PM = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRODM2PM);
+    public static final ThingTypeUID THING_TYPE_SHELLYPRODIMMER10V = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPRODIMMER10V);
 
     // Shelly Gen3 Bulb Series
-    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDUOBULB = new ThingTypeUID(BINDING_ID, "shellyplusduobulb");
+    public static final ThingTypeUID THING_TYPE_SHELLYPLUSDUOBULB = new ThingTypeUID(BINDING_ID, MODEL_SHELLYPLUSDUOBULB);
     public static final ThingTypeUID THING_TYPE_SHELLYPLUSCOLORBULB = new ThingTypeUID(BINDING_ID,
-            "shellypluscolorbulb");
+            MODEL_SHELLYPLUSCOLORBULB);
 
     // Shelly Blu series
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUBUTTON1 = new ThingTypeUID(BINDING_ID, "shellyblubutton");
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUBUTTON1 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUBUTTON);
     public static final ThingTypeUID THING_TYPE_SHELLYBLUWALLSWITCH4 = new ThingTypeUID(BINDING_ID,
-            "shellybluwallswitch4");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLURCBUTTON4 = new ThingTypeUID(BINDING_ID, "shellyblurcbutton4");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUHT = new ThingTypeUID(BINDING_ID, "shellybluht");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUDW = new ThingTypeUID(BINDING_ID, "shellybludw");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUMOTION = new ThingTypeUID(BINDING_ID, "shellyblumotion");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUDISTANCE = new ThingTypeUID(BINDING_ID, "shellybludistance");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUREMOTE = new ThingTypeUID(BINDING_ID, "shellybluremote");
-    public static final ThingTypeUID THING_TYPE_SHELLYBLUWS90 = new ThingTypeUID(BINDING_ID, "shellybluws90");
+            MODEL_SHELLYBLUWALLSWITCH4);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLURCBUTTON4 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLURCBUTTON4);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUHT = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUHT);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUDW = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUDW);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUMOTION = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUMOTION);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUDISTANCE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUDISTANCE);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUREMOTE = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUREMOTE);
+    public static final ThingTypeUID THING_TYPE_SHELLYBLUWS90 = new ThingTypeUID(BINDING_ID, MODEL_SHELLYBLUWS90);
 
     /*
      * Thing type classes: Various logic is depending on device types/classes
@@ -669,77 +754,77 @@ public class ShellyDevices {
      */
     public static final Map<String, ThingTypeUID> THING_TYPE_BY_SERVICE_NAME = Map.ofEntries(
             // Shelly Gen1
-            Map.entry("shelly1", THING_TYPE_SHELLY1), //
-            Map.entry("shelly1pm", THING_TYPE_SHELLY1PM), //
-            Map.entry("shelly1l", THING_TYPE_SHELLY1L), //
-            Map.entry("shellyem3", THING_TYPE_SHELLY3EM), // Product name is 3EM
-            Map.entry("shellyem", THING_TYPE_SHELLYEM), //
-            Map.entry("shelly4pro", THING_TYPE_SHELLY4PRO), //
-            Map.entry("shellydimmer2", THING_TYPE_SHELLYDIMMER2), //
-            Map.entry("shellydimmer", THING_TYPE_SHELLYDIMMER), //
-            Map.entry("shellyix3", THING_TYPE_SHELLYIX3), //
-            Map.entry("shellycolorbulb", THING_TYPE_SHELLYDUORGBW),
-            Map.entry("shellyvintage", THING_TYPE_SHELLYVINTAGE), //
-            Map.entry("shellybulb", THING_TYPE_SHELLYBULB), //
-            Map.entry("shellybulbduo", THING_TYPE_SHELLYDUO), //
-            Map.entry("shellyht", THING_TYPE_SHELLYHT), //
-            Map.entry("shellysmoke", THING_TYPE_SHELLYSMOKE), //
-            Map.entry("shellygas", THING_TYPE_SHELLYGAS), //
-            Map.entry("shellyflood", THING_TYPE_SHELLYFLOOD), //
-            Map.entry("shellytrv", THING_TYPE_SHELLYTRV), //
-            Map.entry("shellydw", THING_TYPE_SHELLYDOORWIN), //
-            Map.entry("shellydw2", THING_TYPE_SHELLYDOORWIN2), //
-            Map.entry("shellysense", THING_TYPE_SHELLYSENSE), //
-            Map.entry("shellybutton1", THING_TYPE_SHELLYBUTTON1), //
-            Map.entry("shellybutton2", THING_TYPE_SHELLYBUTTON2), //
-            Map.entry("shellyuni", THING_TYPE_SHELLYUNI), //
-            Map.entry("shellymotion", THING_TYPE_SHELLYMOTION),
+            Map.entry(MODEL_SHELLY1, THING_TYPE_SHELLY1), //
+            Map.entry(MODEL_SHELLY1PM, THING_TYPE_SHELLY1PM), //
+            Map.entry(MODEL_SHELLY1L, THING_TYPE_SHELLY1L), //
+            Map.entry(MODEL_SHELLYEM3, THING_TYPE_SHELLY3EM), // Product name is 3EM
+            Map.entry(MODEL_SHELLYEM, THING_TYPE_SHELLYEM), //
+            Map.entry(MODEL_SHELLY4PRO, THING_TYPE_SHELLY4PRO), //
+            Map.entry(MODEL_SHELLYDIMMER2, THING_TYPE_SHELLYDIMMER2), //
+            Map.entry(MODEL_SHELLYDIMMER, THING_TYPE_SHELLYDIMMER), //
+            Map.entry(MODEL_SHELLYIX3, THING_TYPE_SHELLYIX3), //
+            Map.entry(MODEL_SHELLYCOLORBULB, THING_TYPE_SHELLYDUORGBW),
+            Map.entry(MODEL_SHELLYVINTAGE, THING_TYPE_SHELLYVINTAGE), //
+            Map.entry(MODEL_SHELLYBULB, THING_TYPE_SHELLYBULB), //
+            Map.entry(MODEL_SHELLYBULBDUO, THING_TYPE_SHELLYDUO), //
+            Map.entry(MODEL_SHELLYHT, THING_TYPE_SHELLYHT), //
+            Map.entry(MODEL_SHELLYSMOKE, THING_TYPE_SHELLYSMOKE), //
+            Map.entry(MODEL_SHELLYGAS, THING_TYPE_SHELLYGAS), //
+            Map.entry(MODEL_SHELLYFLOOD, THING_TYPE_SHELLYFLOOD), //
+            Map.entry(MODEL_SHELLYTRV, THING_TYPE_SHELLYTRV), //
+            Map.entry(MODEL_SHELLYDW, THING_TYPE_SHELLYDOORWIN), //
+            Map.entry(MODEL_SHELLYDW2, THING_TYPE_SHELLYDOORWIN2), //
+            Map.entry(MODEL_SHELLYSENSE, THING_TYPE_SHELLYSENSE), //
+            Map.entry(MODEL_SHELLYBUTTON1, THING_TYPE_SHELLYBUTTON1), //
+            Map.entry(MODEL_SHELLYBUTTON2, THING_TYPE_SHELLYBUTTON2), //
+            Map.entry(MODEL_SHELLYUNI, THING_TYPE_SHELLYUNI), //
+            Map.entry(MODEL_SHELLYMOTION, THING_TYPE_SHELLYMOTION),
             Map.entry("shellymotionsensor", THING_TYPE_SHELLYMOTION),
             Map.entry("shellymotion2", THING_TYPE_SHELLYMOTION),
 
             // Shelly Plus Series
-            Map.entry("shellyplus1", THING_TYPE_SHELLYPLUS1), //
+            Map.entry(MODEL_SHELLYPLUS1, THING_TYPE_SHELLYPLUS1), //
             Map.entry("shelly1g3", THING_TYPE_SHELLYPLUS1), //
             Map.entry("shelly1g4", THING_TYPE_SHELLYPLUS1), //
-            Map.entry("shellyplus1pm", THING_TYPE_SHELLYPLUS1PM), //
+            Map.entry(MODEL_SHELLYPLUS1PM, THING_TYPE_SHELLYPLUS1PM), //
             Map.entry("shelly1pmg3", THING_TYPE_SHELLYPLUS1PM), //
             Map.entry("shelly1pmg4", THING_TYPE_SHELLYPLUS1PM), //
-            Map.entry("shellyplus1l", THING_TYPE_SHELLYPLUS1L), //
+            Map.entry(MODEL_SHELLYPLUS1L, THING_TYPE_SHELLYPLUS1L), //
             Map.entry("shelly1lg4", THING_TYPE_SHELLYPLUS1L), //
-            Map.entry("shellyplus2pm-relay", THING_TYPE_SHELLYPLUS2PM_RELAY),
-            Map.entry("shellyplus2pm-roller", THING_TYPE_SHELLYPLUS2PM_ROLLER),
+            Map.entry(MODEL_SHELLYPLUS2PM_RELAY, THING_TYPE_SHELLYPLUS2PM_RELAY),
+            Map.entry(MODEL_SHELLYPLUS2PM_ROLLER, THING_TYPE_SHELLYPLUS2PM_ROLLER),
             Map.entry("shelly2pmg4", THING_TYPE_SHELLYPLUS2PM_RELAY),
-            Map.entry("shellyplusshutter", THING_TYPE_SHELLYPLUSSHUTTER),
-            Map.entry("shellyplus2l", THING_TYPE_SHELLYPLUS2L), //
+            Map.entry(MODEL_SHELLYPLUSSHUTTER, THING_TYPE_SHELLYPLUSSHUTTER),
+            Map.entry(MODEL_SHELLYPLUS2L, THING_TYPE_SHELLYPLUS2L), //
             Map.entry("shelly2lg4", THING_TYPE_SHELLYPLUS2L), //
             Map.entry("shellyplugu1", THING_TYPE_SHELLYPLUGU1), //
             Map.entry("shellyplugus", THING_TYPE_SHELLYPLUSPLUGUS),
-            Map.entry("shellyplusplug", THING_TYPE_SHELLYPLUSPLUGS), //
+            Map.entry(MODEL_SHELLYPLUSPLUG, THING_TYPE_SHELLYPLUSPLUGS), //
             Map.entry("shellyplusplugs", THING_TYPE_SHELLYPLUSPLUGS), //
             Map.entry("shellyplugsg3", THING_TYPE_SHELLYPLUSPLUGS),
             Map.entry("shellyplugmg3", THING_TYPE_SHELLYPLUSPLUGS),
             Map.entry("shellyoutdoorsg3", THING_TYPE_SHELLYPLUSPLUGS),
-            Map.entry("shellyplusplugus", THING_TYPE_SHELLYPLUSPLUGUS),
-            Map.entry("shellyplugusg4", THING_TYPE_SHELLYPLUGUSG4),
-            Map.entry("shellyplusplugcpm", THING_TYPE_SHELLYPLUSPLUGCPM),
+            Map.entry(MODEL_SHELLYPLUSPLUGUS, THING_TYPE_SHELLYPLUSPLUGUS),
+            Map.entry(MODEL_SHELLYPLUGUSG4, THING_TYPE_SHELLYPLUGUSG4),
+            Map.entry(MODEL_SHELLYPLUSPLUGCPM, THING_TYPE_SHELLYPLUSPLUGCPM),
             Map.entry("shellyplugpmg3", THING_TYPE_SHELLYPLUSPLUGPM),
             Map.entry("shellyplugpmgen3", THING_TYPE_SHELLYPLUSPLUGPM),
-            Map.entry("shellyplusplugpm", THING_TYPE_SHELLYPLUSPLUGPM),
-            Map.entry("shellyplusi4", THING_TYPE_SHELLYPLUSI4), //
+            Map.entry(MODEL_SHELLYPLUSPLUGPM, THING_TYPE_SHELLYPLUSPLUGPM),
+            Map.entry(MODEL_SHELLYPLUSI4, THING_TYPE_SHELLYPLUSI4), //
             Map.entry("shellyi4g3", THING_TYPE_SHELLYPLUSI4), //
             Map.entry("shellyi4g4", THING_TYPE_SHELLYPLUSI4), //
-            Map.entry("shellyplusi4dc", THING_TYPE_SHELLYPLUSI4DC), //
-            Map.entry("shellyplusht", THING_TYPE_SHELLYPLUSHT), //
+            Map.entry(MODEL_SHELLYPLUSI4DC, THING_TYPE_SHELLYPLUSI4DC), //
+            Map.entry(MODEL_SHELLYPLUSHT, THING_TYPE_SHELLYPLUSHT), //
             Map.entry("shellyazht", THING_TYPE_SHELLYPLUSHT), //
-            Map.entry("shellyplussmoke", THING_TYPE_SHELLYPLUSSMOKE),
-            Map.entry("shellyplusflood", THING_TYPE_SHELLYPLUSFLOOD), //
+            Map.entry(MODEL_SHELLYPLUSSMOKE, THING_TYPE_SHELLYPLUSSMOKE),
+            Map.entry(MODEL_SHELLYPLUSFLOOD, THING_TYPE_SHELLYPLUSFLOOD), //
             Map.entry("shellyfloodg4", THING_TYPE_SHELLYPLUSFLOOD),
             Map.entry("shellyfloodsg4", THING_TYPE_SHELLYPLUSFLOOD),
-            Map.entry("shellyplusuni", THING_TYPE_SHELLYPLUSUNI),
-            Map.entry("shellypluswdus", THING_TYPE_SHELLYPLUSDIMMERUS),
+            Map.entry(MODEL_SHELLYPLUSUNI, THING_TYPE_SHELLYPLUSUNI),
+            Map.entry(MODEL_SHELLYPLUSWDUS, THING_TYPE_SHELLYPLUSDIMMERUS),
             Map.entry("shellydimmerg4us", THING_TYPE_SHELLYPLUSDIMMERUS),
-            Map.entry("shellyplus10v", THING_TYPE_SHELLYPLUSDIMMER10V),
-            Map.entry("shellyplusdimmer", THING_TYPE_SHELLYPLUSDIMMER),
+            Map.entry(MODEL_SHELLYPLUS10V, THING_TYPE_SHELLYPLUSDIMMER10V),
+            Map.entry(MODEL_SHELLYPLUSDIMMER, THING_TYPE_SHELLYPLUSDIMMER),
             Map.entry("shellydimmerg3", THING_TYPE_SHELLYPLUSDIMMER),
             Map.entry("shellydimmerg4", THING_TYPE_SHELLYPLUSDIMMER),
             Map.entry("shellyddimmerg3", THING_TYPE_SHELLYPLUSDALIDIMMER),
@@ -747,77 +832,77 @@ public class ShellyDevices {
             Map.entry("shellyplus010v", THING_TYPE_SHELLYPLUSDIMMER10V), // Gen2 alt
             Map.entry("shelly0110dimg3", THING_TYPE_SHELLYPLUSDIMMER10V), // Gen3
             Map.entry("shelly0110dimg4", THING_TYPE_SHELLYPLUSDIMMER10V), // Gen4
-            Map.entry("shellyplusrgbwpm", THING_TYPE_SHELLYPLUSRGBWPM),
-            Map.entry("shellyprorgbwwpm", THING_TYPE_SHELLYPRORGBWWPM),
-            Map.entry("shellyplusstrip", THING_TYPE_SHELLYPLUSSTRIP), //
+            Map.entry(MODEL_SHELLYPLUSRGBWPM, THING_TYPE_SHELLYPLUSRGBWPM),
+            Map.entry(MODEL_SHELLYPRORGBWWPM, THING_TYPE_SHELLYPRORGBWWPM),
+            Map.entry(MODEL_SHELLYPLUSSTRIP, THING_TYPE_SHELLYPLUSSTRIP), //
             Map.entry("shellypstripg4", THING_TYPE_SHELLYPLUSSTRIP),
-            Map.entry("shellyblugw", THING_TYPE_SHELLYPLUSBLUGW), //
+            Map.entry(MODEL_SHELLYBLUGW, THING_TYPE_SHELLYPLUSBLUGW), //
             Map.entry("shellyblugwg3", THING_TYPE_SHELLYPLUSBLUGW), //
-            Map.entry("shellyplusem", THING_TYPE_SHELLYPLUSEM), //
+            Map.entry(MODEL_SHELLYPLUSEM, THING_TYPE_SHELLYPLUSEM), //
             Map.entry("shellyemg3", THING_TYPE_SHELLYPLUSEM), //
             Map.entry("shellyemg4", THING_TYPE_SHELLYPLUSEM), //
-            Map.entry("shellyplus3em63", THING_TYPE_SHELLYPLUS3EM63), //
+            Map.entry(MODEL_SHELLYPLUS3EM63, THING_TYPE_SHELLYPLUS3EM63), //
             Map.entry("shelly3em63g3", THING_TYPE_SHELLYPLUS3EM63), //
 
             // Wall Display
-            Map.entry("shellywalldisplay", THING_TYPE_SHELLYPLUSWALLDISPLAY),
+            Map.entry(MODEL_SHELLYWALLDISPLAY, THING_TYPE_SHELLYPLUSWALLDISPLAY),
 
             // Shelly Plus Mini Series
-            Map.entry("shelly1mini", THING_TYPE_SHELLYMINI_1), //
+            Map.entry(MODEL_SHELLY1MINI, THING_TYPE_SHELLYMINI_1), //
             Map.entry("shelly1minig3", THING_TYPE_SHELLYMINI_1), //
             Map.entry("shelly1minig4", THING_TYPE_SHELLYMINI_1), //
-            Map.entry("shellypmmini", THING_TYPE_SHELLYMINI_PM), //
+            Map.entry(MODEL_SHELLYPMMINI, THING_TYPE_SHELLYMINI_PM), //
             Map.entry("shellypmminig3", THING_TYPE_SHELLYMINI_PM), //
-            Map.entry("shellyemmini", THING_TYPE_SHELLYMINI_EM), // PM device was renamed to EM
+            Map.entry(MODEL_SHELLYEMMINI, THING_TYPE_SHELLYMINI_EM), // PM device was renamed to EM
             Map.entry("shellyemminig4", THING_TYPE_SHELLYMINI_EM),
-            Map.entry("shelly1pmmini", THING_TYPE_SHELLYMINI_1PM), //
+            Map.entry(MODEL_SHELLY1PMMINI, THING_TYPE_SHELLYMINI_1PM), //
             Map.entry("shelly1pmminig3", THING_TYPE_SHELLYMINI_1PM),
             Map.entry("shelly1pmminig4", THING_TYPE_SHELLYMINI_1PM),
 
             // Shelly Pro Series
-            Map.entry("shellypro1", THING_TYPE_SHELLYPRO1), //
-            Map.entry("shellypro1pm", THING_TYPE_SHELLYPRO1PM), //
-            Map.entry("shellyprocb", THING_TYPE_SHELLYPROCB), //
-            Map.entry("shellypro1cb", THING_TYPE_SHELLYPROCB), //
+            Map.entry(MODEL_SHELLYPRO1, THING_TYPE_SHELLYPRO1), //
+            Map.entry(MODEL_SHELLYPRO1PM, THING_TYPE_SHELLYPRO1PM), //
+            Map.entry(MODEL_SHELLYPROCB, THING_TYPE_SHELLYPROCB), //
+            Map.entry(MODEL_SHELLYPRO1CB, THING_TYPE_SHELLYPROCB), //
             Map.entry("shellypro2cb", THING_TYPE_SHELLYPROCB), //
             Map.entry("shellypro3cb", THING_TYPE_SHELLYPROCB), //
             Map.entry("shellypro4cb", THING_TYPE_SHELLYPROCB), //
-            Map.entry("shellypro2pm-relay", THING_TYPE_SHELLYPRO2PM_RELAY),
-            Map.entry("shellypro2pm-roller", THING_TYPE_SHELLYPRO2PM_ROLLER),
-            Map.entry("shellypro2", THING_TYPE_SHELLYPRO2), //
-            Map.entry("shellypro3", THING_TYPE_SHELLYPRO3), //
-            Map.entry("shellypro4pm", THING_TYPE_SHELLYPRO4PM), //
-            Map.entry("shellyproem50", THING_TYPE_SHELLYPROEM50), //
-            Map.entry("shellypro3em", THING_TYPE_SHELLYPRO3EM), //
-            Map.entry("shellypro3em63", THING_TYPE_SHELLYPRO3EM63), //
+            Map.entry(MODEL_SHELLYPRO2PM_RELAY, THING_TYPE_SHELLYPRO2PM_RELAY),
+            Map.entry(MODEL_SHELLYPRO2PM_ROLLER, THING_TYPE_SHELLYPRO2PM_ROLLER),
+            Map.entry(MODEL_SHELLYPRO2, THING_TYPE_SHELLYPRO2), //
+            Map.entry(MODEL_SHELLYPRO3, THING_TYPE_SHELLYPRO3), //
+            Map.entry(MODEL_SHELLYPRO4PM, THING_TYPE_SHELLYPRO4PM), //
+            Map.entry(MODEL_SHELLYPROEM50, THING_TYPE_SHELLYPROEM50), //
+            Map.entry(MODEL_SHELLYPRO3EM, THING_TYPE_SHELLYPRO3EM), //
+            Map.entry(MODEL_SHELLYPRO3EM63, THING_TYPE_SHELLYPRO3EM63), //
             Map.entry("shellypro3em3ct63", THING_TYPE_SHELLYPRO3EM63), //
-            Map.entry("shellypro3em400", THING_TYPE_SHELLYPRO3EM400),
-            Map.entry("shellyprodimmer1pm", THING_TYPE_SHELLYPRODIMMER1PM),
+            Map.entry(MODEL_SHELLYPRO3EM400, THING_TYPE_SHELLYPRO3EM400),
+            Map.entry(MODEL_SHELLYPRODIMMER1PM, THING_TYPE_SHELLYPRODIMMER1PM),
             Map.entry("shellyprodm1pm", THING_TYPE_SHELLYPRODIMMER1PM),
             Map.entry("shellyprodimmer2pm", THING_TYPE_SHELLYPRODIMMER2PM),
-            Map.entry("shellyprodm2pm", THING_TYPE_SHELLYPRODIMMER2PM),
-            Map.entry("shellyprodimmer10v", THING_TYPE_SHELLYPRODIMMER10V),
+            Map.entry(MODEL_SHELLYPRODM2PM, THING_TYPE_SHELLYPRODIMMER2PM),
+            Map.entry(MODEL_SHELLYPRODIMMER10V, THING_TYPE_SHELLYPRODIMMER10V),
             Map.entry("shellypro0110pm", THING_TYPE_SHELLYPRODIMMER10V),
 
             // Shelly Gen3 Bulb Series - firmware mDNS name and thing-type-id alias both map to the same UID
             Map.entry("shellyduobulbg3", THING_TYPE_SHELLYPLUSDUOBULB), //
-            Map.entry("shellyplusduobulb", THING_TYPE_SHELLYPLUSDUOBULB), //
+            Map.entry(MODEL_SHELLYPLUSDUOBULB, THING_TYPE_SHELLYPLUSDUOBULB), //
             Map.entry("shellycolorblbg3", THING_TYPE_SHELLYPLUSCOLORBULB), //
-            Map.entry("shellypluscolorbulb", THING_TYPE_SHELLYPLUSCOLORBULB), //
+            Map.entry(MODEL_SHELLYPLUSCOLORBULB, THING_TYPE_SHELLYPLUSCOLORBULB), //
 
             // Shelly BLU Series
-            Map.entry("shellyblubutton", THING_TYPE_SHELLYBLUBUTTON1), //
-            Map.entry("shellybluwallswitch4", THING_TYPE_SHELLYBLUWALLSWITCH4), //
-            Map.entry("shellyblurcbutton4", THING_TYPE_SHELLYBLURCBUTTON4), //
-            Map.entry("shellybluht", THING_TYPE_SHELLYBLUHT), //
-            Map.entry("shellybludw", THING_TYPE_SHELLYBLUDW), //
-            Map.entry("shellyblumotion", THING_TYPE_SHELLYBLUMOTION), //
-            Map.entry("shellybludistance", THING_TYPE_SHELLYBLUDISTANCE), //
-            Map.entry("shellybluremote", THING_TYPE_SHELLYBLUREMOTE), //
-            Map.entry("shellybluws90", THING_TYPE_SHELLYBLUWS90), //
+            Map.entry(MODEL_SHELLYBLUBUTTON, THING_TYPE_SHELLYBLUBUTTON1), //
+            Map.entry(MODEL_SHELLYBLUWALLSWITCH4, THING_TYPE_SHELLYBLUWALLSWITCH4), //
+            Map.entry(MODEL_SHELLYBLURCBUTTON4, THING_TYPE_SHELLYBLURCBUTTON4), //
+            Map.entry(MODEL_SHELLYBLUHT, THING_TYPE_SHELLYBLUHT), //
+            Map.entry(MODEL_SHELLYBLUDW, THING_TYPE_SHELLYBLUDW), //
+            Map.entry(MODEL_SHELLYBLUMOTION, THING_TYPE_SHELLYBLUMOTION), //
+            Map.entry(MODEL_SHELLYBLUDISTANCE, THING_TYPE_SHELLYBLUDISTANCE), //
+            Map.entry(MODEL_SHELLYBLUREMOTE, THING_TYPE_SHELLYBLUREMOTE), //
+            Map.entry(MODEL_SHELLYBLUWS90, THING_TYPE_SHELLYBLUWS90), //
 
             // Presence sensor
-            Map.entry("shellypluspresence", THING_TYPE_SHELLYPLUSPRESENCE), //
+            Map.entry(MODEL_SHELLYPLUSPRESENCE, THING_TYPE_SHELLYPLUSPRESENCE), //
             Map.entry("shellypresenceg4", THING_TYPE_SHELLYPLUSPRESENCE), //
             Map.entry("shellypresence", THING_TYPE_SHELLYPLUSPRESENCE), // older firmware
 

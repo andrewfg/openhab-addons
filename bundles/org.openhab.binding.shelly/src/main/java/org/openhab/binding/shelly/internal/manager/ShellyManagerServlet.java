@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
 
@@ -84,15 +85,15 @@ public class ShellyManagerServlet extends HttpServlet {
         }
 
         String path = getString(request.getRequestURI()).toLowerCase(Locale.ROOT);
-        response.setHeader("Cache-Control", "no-store");
-        response.setHeader("X-Frame-Options", "SAMEORIGIN");
+        response.setHeader(HTTP_CACHE_CONTROL, "no-store");
+        response.setHeader(HTTP_X_FRAME_OPTIONS, "SAMEORIGIN");
         if (ShellyManagerAuth.LOGIN_URI.equals(path)) {
             auth.handleLogin(request, response);
             return;
         }
 
-        boolean get = "GET".equals(request.getMethod());
-        boolean post = "POST".equals(request.getMethod());
+        boolean get = HTTP_GET.equals(request.getMethod());
+        boolean post = HTTP_POST.equals(request.getMethod());
         if (!get && !post) {
             response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             return;

@@ -538,7 +538,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         }
         Shelly2RpcBaseMessage response = gson.fromJson(json, Shelly2RpcBaseMessage.class);
         if (response == null) {
-            throw new ShellyApiException("Unable to convert API result to object");
+            throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
         }
         if (response.result != null) {
             // return sub element result as requested class type
@@ -551,7 +551,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
             @Nullable
             T result = gson.fromJson(json, classOfT == String.class ? Shelly2RpcBaseMessage.class : classOfT);
             if (result == null) {
-                throw new ShellyApiException("Unable to convert API result to object");
+                throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
             }
             return result;
         }
@@ -766,7 +766,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         int rIdx = getRelayIdx(profile, relayId);
         if (profile.hasRelays) {
             if (rIdx == -1) {
-                throw new IllegalArgumentException("Update for invalid relay index");
+                throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_RELAY_INDEX);
             }
             rstatus = status.relays.get(rIdx);
         } else {
@@ -847,7 +847,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         int rIdx = getRelayIdx(profile, breakerId);
         if (profile.hasRelays) {
             if (rIdx == -1) {
-                throw new IllegalArgumentException("Update for invalid relay index");
+                throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_RELAY_INDEX);
             }
             rstatus = status.relays.get(rIdx);
         } else {

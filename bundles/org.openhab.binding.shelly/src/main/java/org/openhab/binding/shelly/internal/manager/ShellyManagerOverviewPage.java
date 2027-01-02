@@ -175,7 +175,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                         ShellyVersionComparator comparator = new ShellyVersionComparator();
                         if (!version.equalsIgnoreCase(pVersion) && !version.equalsIgnoreCase(bVersion)
                                 && comparator.compare(version, SHELLY_API_MIN_FWCOIOT) >= 0
-                                || version.contains("master")) {
+                                || version.contains(VERSION_MASTER)) {
                             html += "\t\t\t\t\t<option value=\"" + updateUrl + "&amp;" + URLPARM_VERSION + "="
                                     + urlEncode(version) + "\">" + escapeHtml(version) + "</option>\n";
                         }
@@ -270,23 +270,23 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
 
         ShellyDeviceAlarm lastAlarm = stats.lastAlarm.get();
         if (lastAlarm != null && lastAlarm.message().equalsIgnoreCase(ALARM_TYPE_RESTARTED)) {
-            result.put("Device Alarm", ALARM_TYPE_RESTARTED + " (" + convertTimestamp(lastAlarm.timeStamp()) + ")");
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_RESTARTED + " (" + convertTimestamp(lastAlarm.timeStamp()) + ")");
         }
 
         if (getBool(profile.status.overtemperature)) {
-            result.put("Device Alarm", ALARM_TYPE_OVERTEMP);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_OVERTEMP);
         }
         if (getBool(profile.status.overload)) {
-            result.put("Device Alarm", ALARM_TYPE_OVERLOAD);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_OVERLOAD);
         }
         if (getBool(profile.status.loaderror)) {
-            result.put("Device Alarm", ALARM_TYPE_LOADERR);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_LOADERR);
         }
         if (profile.isSensor) {
             State sensorError = handler.getChannelValue(CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ERROR);
             if (sensorError != UnDefType.NULL) {
                 if (!sensorError.toString().isEmpty()) {
-                    result.put("Device Alarm", ALARM_TYPE_SENSOR_ERROR);
+                    result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_SENSOR_ERROR);
                 }
             }
         }
