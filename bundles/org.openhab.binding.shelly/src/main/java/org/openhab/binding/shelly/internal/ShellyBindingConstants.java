@@ -672,6 +672,7 @@ public class ShellyBindingConstants {
     public static final String ERR_API_TIMEOUT_OR_INCONSISTENT_RESULT = "API Timeout or inconsistent result";
     public static final String ERR_INVALID_ROLLERINDEX_ON_GETROLLERSTATUS = "Invalid rollerIndex on getRollerStatus";
     public static final String ERR_INVALID_SCRIPT_ID = "Invalid Script Id";
+    public static final String ERR_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL = "Invalid value type for roller control/position";
     public static final String ERR_METER_RESET_IS_ONLY_SUPPORTED_BY_THE_LIGHT_COMPONENT = "Meter reset is only supported by the Light component";
     public static final String ERR_NO_RELAY_SETTINGS = "No relay settings";
     public static final String ERR_ROLLER_POSITION = "roller position";
@@ -679,6 +680,7 @@ public class ShellyBindingConstants {
     public static final String ERR_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID = "Script.Create returned no script id";
     public static final String ERR_THING_PROFILE_NOT_INITIALIZED = "Thing/profile not initialized!";
     public static final String ERR_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
+    public static final String ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type ";
     public static final String ERR_UNKNOWN_INVALID_HOST = "Unknown/invalid host: ";
     public static final String ERR_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
     public static final String ERR_VERSIONSTRING_IS_NULL = "versionString is null";
@@ -801,7 +803,6 @@ public class ShellyBindingConstants {
     public static final String LABEL_WEAK_WIFI_SIGNAL = "Weak WiFi Signal";
 
     public static final String MARKER_NOT_CALIBRATED = "not calibrated";
-    public static final String MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
 
     public static final String MEDIA_IMAGE_PNG = "image/png";
     public static final String MEDIA_TEXT_HTML = "text/html";
@@ -858,12 +859,9 @@ public class ShellyBindingConstants {
     public static final String MSG_CONFIG_STATUS_ERROR_NETWORK_CONFIG = "config-status.error.network-config";
     public static final String MSG_CONFIG_STATUS_ERROR_RESOLVE_FAILED = "config-status.error.resolve-failed";
     public static final String MSG_DIMMER_NOT_CALIBRATED = "dimmer.not-calibrated";
-    public static final String MSG_FROM_JSON_LPAREN_SYNTAX_SLASH_FORMAT_ERROR_COLON = " from JSON (syntax/format error: ";
     public static final String MSG_FWUPDATE_CONFIRM = "fwupdate.confirm";
     public static final String MSG_FWUPDATE_FAILED = "fwupdate.failed";
     public static final String MSG_FWUPDATE_NOTFOUND = "fwupdate.notfound";
-    public static final String MSG_HTTP_USER_SLASH_PASSWORD_EQ = "HTTP user/password=";
-    public static final String MSG_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL_SLASH_POSI = "Invalid value type for roller control/position";
     public static final String MSG_MANAGER_ACTION_CHECKUPD_NEW = "manager.action.checkupd.new";
     public static final String MSG_OFFLINE_CONF_ERROR_ACCESS_DENIED = "offline.conf-error-access-denied";
     public static final String MSG_OFFLINE_CONF_ERROR_NO_CREDENTIALS = "offline.conf-error-no-credentials";

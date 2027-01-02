@@ -297,7 +297,7 @@ public class ShellyRelayHandler extends ShellyBaseHandler {
                 position = decimalCommand.intValue();
             } else {
                 throw new IllegalArgumentException(
-                        MSG_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL_SLASH_POSI + command.getClass().toString());
+                        ERR_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL + command.getClass().toString());
             }
 
             // take position from RollerShutter control and map to Shelly positon

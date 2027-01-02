@@ -58,7 +58,6 @@ import com.google.gson.JsonSyntaxException;
  */
 @NonNullByDefault
 public class ShellyUtils {
-    private static final String PRE = "Unable to create object of type ";
     public static final DateTimeFormatter DATE_TIME = DateTimeFormatter.ofPattern(DateTimeType.DATE_PATTERN);
 
     public static <T> T fromJson(Gson gson, @Nullable String json, Class<T> classOfT) throws ShellyApiException {
@@ -76,7 +75,7 @@ public class ShellyUtils {
 
         if (json == null) {
             if (exceptionOnNull) {
-                throw new IllegalArgumentException(PRE + className + ": json is null!");
+                throw new IllegalArgumentException(ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE + className + ": json is null!");
             } else {
                 return null;
             }
@@ -85,21 +84,22 @@ public class ShellyUtils {
         if (classOfT.isInstance(json)) {
             return wrap(classOfT).cast(json);
         } else if (json.isEmpty()) { // update GSON might return null
-            throw new ShellyApiException(PRE + className + " from empty JSON");
+            throw new ShellyApiException(ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE + className + " from empty JSON");
         } else {
             try {
                 @Nullable
                 T obj = gson.fromJson(json, classOfT);
                 if ((obj == null) && exceptionOnNull) { // new in OH3: fromJson may return null
-                    throw new ShellyApiException(PRE + className + " from JSON: " + json);
+                    throw new ShellyApiException(
+                            ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE + className + " from JSON: " + json);
                 }
                 return obj;
             } catch (JsonSyntaxException e) {
-                throw new ShellyApiException(PRE + className + MSG_FROM_JSON_LPAREN_SYNTAX_SLASH_FORMAT_ERROR_COLON
-                        + e.getMessage() + "): " + json, e);
+                throw new ShellyApiException(ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE + className
+                        + " from JSON (syntax/format error: " + e.getMessage() + "): " + json, e);
             } catch (RuntimeException e) {
-                throw new ShellyApiException(
-                        PRE + className + " from JSON (" + getString(e.getMessage() + "), JSON=" + json), e);
+                throw new ShellyApiException(ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE + className + " from JSON ("
+                        + getString(e.getMessage() + "), JSON=" + json), e);
             }
         }
     }

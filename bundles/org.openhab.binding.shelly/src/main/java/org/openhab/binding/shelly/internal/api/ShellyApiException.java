@@ -104,7 +104,7 @@ public class ShellyApiException extends Exception {
     }
 
     public boolean isJsonError() {
-        return getString(getMessage()).startsWith(MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
+        return getString(getMessage()).startsWith(ERR_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
     }
 
     public boolean isApiException() {
