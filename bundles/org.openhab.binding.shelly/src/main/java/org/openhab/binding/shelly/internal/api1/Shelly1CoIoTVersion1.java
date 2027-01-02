@@ -309,7 +309,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 sen.type = "T";
                 sen.desc = COIOT_TEMPERATURE_F_CAPITAL;
                 break;
-            case COIOT_OVERTEMP:
+            case COIOT_OVERTEMP_LOWERCASE:
                 sen.type = "S";
                 sen.desc = COIOT_OVERTEMP;
                 break;
@@ -330,7 +330,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 sen.type = "B";
                 sen.desc = SENSOR_BATTERY;
                 break;
-            case COIOT_OVERTEMP:
+            case COIOT_OVERTEMP_LOWERCASE:
                 sen.type = "S";
                 sen.desc = COIOT_OVERTEMP;
                 break;

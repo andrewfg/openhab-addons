@@ -632,6 +632,7 @@ public class ShellyBindingConstants {
     public static final String COIOT_NETWORK_INITIALIZATION_FAILED = "Network initialization failed";
     public static final String COIOT_OUTPUT = "Output";
     public static final String COIOT_OVERTEMP = "Overtemp";
+    public static final String COIOT_OVERTEMP_LOWERCASE = "overtemp";
     public static final String COIOT_PF = "pf";
     public static final String COIOT_RELAY0 = "relay0";
     public static final String COIOT_SELF_TEST_STATE = "self-test state";
