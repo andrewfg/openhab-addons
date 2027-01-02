@@ -587,7 +587,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
             return false;
         }
         String sensorDesc = sen.desc.toLowerCase(Locale.ROOT);
-        if (!"state".equals(sensorDesc) && !CHANNEL_OUTPUT.equals(sensorDesc)) {
+        if (!CHANNEL_STATE.equals(sensorDesc) && !CHANNEL_OUTPUT.equals(sensorDesc)) {
             return false;
         }
         CoIotDescrBlk blk = blkMap.get(sen.links);

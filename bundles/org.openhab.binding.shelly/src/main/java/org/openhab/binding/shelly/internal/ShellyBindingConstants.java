@@ -81,6 +81,10 @@ public class ShellyBindingConstants {
      *
      */
 
+    // Common
+    public static final String CHANNEL_STATE = "state";
+    public static final String CHANNEL_LIGHT = "light";
+
     // Relay
     public static final String CHANNEL_GROUP_RELAY_CONTROL = "relay";
     public static final String CHANNEL_OUTPUT_NAME = "outputName";
@@ -421,6 +425,7 @@ public class ShellyBindingConstants {
     public static final String AUTH_AUTH = "auth";
     public static final String AUTH_NONCE = "nonce";
     public static final String AUTH_REALM = "realm";
+    public static final String AUTH_STATE = "state";
 
     public static final String BTH_ACCELERATION = "Acceleration";
     public static final String BTH_ACCELERATIONSIGNED = "AccelerationSigned";
@@ -648,6 +653,7 @@ public class ShellyBindingConstants {
     public static final String COIOT_SENSORERROR = "sensorerror";
     public static final String COIOT_SENSOR_STATE = "sensor state";
     public static final String COIOT_TC = "tc";
+    public static final String COIOT_TEMPERATURE = "temperature";
     public static final String COIOT_TEMPERATURE_C = "temperature c";
     public static final String COIOT_TEMPERATURE_C_CAPITAL = "Temperature C";
     public static final String COIOT_TEMPERATURE_F = "temperature f";
@@ -679,6 +685,7 @@ public class ShellyBindingConstants {
 
     public static final String FMT_COLOR_LOG = "mode:%s, power:%s, gain/bri:%s, rgbw:%s, temperature-pct:%s, temperature:%s, effect:%s";
     public static final String FMT_UNABLE_TO_CONNECT_TO = "Unable to connect to {0} (Unknown host / Network down / Low signal)";
+
     public static final String GEN_G3 = "g3";
     public static final String GEN_G4 = "g4";
 

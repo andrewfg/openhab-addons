@@ -13,8 +13,7 @@
 package org.openhab.binding.shelly.internal.manager;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
-import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.SHELLY_MANAGER_URI;
-import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.UTF_8;
+import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -139,7 +138,7 @@ final class ShellyManagerAuth {
         if (request.getParameter(KEY_CODE) != null) {
             HttpSession session = request.getSession(false);
             if (session == null || !(session.getAttribute(PENDING_LOGIN) instanceof PendingLogin pending)
-                    || !pending.matches(request.getParameter("state"))) {
+                    || !pending.matches(request.getParameter(AUTH_STATE))) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN);
                 return;
             }

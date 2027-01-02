@@ -100,11 +100,11 @@ public class Shelly1CoIoTProtocol {
                 break;
             case "s": // CatchAll
                 switch (sen.desc.toLowerCase(Locale.ROOT)) {
-                    case "state": // Relay status +
+                    case CHANNEL_STATE: // Relay status +
                     case CHANNEL_OUTPUT:
                         updatePower(profile, updates, rIndex, sen, s, sensorUpdates, lightModels);
                         break;
-                    case "input":
+                    case CHANNEL_INPUT:
                         handleInput(sen, s, rGroup, updates);
                         break;
                     case SHELLY_COLOR_BRIGHTNESS:
@@ -266,7 +266,7 @@ public class Shelly1CoIoTProtocol {
                 }
                 if (SHELLY_COLOR_BRIGHTNESS.equalsIgnoreCase(d.desc)) {
                     brightness = update.value;
-                } else if (CHANNEL_OUTPUT.equalsIgnoreCase(d.desc) || "state".equalsIgnoreCase(d.desc)) {
+                } else if (CHANNEL_OUTPUT.equalsIgnoreCase(d.desc) || CHANNEL_STATE.equalsIgnoreCase(d.desc)) {
                     power = update.value;
                 }
             }

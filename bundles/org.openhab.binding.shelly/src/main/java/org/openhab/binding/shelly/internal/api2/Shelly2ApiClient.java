@@ -1441,7 +1441,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
             updateMeter(status, dimId, emeter, channelUpdate);
         }
 
-        updateDeviceInnerTemp(status, "light" + dimId, value.temperature);
+        updateDeviceInnerTemp(status, CHANNEL_LIGHT + dimId, value.temperature);
 
         return channelUpdate ? ShellyComponents.updateDimmers(getThing(), status) : false;
     }

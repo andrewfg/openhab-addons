@@ -85,7 +85,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
             case "t": // Temperature +
                 Double value = getDouble(s.value);
                 switch (sen.desc.toLowerCase(Locale.ROOT)) {
-                    case "temperature": // Sensor Temp
+                    case COIOT_TEMPERATURE: // Sensor Temp
                         if (getString(getProfile().settings.temperatureUnits)
                                 .equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT)) {
                             value = ImperialUnits.FAHRENHEIT.getConverterTo(SIUnits.CELSIUS).convert(getDouble(s.value))
@@ -158,7 +158,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, rGroup, CHANNEL_METER_TOTALKWH,
                                 toQuantityType(total, DIGITS_KWH, Units.KILOWATT_HOUR));
                         break;
-                    case "voltage":
+                    case CHANNEL_SENSOR_VOLTAGE:
                         updateChannel(updates, rGroup, CHANNEL_EMETER_VOLTAGE,
                                 toQuantityType(getDouble(s.value), DIGITS_VOLT, Units.VOLT));
                         break;
@@ -357,7 +357,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 case "T":
                     sen.desc = SENSOR_TEMPERATURE;
                     break;
-                case "input":
+                case CHANNEL_INPUT:
                     sen.type = "S";
                     sen.desc = COIOT_INPUT;
                     break;
