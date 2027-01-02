@@ -538,7 +538,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         }
         Shelly2RpcBaseMessage response = gson.fromJson(json, Shelly2RpcBaseMessage.class);
         if (response == null) {
-            throw new ShellyApiException("Unable to convert API result to object");
+            throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
         }
         if (response.result != null) {
             // return sub element result as requested class type
@@ -551,7 +551,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
             @Nullable
             T result = gson.fromJson(json, classOfT == String.class ? Shelly2RpcBaseMessage.class : classOfT);
             if (result == null) {
-                throw new ShellyApiException("Unable to convert API result to object");
+                throw new ShellyApiException(ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT);
             }
             return result;
         }
@@ -568,13 +568,13 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         while (matcher.find()) {
             String value = matcher.group(2) != null ? matcher.group(2) : matcher.group(3);
             switch (matcher.group(1).toLowerCase(Locale.ROOT)) {
-                case "realm":
+                case AUTH_REALM:
                     challenge.realm = value;
                     break;
-                case "nonce":
+                case AUTH_NONCE:
                     challenge.nonce = value;
                     break;
-                case "algorithm":
+                case AUTH_ALGORITHM:
                     challenge.algorithm = value;
                     break;
             }
@@ -766,7 +766,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         int rIdx = getRelayIdx(profile, relayId);
         if (profile.hasRelays) {
             if (rIdx == -1) {
-                throw new IllegalArgumentException("Update for invalid relay index");
+                throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_RELAY_INDEX);
             }
             rstatus = status.relays.get(rIdx);
         } else {
@@ -847,7 +847,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         int rIdx = getRelayIdx(profile, breakerId);
         if (profile.hasRelays) {
             if (rIdx == -1) {
-                throw new IllegalArgumentException("Update for invalid relay index");
+                throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_RELAY_INDEX);
             }
             rstatus = status.relays.get(rIdx);
         } else {
@@ -862,7 +862,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         }
         Shelly2DeviceStatusTemp temperature = bs.temperature;
         if (temperature != null) {
-            updateDeviceInnerTemp(status, "cb" + id, temperature);
+            updateDeviceInnerTemp(status, KEY_CB + id, temperature);
         }
 
         if (profile.hasRelays) {
@@ -1261,7 +1261,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
                 idx++;
             }
         }
-        throw new IllegalArgumentException("Update for invalid roller index");
+        throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_ROLLER_INDEX);
     }
 
     /**
@@ -1441,7 +1441,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
             updateMeter(status, dimId, emeter, channelUpdate);
         }
 
-        updateDeviceInnerTemp(status, "light" + dimId, value.temperature);
+        updateDeviceInnerTemp(status, CHANNEL_LIGHT + dimId, value.temperature);
 
         return channelUpdate ? ShellyComponents.updateDimmers(getThing(), status) : false;
     }
@@ -1755,7 +1755,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
     }
 
     private static boolean hasReadError(@Nullable ArrayList<String> errors) {
-        return errors != null && errors.contains("read");
+        return errors != null && errors.contains(KEY_READ);
     }
 
     protected void updateHumidityStatus(ShellyStatusSensor sdata, @Nullable Shelly2DeviceStatusHumidity value) {
@@ -2032,7 +2032,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         if (thing != null) {
             return thing;
         }
-        throw new ShellyApiException("Thing/profile not initialized!");
+        throw new ShellyApiException(ERR_THING_PROFILE_NOT_INITIALIZED);
     }
 
     protected ShellyDeviceProfile getProfile() throws ShellyApiException {

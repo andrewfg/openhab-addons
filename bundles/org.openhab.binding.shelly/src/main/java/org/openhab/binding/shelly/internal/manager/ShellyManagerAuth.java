@@ -12,8 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
-import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.SHELLY_MANAGER_URI;
-import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.UTF_8;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -127,23 +127,23 @@ final class ShellyManagerAuth {
 
     void handleLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         switch (request.getMethod()) {
-            case "GET" -> renderLogin(request, response);
-            case "POST" -> completeLogin(request, response);
+            case HTTP_GET -> renderLogin(request, response);
+            case HTTP_POST -> completeLogin(request, response);
             default -> response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
         }
     }
 
     private void renderLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         String page;
-        if (request.getParameter("code") != null) {
+        if (request.getParameter(KEY_CODE) != null) {
             HttpSession session = request.getSession(false);
             if (session == null || !(session.getAttribute(PENDING_LOGIN) instanceof PendingLogin pending)
-                    || !pending.matches(request.getParameter("state"))) {
+                    || !pending.matches(request.getParameter(AUTH_STATE))) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN);
                 return;
             }
             page = CALLBACK_PAGE.formatted(pending.verifier());
-        } else if (request.getParameter("error") != null) {
+        } else if (request.getParameter(KEY_ERROR) != null) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         } else {
@@ -153,9 +153,9 @@ final class ShellyManagerAuth {
                     new PendingLogin(state, verifier, Instant.now().plusSeconds(LOGIN_TIMEOUT_SECONDS)));
             page = START_PAGE.formatted(challenge(verifier), state);
         }
-        response.setHeader("Referrer-Policy", "no-referrer");
-        response.setHeader("X-Frame-Options", "DENY");
-        response.setContentType("text/html");
+        response.setHeader(HTTP_REFERRER_POLICY, HTTP_NO_REFERRER);
+        response.setHeader(HTTP_X_FRAME_OPTIONS, KEY_DENY);
+        response.setContentType(MEDIA_TEXT_HTML);
         response.setCharacterEncoding(UTF_8);
         response.getWriter().write(page);
     }
@@ -163,7 +163,7 @@ final class ShellyManagerAuth {
     private void completeLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession(false);
         if (session == null || !(session.getAttribute(PENDING_LOGIN) instanceof PendingLogin pending)
-                || !pending.matches(request.getHeader("X-Shelly-Login-State"))) {
+                || !pending.matches(request.getHeader(HTTP_X_SHELLY_LOGIN_STATE))) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
@@ -192,7 +192,7 @@ final class ShellyManagerAuth {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII));
             return BASE64.encodeToString(digest);
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 is unavailable", e);
+            throw new IllegalStateException(LABEL_SHA_256_IS_UNAVAILABLE, e);
         }
     }
 }

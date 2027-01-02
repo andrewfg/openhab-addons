@@ -209,7 +209,7 @@ public class ShellyBasicDiscoveryService extends AbstractDiscoveryService {
             addProperty(properties, PROPERTY_DEV_TYPE, thingType);
             addProperty(properties, PROPERTY_DEV_GEN, gen2 ? "2" : "1");
             addProperty(properties, PROPERTY_DEV_MODE, mode);
-            addProperty(properties, PROPERTY_DEV_AUTH, auth ? "yes" : "no");
+            addProperty(properties, PROPERTY_DEV_AUTH, auth ? VALUE_YES : VALUE_NO);
 
             String thingLabel = deviceName.isEmpty() ? name + " - " + ipAddress
                     : deviceName + " (" + name + "@" + ipAddress + ")";

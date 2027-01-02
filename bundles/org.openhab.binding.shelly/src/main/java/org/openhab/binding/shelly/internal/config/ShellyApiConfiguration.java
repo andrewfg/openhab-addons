@@ -12,8 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.config;
 
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY1_CALLBACK_URI;
-import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.SHELLY2_DEFAULT_USERID;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
 import java.net.InetAddress;
@@ -23,6 +23,7 @@ import java.util.Locale;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
+import org.openhab.binding.shelly.internal.handler.ShellyBaseHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -67,13 +68,13 @@ public class ShellyApiConfiguration {
         private final String eventCallback;
 
         public ShellyApiUrls(String localIp, String localPort, String deviceIp) {
-            deviceApi = "http://" + deviceIp;
+            deviceApi = URL_HTTP + deviceIp;
             if (localIp.isBlank()) {
                 websocketCallback = "";
                 eventCallback = "";
             } else {
-                websocketCallback = "ws://" + localIp + ":" + localPort + "/shelly/wsevent";
-                eventCallback = "http://" + localIp + ":" + localPort + SHELLY1_CALLBACK_URI + "/";
+                websocketCallback = URL_WS + localIp + ":" + localPort + SHELLY2_CALLBACK_URI;
+                eventCallback = URL_HTTP + localIp + ":" + localPort + SHELLY1_CALLBACK_URI + "/";
             }
         }
     }
@@ -444,10 +445,11 @@ public class ShellyApiConfiguration {
     public synchronized String toString() {
         ShellyAuthCredentials credentials = this.credentials;
         String bdAddr = this.deviceBdAddr;
-        return (bdAddr != null ? "Bluetooth device address=" + bdAddr + ", " : "") + "HTTP user/password=" + getUserId()
-                + "/" + (credentials == null || credentials.password.isEmpty() ? "<none>" : "***") + "\n"
-                + "Events: Button: " + eventsButton + ", Switch (on/off): " + eventsSwitch + ", Push: " + eventsPush
-                + ", Roller: " + eventsRoller + ", Sensor: " + eventsSensorReport + ", CoIoT: " + enableCoIOT + "\n"
-                + "Blu Gateway=" + enableBluGateway + ", Range Extender: " + enableRangeExtender;
+        return (bdAddr != null ? "Bluetooth device address=" + bdAddr + ", " : "") + MSG_HTTP_USER_SLASH_PASSWORD_EQ
+                + getUserId() + "/" + (credentials == null || credentials.password.isEmpty() ? "<none>" : "***") + "\n"
+                + "Events: Button: " + eventsButton + MSG_COMMA_SWITCH_LPAREN_ON_SLASH_OFF_RPAREN_COLON + eventsSwitch
+                + ", Push: " + eventsPush + ", Roller: " + eventsRoller + ", Sensor: " + eventsSensorReport
+                + ", CoIoT: " + enableCoIOT + "\n" + "Blu Gateway=" + enableBluGateway + ", Range Extender: "
+                + enableRangeExtender;
     }
 }

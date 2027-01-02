@@ -12,7 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.api;
 
-import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
 import java.io.EOFException;
 import java.net.ConnectException;
@@ -86,8 +87,7 @@ public class ShellyApiException extends Exception {
         if (!isEmpty()) {
             if (isUnknownHost()) {
                 String[] string = message.split(": "); // java.net.UnknownHostException: api.rach.io
-                message = MessageFormat.format("Unable to connect to {0} (Unknown host / Network down / Low signal)",
-                        string[1]);
+                message = MessageFormat.format(FMT_UNABLE_TO_CONNECT_TO, string[1]);
             } else if (isMalformedURL()) {
                 message = "Invalid URL: " + url;
             } else if (isJsonError()) {
@@ -104,7 +104,7 @@ public class ShellyApiException extends Exception {
     }
 
     public boolean isJsonError() {
-        return getString(getMessage()).startsWith("Unable to create object of type");
+        return getString(getMessage()).startsWith(MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
     }
 
     public boolean isApiException() {
@@ -115,7 +115,7 @@ public class ShellyApiException extends Exception {
         Class<?> extype = !isEmpty() ? getCauseClass() : null;
         return (extype != null) && ((extype == TimeoutException.class) || extype == InterruptedException.class
                 || extype == SocketTimeoutException.class
-                || nonNullString(getMessage()).toLowerCase(Locale.ROOT).contains("timeout"));
+                || nonNullString(getMessage()).toLowerCase(Locale.ROOT).contains(KEY_TIMEOUT));
     }
 
     public boolean isConnectionError() {

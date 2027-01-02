@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.IMAGE_PATH;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.substringAfter;
 
@@ -61,7 +62,7 @@ public class ShellyManagerImageLoader extends ShellyManagerPage {
                 if (inputStream != null) {
                     byte[] buf = new byte[inputStream.available()];
                     inputStream.read(buf);
-                    return new ShellyMgrResponse(buf, HttpStatus.OK_200, "image/png");
+                    return new ShellyMgrResponse(buf, HttpStatus.OK_200, PATH_IMAGE_PNG);
                 }
             } catch (IOException | RuntimeException e) {
                 logger.debug("ShellyManager: Unable to read {} from bundle resources!", image, e);

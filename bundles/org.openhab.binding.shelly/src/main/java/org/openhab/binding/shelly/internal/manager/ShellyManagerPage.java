@@ -14,8 +14,7 @@ package org.openhab.binding.shelly.internal.manager;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.ShellyDevices.*;
-import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_MODE_COLOR;
-import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_MODE_WHITE;
+import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 import static org.openhab.core.thing.Thing.*;
@@ -117,11 +116,11 @@ public class ShellyManagerPage {
         public Map<String, String> headers = new HashMap<>();
 
         public ShellyMgrResponse() {
-            init("", HttpStatus.OK_200, "text/html", null);
+            init("", HttpStatus.OK_200, MEDIA_TEXT_HTML, null);
         }
 
         public ShellyMgrResponse(Object data, int code) {
-            init(data, code, "text/html", null);
+            init(data, code, MEDIA_TEXT_HTML, null);
         }
 
         public ShellyMgrResponse(Object data, int code, String mimeType) {
@@ -178,7 +177,7 @@ public class ShellyManagerPage {
     }
 
     public ShellyMgrResponse generateContent(String path, Map<String, String[]> parameters) throws ShellyApiException {
-        return new ShellyMgrResponse("Invalid Request", HttpStatus.BAD_REQUEST_400);
+        return new ShellyMgrResponse(LABEL_INVALID_REQUEST, HttpStatus.BAD_REQUEST_400);
     }
 
     protected String loadHTML(String template) throws ShellyApiException {
@@ -246,11 +245,12 @@ public class ShellyManagerPage {
 
         Thing thing = th.getThing();
         ThingStatus status = thing.getStatus();
-        properties.put("thingName", getString(thing.getLabel()));
-        properties.put("thingStatus", status.toString());
+        properties.put(KEY_THINGNAME, getString(thing.getLabel()));
+        properties.put(KEY_THINGSTATUS, status.toString());
         ThingStatusDetail detail = thing.getStatusInfo().getStatusDetail();
-        properties.put("thingStatusDetail", detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
-        properties.put("thingStatusDescr", getString(thing.getStatusInfo().getDescription()));
+        properties.put(KEY_THINGSTATUSDETAIL,
+                detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
+        properties.put(KEY_THINGSTATUSDESCR, getString(thing.getStatusInfo().getDescription()));
         properties.put(ATTRIBUTE_UID, uid);
 
         ShellyDeviceProfile profile = th.getProfile();
@@ -278,8 +278,8 @@ public class ShellyManagerPage {
 
         if (config.getUserId().isBlank()) {
             // Get defaults from Binding Config
-            properties.put("userId", bindingConfig.getDefaultUserId());
-            properties.put("password", bindingConfig.getDefaultPassword());
+            properties.put(CONFIG_HTTP_USERID, bindingConfig.getDefaultUserId());
+            properties.put(CONFIG_HTTP_PASSWORD, bindingConfig.getDefaultPassword());
         }
 
         addAttribute(properties, th, CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_RSSI);
@@ -296,35 +296,35 @@ public class ShellyManagerPage {
         properties.put(ATTRIBUTE_DISCOVERABLE, String.valueOf(getBool(profile.settings.discoverable)));
         properties.put(ATTRIBUTE_WIFI_RECOVERY, String.valueOf(getBool(profile.settings.wifiRecoveryReboot)));
         properties.put(ATTRIBUTE_APR_MODE,
-                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.enabled) : "n/a");
+                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.enabled) : PATH_N_A);
         properties.put(ATTRIBUTE_APR_TRESHOLD,
-                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.threshold) : "n/a");
+                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.threshold) : PATH_N_A);
         properties.put(ATTRIBUTE_PWD_PROTECT,
                 getBool(profile.device.auth) ? "enabled, user=" + getString(profile.settings.login.username)
-                        : "disabled");
+                        : VALUE_DISABLED);
         String tz = getString(profile.settings.timezone);
         properties.put(ATTRIBUTE_TIMEZONE,
-                (tz.isEmpty() ? "n/a" : tz) + ", auto-detect: " + getBool(profile.settings.tzautodetect));
+                (tz.isEmpty() ? PATH_N_A : tz) + ", auto-detect: " + getBool(profile.settings.tzautodetect));
         properties.put(ATTRIBUTE_ACTIONS_SKIPPED,
-                profile.status.astats != null ? String.valueOf(profile.status.astats.skipped) : "n/a");
+                profile.status.astats != null ? String.valueOf(profile.status.astats.skipped) : PATH_N_A);
         int maxInternalTemp = stats.maxInternalTemp.get();
         boolean hasMaxInternalTemp = maxInternalTemp != ShellyDeviceStats.MAX_INTERNAL_TEMP_UNSET;
-        properties.put(ATTRIBUTE_MAX_ITEMP, hasMaxInternalTemp ? maxInternalTemp + " °C" : "n/a");
+        properties.put(ATTRIBUTE_MAX_ITEMP, hasMaxInternalTemp ? maxInternalTemp + " °C" : PATH_N_A);
         if (!hasMaxInternalTemp) {
-            properties.replace(CHANNEL_DEVST_ITEMP, "n/a");
+            properties.replace(CHANNEL_DEVST_ITEMP, PATH_N_A);
         }
 
         // Shelly H&T: When external power is connected the battery level is not valid
         if (!profile.isHT || (getInteger(profile.settings.externalPower) == 0)) {
             addAttribute(properties, th, CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LEVEL);
         } else {
-            properties.put(CHANNEL_SENSOR_BAT_LEVEL, "USB");
+            properties.put(CHANNEL_SENSOR_BAT_LEVEL, KEY_USB);
         }
 
         String wiFiSignal = getString(properties.get(CHANNEL_DEVST_RSSI));
         if (!wiFiSignal.isEmpty()) {
-            properties.put("wifiSignalRssi", wiFiSignal + " / " + stats.wifiRssi + " dBm");
-            properties.put("imgWiFi", "imgWiFi" + wiFiSignal);
+            properties.put(KEY_WIFISIGNALRSSI, wiFiSignal + " / " + stats.wifiRssi + " dBm");
+            properties.put(KEY_IMGWIFI, KEY_IMGWIFI + wiFiSignal);
         }
 
         if (profile.settings.sntp != null) {
@@ -336,25 +336,25 @@ public class ShellyManagerPage {
         if ((profile.settings.coiot != null) && (profile.settings.coiot.enabled != null)) {
             coiotEnabled = profile.settings.coiot.enabled;
         }
-        properties.put(ATTRIBUTE_COIOT_STATUS, !coiotEnabled ? "Disabled in settings"
-                : "Events are " + (config.getEnableCoIOT() ? "enabled" : "disabled"));
+        properties.put(ATTRIBUTE_COIOT_STATUS, !coiotEnabled ? LABEL_DISABLED_IN_SETTINGS
+                : "Events are " + (config.getEnableCoIOT() ? VALUE_ENABLED : VALUE_DISABLED));
         properties.put(ATTRIBUTE_COIOT_PEER,
                 (profile.settings.coiot != null) && !getString(profile.settings.coiot.peer).isEmpty()
                         ? profile.settings.coiot.peer
-                        : "Multicast");
+                        : COIOT_MULTICAST);
         if (profile.status.cloud != null) {
             properties.put(ATTRIBUTE_CLOUD_STATUS,
                     getBool(profile.settings.cloud.enabled)
-                            ? getBool(profile.status.cloud.connected) ? "connected" : "enabled"
-                            : "disabled");
+                            ? getBool(profile.status.cloud.connected) ? VALUE_CONNECTED : VALUE_ENABLED
+                            : VALUE_DISABLED);
         } else {
             properties.put(ATTRIBUTE_CLOUD_STATUS, "unknown");
         }
         if (profile.status.mqtt != null) {
             properties.put(ATTRIBUTE_MQTT_STATUS,
                     getBool(profile.settings.mqtt.enable)
-                            ? getBool(profile.status.mqtt.connected) ? "connected" : "enabled"
-                            : "disabled");
+                            ? getBool(profile.status.mqtt.connected) ? VALUE_CONNECTED : VALUE_ENABLED
+                            : VALUE_DISABLED);
         } else {
             properties.put(ATTRIBUTE_MQTT_STATUS, "unknown");
         }
@@ -414,8 +414,8 @@ public class ShellyManagerPage {
                     }
                     break;
                 case PROPERTY_UPDATE_AVAILABLE:
-                    value = value.replace(OnOffType.ON.toString(), "yes");
-                    value = value.replace(OnOffType.OFF.toString(), "no");
+                    value = value.replace(OnOffType.ON.toString(), VALUE_YES);
+                    value = value.replace(OnOffType.OFF.toString(), VALUE_NO);
                     break;
                 case CHANNEL_DEVST_HEARTBEAT:
                     break;
@@ -433,7 +433,7 @@ public class ShellyManagerPage {
     }
 
     private static boolean isApprovedFirmwareDownload(URI uri) {
-        return "https".equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
+        return URL_PREFIX_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
                 && (uri.getPort() == -1 || uri.getPort() == 443)
                 && FIRMWARE_DOWNLOAD_HOSTS.contains(getString(uri.getHost()).toLowerCase(Locale.ROOT));
     }
@@ -446,15 +446,15 @@ public class ShellyManagerPage {
             }
 
             // The official catalog still publishes legacy HTTP links mirrored by the HTTPS repository.
-            if ("http".equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
+            if (URL_PREFIX_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
                     && uri.getRawQuery() == null && uri.getRawFragment() == null) {
                 String host = getString(uri.getHost()).toLowerCase(Locale.ROOT);
                 String path = getString(uri.getRawPath());
-                if (SHELLY_LEGACY_FIRMWARE_HOST.equals(host) && path.startsWith("/gen1/")) {
-                    return "https://" + SHELLY_FIRMWARE_REPOSITORY + "/firmware/" + path.substring("/gen1/".length());
+                if (SHELLY_LEGACY_FIRMWARE_HOST.equals(host) && path.startsWith(PATH_GEN1)) {
+                    return URL_HTTPS + SHELLY_FIRMWARE_REPOSITORY + PATH_FIRMWARE + path.substring(PATH_GEN1.length());
                 }
-                if (SHELLY_REGIONAL_FIRMWARE_HOST.matcher(host).matches() && path.startsWith("/firmware/")) {
-                    return "https://" + SHELLY_FIRMWARE_REPOSITORY + path;
+                if (SHELLY_REGIONAL_FIRMWARE_HOST.matcher(host).matches() && path.startsWith(PATH_FIRMWARE)) {
+                    return URL_HTTPS + SHELLY_FIRMWARE_REPOSITORY + path;
                 }
             }
         } catch (IllegalArgumentException e) {
@@ -584,7 +584,7 @@ public class ShellyManagerPage {
             }
             return response;
         } catch (ExecutionException | TimeoutException | InterruptedException | IllegalArgumentException e) {
-            throw new ShellyApiException("HTTP GET failed", e);
+            throw new ShellyApiException(LABEL_HTTP_GET_FAILED, e);
         }
     }
 
@@ -629,14 +629,14 @@ public class ShellyManagerPage {
 
     protected static String getOption(@Nullable Boolean option) {
         if (option == null) {
-            return "n/a";
+            return PATH_N_A;
         }
-        return option ? "enabled" : "disabled";
+        return option ? VALUE_ENABLED : VALUE_DISABLED;
     }
 
     protected static String getOption(@Nullable Integer option) {
         if (option == null) {
-            return "n/a";
+            return PATH_N_A;
         }
         return option.toString();
     }

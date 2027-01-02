@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.util;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.util.Locale;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
@@ -34,7 +36,7 @@ public class ShellyVersionComparator {
 
         public VersionTokenizer(@Nullable String versionString) {
             if (versionString == null) {
-                throw new IllegalArgumentException("versionString is null");
+                throw new IllegalArgumentException(ERR_VERSIONSTRING_IS_NULL);
             }
 
             this.versionString = versionString;
@@ -166,7 +168,7 @@ public class ShellyVersionComparator {
         }
         String lowVersion;
         return version.isEmpty() || version.contains("???")
-                || (lowVersion = version.toLowerCase(Locale.ROOT)).contains("master")
+                || (lowVersion = version.toLowerCase(Locale.ROOT)).contains(VERSION_MASTER)
                 || (lowVersion.contains("-rc") || lowVersion.contains("beta"));
     }
 

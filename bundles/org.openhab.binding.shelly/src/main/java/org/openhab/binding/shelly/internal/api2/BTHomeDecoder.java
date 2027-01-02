@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.api2;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
@@ -80,102 +82,102 @@ public class BTHomeDecoder {
     static {
         // https://bthome.io/format/ - object id => {name, type, scale factor}. pid (0x00) must stay in this
         // table even though the script already peeked it, or decoding would fail as "unknown type" immediately.
-        put(0x00, "pid", Type.UINT8, 1);
-        put(0x01, "Battery", Type.UINT8, 1);
-        put(0x02, "Temperature", Type.INT16, 0.01);
-        put(0x03, "Humidity", Type.UINT16, 0.01);
-        put(0x04, "Pressure", Type.UINT24, 0.01);
-        put(0x05, "Illuminance", Type.UINT24, 0.01);
-        put(0x06, "Mass_kg", Type.UINT16, 0.01);
-        put(0x07, "Mass_lb", Type.UINT16, 0.01);
-        put(0x08, "Dewpoint", Type.INT16, 0.01);
-        put(0x09, "Count", Type.UINT8, 1);
-        put(0x0a, "Energy", Type.UINT24, 0.001);
-        put(0x0b, "Power_W", Type.UINT24, 0.01);
-        put(0x0c, "Voltage", Type.UINT16, 0.001);
-        put(0x0d, "PM2_5", Type.UINT16, 1);
-        put(0x0e, "PM10", Type.UINT16, 1);
-        put(0x0f, "GenericBoolean", Type.UINT8, 1);
-        put(0x10, "Power", Type.UINT8, 1);
-        put(0x11, "Opening", Type.UINT8, 1);
-        put(0x12, "Co2", Type.UINT16, 1);
-        put(0x13, "TVOC", Type.UINT16, 1);
-        put(0x14, "Moisture16", Type.UINT16, 0.01);
-        put(0x15, "BatteryLow", Type.UINT8, 1);
-        put(0x16, "BatteryCharging", Type.UINT8, 1);
-        put(0x17, "CarbonMonoxide", Type.UINT8, 1);
-        put(0x18, "Cold", Type.UINT8, 1);
-        put(0x19, "Connectivity", Type.UINT8, 1);
-        put(0x1a, "Door", Type.UINT8, 1);
-        put(0x1b, "GarageDoor", Type.UINT8, 1);
-        put(0x1c, "Gas", Type.UINT8, 1);
-        put(0x1d, "Heat", Type.UINT8, 1);
-        put(0x1e, "Light", Type.UINT8, 1);
-        put(0x1f, "Lock", Type.UINT8, 1);
-        put(0x20, "Moisture", Type.UINT8, 1);
-        put(0x21, "Motion", Type.UINT8, 1);
-        put(0x22, "Moving", Type.UINT8, 1);
-        put(0x23, "Occupancy", Type.UINT8, 1);
-        put(0x24, "Plug", Type.UINT8, 1);
-        put(0x25, "Presence", Type.UINT8, 1);
-        put(0x26, "Problem", Type.UINT8, 1);
-        put(0x27, "Running", Type.UINT8, 1);
-        put(0x28, "Safety", Type.UINT8, 1);
-        put(0x29, "Smoke", Type.UINT8, 1);
-        put(0x2a, "Sound", Type.UINT8, 1);
-        put(0x2b, "Tamper", Type.UINT8, 1);
-        put(0x2c, "Vibration", Type.UINT8, 1);
-        put(0x2d, "Window", Type.UINT8, 1);
-        put(0x2e, "Humidity", Type.UINT8, 1);
-        put(0x2f, "Moisture8", Type.UINT8, 1);
-        put(0x3a, "Button", Type.UINT8, 1);
+        put(0x00, BTH_PID, Type.UINT8, 1);
+        put(0x01, SENSOR_BATTERY, Type.UINT8, 1);
+        put(0x02, SENSOR_TEMPERATURE, Type.INT16, 0.01);
+        put(0x03, SENSOR_HUMIDITY, Type.UINT16, 0.01);
+        put(0x04, BTH_PRESSURE, Type.UINT24, 0.01);
+        put(0x05, BTH_ILLUMINANCE, Type.UINT24, 0.01);
+        put(0x06, BTH_MASS_KG, Type.UINT16, 0.01);
+        put(0x07, BTH_MASS_LB, Type.UINT16, 0.01);
+        put(0x08, BTH_DEWPOINT, Type.INT16, 0.01);
+        put(0x09, SENSOR_COUNT, Type.UINT8, 1);
+        put(0x0a, SENSOR_ENERGY, Type.UINT24, 0.001);
+        put(0x0b, SENSOR_POWER_W, Type.UINT24, 0.01);
+        put(0x0c, SENSOR_VOLTAGE, Type.UINT16, 0.001);
+        put(0x0d, BTH_PM2_5, Type.UINT16, 1);
+        put(0x0e, BTH_PM10, Type.UINT16, 1);
+        put(0x0f, BTH_GENERICBOOLEAN, Type.UINT8, 1);
+        put(0x10, SENSOR_POWER, Type.UINT8, 1);
+        put(0x11, BTH_OPENING, Type.UINT8, 1);
+        put(0x12, BTH_CO2, Type.UINT16, 1);
+        put(0x13, BTH_TVOC, Type.UINT16, 1);
+        put(0x14, BTH_MOISTURE16, Type.UINT16, 0.01);
+        put(0x15, BTH_BATTERYLOW, Type.UINT8, 1);
+        put(0x16, BTH_BATTERYCHARGING, Type.UINT8, 1);
+        put(0x17, BTH_CARBONMONOXIDE, Type.UINT8, 1);
+        put(0x18, BTH_COLD, Type.UINT8, 1);
+        put(0x19, BTH_CONNECTIVITY, Type.UINT8, 1);
+        put(0x1a, BTH_DOOR, Type.UINT8, 1);
+        put(0x1b, BTH_GARAGEDOOR, Type.UINT8, 1);
+        put(0x1c, SENSOR_GAS, Type.UINT8, 1);
+        put(0x1d, BTH_HEAT, Type.UINT8, 1);
+        put(0x1e, BTH_LIGHT, Type.UINT8, 1);
+        put(0x1f, BTH_LOCK, Type.UINT8, 1);
+        put(0x20, BTH_MOISTURE, Type.UINT8, 1);
+        put(0x21, SENSOR_MOTION, Type.UINT8, 1);
+        put(0x22, BTH_MOVING, Type.UINT8, 1);
+        put(0x23, BTH_OCCUPANCY, Type.UINT8, 1);
+        put(0x24, BTH_PLUG, Type.UINT8, 1);
+        put(0x25, BTH_PRESENCE, Type.UINT8, 1);
+        put(0x26, BTH_PROBLEM, Type.UINT8, 1);
+        put(0x27, BTH_RUNNING, Type.UINT8, 1);
+        put(0x28, BTH_SAFETY, Type.UINT8, 1);
+        put(0x29, BTH_SMOKE, Type.UINT8, 1);
+        put(0x2a, BTH_SOUND, Type.UINT8, 1);
+        put(0x2b, BTH_TAMPER, Type.UINT8, 1);
+        put(0x2c, BTH_VIBRATION, Type.UINT8, 1);
+        put(0x2d, BTH_WINDOW, Type.UINT8, 1);
+        put(0x2e, SENSOR_HUMIDITY, Type.UINT8, 1);
+        put(0x2f, BTH_MOISTURE8, Type.UINT8, 1);
+        put(0x3a, SENSOR_BUTTON, Type.UINT8, 1);
         put(0x3c, "Dimmer", Type.UINT16, 1); // special-cased below, see DIMMER_STEPS_ID
-        put(0x3d, "Count", Type.UINT16, 1);
-        put(0x3e, "Count", Type.UINT32, 1);
-        put(0x3f, "Rotation", Type.INT16, 0.1);
-        put(0x40, "Distance_mm", Type.UINT16, 1);
-        put(0x41, "Distance_m", Type.UINT16, 0.1);
-        put(0x42, "Duration", Type.UINT24, 0.001);
-        put(0x43, "Current", Type.UINT16, 0.001);
-        put(0x44, "Speed", Type.UINT16, 0.01);
-        put(0x45, "Temperature", Type.INT16, 0.1);
-        put(0x46, "UVIndex", Type.UINT8, 0.1);
-        put(0x47, "Volume", Type.UINT16, 0.1);
-        put(0x48, "Volume", Type.UINT16, 1);
-        put(0x49, "VolumeFlowRate", Type.UINT16, 0.001);
-        put(0x4a, "Voltage", Type.UINT16, 0.1);
-        put(0x4b, "Gas", Type.UINT24, 0.001);
-        put(0x4c, "Gas", Type.UINT32, 0.001);
-        put(0x4d, "Energy", Type.UINT32, 0.001);
-        put(0x4e, "Volume", Type.UINT32, 0.001);
-        put(0x4f, "Water", Type.UINT32, 0.001);
-        put(0x50, "Timestamp", Type.UINT32, 1);
-        put(0x51, "Acceleration", Type.UINT16, 0.001);
-        put(0x52, "Gyroscope", Type.UINT16, 0.001);
+        put(0x3d, SENSOR_COUNT, Type.UINT16, 1);
+        put(0x3e, SENSOR_COUNT, Type.UINT32, 1);
+        put(0x3f, SENSOR_ROTATION, Type.INT16, 0.1);
+        put(0x40, BTH_DISTANCE_MM, Type.UINT16, 1);
+        put(0x41, BTH_DISTANCE_M, Type.UINT16, 0.1);
+        put(0x42, BTH_DURATION, Type.UINT24, 0.001);
+        put(0x43, SENSOR_CURRENT, Type.UINT16, 0.001);
+        put(0x44, SENSOR_SPEED, Type.UINT16, 0.01);
+        put(0x45, SENSOR_TEMPERATURE, Type.INT16, 0.1);
+        put(0x46, BTH_UVINDEX, Type.UINT8, 0.1);
+        put(0x47, SENSOR_VOLUME, Type.UINT16, 0.1);
+        put(0x48, SENSOR_VOLUME, Type.UINT16, 1);
+        put(0x49, BTH_VOLUMEFLOWRATE, Type.UINT16, 0.001);
+        put(0x4a, SENSOR_VOLTAGE, Type.UINT16, 0.1);
+        put(0x4b, SENSOR_GAS, Type.UINT24, 0.001);
+        put(0x4c, SENSOR_GAS, Type.UINT32, 0.001);
+        put(0x4d, SENSOR_ENERGY, Type.UINT32, 0.001);
+        put(0x4e, SENSOR_VOLUME, Type.UINT32, 0.001);
+        put(0x4f, BTH_WATER, Type.UINT32, 0.001);
+        put(0x50, BTH_TIMESTAMP, Type.UINT32, 1);
+        put(0x51, BTH_ACCELERATION, Type.UINT16, 0.001);
+        put(0x52, BTH_GYROSCOPE, Type.UINT16, 0.001);
         // Variable-length (length-prefixed); Type/factor are unused placeholders, see decode()'s TEXT_ID/RAW_ID
         // handling
-        put(TEXT_ID, "bthText", Type.UINT8, 1); // UTF-8 string
-        put(RAW_ID, "bthRaw", Type.UINT8, 1); // lower-case hex string
-        put(0x55, "VolumeStorage", Type.UINT32, 0.001);
-        put(0x56, "Conductivity", Type.UINT16, 1);
-        put(0x57, "Temperature", Type.INT8, 1);
-        put(0x58, "Temperature", Type.INT8, 0.35);
-        put(0x59, "Count", Type.INT8, 1);
-        put(0x5a, "Count", Type.INT16, 1);
-        put(0x5b, "Count", Type.INT32, 1);
-        put(0x5c, "Power_W", Type.INT32, 0.01);
-        put(0x5d, "Current", Type.INT16, 0.001);
-        put(0x5e, "Direction", Type.UINT16, 0.01);
-        put(0x5f, "Precipitation", Type.UINT16, 0.1);
-        put(0x60, "Channel", Type.UINT8, 1);
-        put(0x61, "RotationalSpeed", Type.UINT16, 1);
-        put(0x62, "SpeedSigned", Type.INT32, 0.000001);
-        put(0x63, "AccelerationSigned", Type.INT32, 0.000001);
-        put(0x64, "LightLevel", Type.UINT8, 1);
-        put(0x65, "SettingsRevision", Type.UINT8, 1);
-        put(0xF0, "DeviceId", Type.UINT16, 1);
-        put(0xF1, "Firmware32", Type.UINT32, 1);
-        put(0xF2, "Firmware24", Type.UINT24, 1);
+        put(TEXT_ID, BTH_BTHTEXT, Type.UINT8, 1); // UTF-8 string
+        put(RAW_ID, BTH_BTHRAW, Type.UINT8, 1); // lower-case hex string
+        put(0x55, BTH_VOLUMESTORAGE, Type.UINT32, 0.001);
+        put(0x56, BTH_CONDUCTIVITY, Type.UINT16, 1);
+        put(0x57, SENSOR_TEMPERATURE, Type.INT8, 1);
+        put(0x58, SENSOR_TEMPERATURE, Type.INT8, 0.35);
+        put(0x59, SENSOR_COUNT, Type.INT8, 1);
+        put(0x5a, SENSOR_COUNT, Type.INT16, 1);
+        put(0x5b, SENSOR_COUNT, Type.INT32, 1);
+        put(0x5c, SENSOR_POWER_W, Type.INT32, 0.01);
+        put(0x5d, SENSOR_CURRENT, Type.INT16, 0.001);
+        put(0x5e, SENSOR_DIRECTION, Type.UINT16, 0.01);
+        put(0x5f, BTH_PRECIPITATION, Type.UINT16, 0.1);
+        put(0x60, BTH_CHANNEL, Type.UINT8, 1);
+        put(0x61, BTH_ROTATIONALSPEED, Type.UINT16, 1);
+        put(0x62, BTH_SPEEDSIGNED, Type.INT32, 0.000001);
+        put(0x63, BTH_ACCELERATIONSIGNED, Type.INT32, 0.000001);
+        put(0x64, BTH_LIGHTLEVEL, Type.UINT8, 1);
+        put(0x65, BTH_SETTINGSREVISION, Type.UINT8, 1);
+        put(0xF0, BTH_DEVICEID, Type.UINT16, 1);
+        put(0xF1, BTH_FIRMWARE32, Type.UINT32, 1);
+        put(0xF2, BTH_FIRMWARE24, Type.UINT24, 1);
     }
 
     private BTHomeDecoder() {
@@ -247,7 +249,7 @@ public class BTHomeDecoder {
             int id = buffer[offset++] & 0xFF;
             BthObject obj = BTH.get(id);
             if (obj == null) {
-                result.addProperty("code", "BTH_UNKNOWN_TYPE");
+                result.addProperty(KEY_CODE, ALARM_TYPE_BTH_UNKNOWN_TYPE);
                 break;
             }
 
@@ -261,8 +263,8 @@ public class BTHomeDecoder {
                     break;
                 }
                 JsonObject dimmer = new JsonObject();
-                dimmer.addProperty("direction", buffer[offset] & 0xFF);
-                dimmer.addProperty("steps", buffer[offset + 1] & 0xFF);
+                dimmer.addProperty(CHANNEL_SENSOR_DIRECTION, buffer[offset] & 0xFF);
+                dimmer.addProperty(CHANNEL_SENSOR_STEPS, buffer[offset + 1] & 0xFF);
                 result.add(obj.name, dimmer);
                 offset += 2;
                 continue;
@@ -290,8 +292,8 @@ public class BTHomeDecoder {
 
     // DTO fields with an array adapter (repeated BTHome objects, e.g. WS90 Speed/Direction); every other
     // name is a scalar field, so merging a JsonArray onto it would make Gson's fromJson throw.
-    private static final Set<String> ARRAY_CAPABLE_NAMES = Set.of("Button", "Temperature", "Rotation", "Speed",
-            "Direction");
+    private static final Set<String> ARRAY_CAPABLE_NAMES = Set.of(SENSOR_BUTTON, SENSOR_TEMPERATURE, SENSOR_ROTATION,
+            SENSOR_SPEED, SENSOR_DIRECTION);
 
     private static void addValue(JsonObject result, String name, double value) {
         JsonElement existing = result.get(name);

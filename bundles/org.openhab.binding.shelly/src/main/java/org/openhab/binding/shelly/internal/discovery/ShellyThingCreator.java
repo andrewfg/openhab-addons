@@ -76,9 +76,9 @@ public class ShellyThingCreator {
             throw new IllegalArgumentException("Invalid serviceName format: " + serviceName);
         }
 
-        if (serviceNameLowerCase.startsWith(SERVICE_NAME_SHELLYPLUG_PREFIX) && !serviceNameLowerCase.contains("plugus")
-                && !serviceNameLowerCase.contains("plugsg3") && !serviceNameLowerCase.contains("plugmg3")
-                && !serviceNameLowerCase.contains("plugpm")) {
+        if (serviceNameLowerCase.startsWith(SERVICE_NAME_SHELLYPLUG_PREFIX)
+                && !serviceNameLowerCase.contains(MODEL_PLUGUS) && !serviceNameLowerCase.contains(MODEL_PLUGSG3)
+                && !serviceNameLowerCase.contains(MODEL_PLUGMG3) && !serviceNameLowerCase.contains(MODEL_PLUGPM)) {
             // shellyplug-s needs to be mapped to shellyplugs to follow the schema
             // for the thing types: <thing type>-<mode>
             if (serviceNameLowerCase.startsWith(SERVICE_NAME_SHELLYPLUGS_PREFIX)
@@ -138,7 +138,7 @@ public class ShellyThingCreator {
         addProperty(properties, PROPERTY_SERVICE_NAME, serviceName);
         addProperty(properties, PROPERTY_DEV_NAME, data.name);
         addProperty(properties, PROPERTY_DEV_TYPE, thingTypeUID.getId());
-        addProperty(properties, PROPERTY_DEV_GEN, "BLU");
+        addProperty(properties, PROPERTY_DEV_GEN, DEVICE_TYPE_BLU);
         addProperty(properties, PROPERTY_GW_DEVICE, gateway);
         addProperty(properties, CONFIG_DEVICEADDRESS, mac);
 
