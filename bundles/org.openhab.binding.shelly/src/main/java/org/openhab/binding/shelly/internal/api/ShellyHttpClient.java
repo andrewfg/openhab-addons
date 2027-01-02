@@ -247,8 +247,8 @@ public class ShellyHttpClient {
                 throw new ShellyApiException(builder.build());
             }
 
-            if (response.isEmpty() || !response.startsWith("{") && !response.startsWith("[") && !url.contains(PATH_DEBUG)
-                    && !url.contains(PATH_STA_CACHE_RESET)) {
+            if (response.isEmpty() || !response.startsWith("{") && !response.startsWith("[")
+                    && !url.contains(PATH_DEBUG) && !url.contains(PATH_STA_CACHE_RESET)) {
                 throw new ShellyApiException("Unexpected response: " + response);
             }
         } catch (ExecutionException | InterruptedException | TimeoutException | IllegalArgumentException e) {

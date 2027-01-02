@@ -127,7 +127,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
 
             InetAddress deviceAddr = config.getDeviceIpAddress();
             if (deviceAddr == null) {
-                throw new ShellyApiException(MSG_UNKNOWN_SLASH_INVALID_HOST_COLON + config.getDeviceHostAddress());
+                throw new ShellyApiException(ERR_UNKNOWN_INVALID_HOST + config.getDeviceHostAddress());
             }
 
             logger.debug("{}: Starting CoAP Listener", thingName);
@@ -736,6 +736,6 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     }
 
     private static String completeUrl(InetAddress ipAddress, int port, String uri) {
-        return URL_SCHEME_COAP + ipAddress.getHostAddress() + ":" + port + uri;
+        return URL_COAP + ipAddress.getHostAddress() + ":" + port + uri;
     }
 }

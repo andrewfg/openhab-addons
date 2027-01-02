@@ -286,7 +286,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     } else {
                         try {
                             api.setApRoaming(enable);
-                            message = getHtmlMessage(MSG_ACTION_APROAMING_CONFIRM, enable ? VALUE_ENABLED : VALUE_DISABLED);
+                            message = getHtmlMessage(MSG_ACTION_APROAMING_CONFIRM,
+                                    enable ? VALUE_ENABLED : VALUE_DISABLED);
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage(MSG_ACTION_APROAMING_FAILED, e.toString());
                         }

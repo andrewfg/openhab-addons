@@ -161,13 +161,13 @@ public class Shelly2RpcSocket implements Callback {
         String hostHeader = port > 0 ? ipAddr + ":" + port : ipAddr;
         URI uri;
         try {
-            uri = new URI(URL_SCHEME_WS + hostHeader + SHELLYRPC_ENDPOINT);
+            uri = new URI(URL_WS + hostHeader + SHELLYRPC_ENDPOINT);
         } catch (URISyntaxException e) {
             throw new ShellyApiException("Invalid URI: " + e.getMessage(), e);
         }
         ClientUpgradeRequest request = new ClientUpgradeRequest();
         request.setHeader(HttpHeaders.HOST, hostHeader);
-        request.setHeader(HTTP_ORIGIN, URL_SCHEME_HTTP + hostHeader);
+        request.setHeader(HTTP_ORIGIN, URL_HTTP + hostHeader);
         request.setHeader(HTTP_PRAGMA, HTTP_NO_CACHE);
         request.setHeader(HTTP_CACHE_CONTROL, HTTP_NO_CACHE);
 

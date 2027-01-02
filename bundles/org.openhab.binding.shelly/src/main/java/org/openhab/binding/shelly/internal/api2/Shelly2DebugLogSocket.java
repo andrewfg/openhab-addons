@@ -89,13 +89,13 @@ public class Shelly2DebugLogSocket {
         String hostHeader = port > 0 ? inetAddr.getHostAddress() + ":" + port : inetAddr.getHostAddress();
         URI uri;
         try {
-            uri = new URI(URL_SCHEME_WS + hostHeader + SHELLY2_DEBUGLOG_ENDPOINT);
+            uri = new URI(URL_WS + hostHeader + SHELLY2_DEBUGLOG_ENDPOINT);
         } catch (URISyntaxException e) {
             throw new ShellyApiException(thingName + ": Invalid Debug Log URI: " + e.getMessage(), e);
         }
         ClientUpgradeRequest request = new ClientUpgradeRequest();
         request.setHeader(HttpHeaders.HOST, hostHeader);
-        request.setHeader(HTTP_ORIGIN, URL_SCHEME_HTTP + hostHeader);
+        request.setHeader(HTTP_ORIGIN, URL_HTTP + hostHeader);
         if (authHeader != null && !authHeader.isEmpty()) {
             // Password-protected devices reject the /debug/log upgrade with 401; the endpoint uses the same
             // HTTP digest as /rpc, so a precomputed Authorization header on the upgrade request unblocks it

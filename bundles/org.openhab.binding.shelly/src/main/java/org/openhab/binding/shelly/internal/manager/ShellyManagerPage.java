@@ -14,8 +14,7 @@ package org.openhab.binding.shelly.internal.manager;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.ShellyDevices.*;
-import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_MODE_COLOR;
-import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_MODE_WHITE;
+import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 import static org.openhab.core.thing.Thing.*;
@@ -434,7 +433,7 @@ public class ShellyManagerPage {
     }
 
     private static boolean isApprovedFirmwareDownload(URI uri) {
-        return SCHEME_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
+        return URL_SCHEME_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
                 && (uri.getPort() == -1 || uri.getPort() == 443)
                 && FIRMWARE_DOWNLOAD_HOSTS.contains(getString(uri.getHost()).toLowerCase(Locale.ROOT));
     }
@@ -447,15 +446,15 @@ public class ShellyManagerPage {
             }
 
             // The official catalog still publishes legacy HTTP links mirrored by the HTTPS repository.
-            if (SCHEME_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
+            if (URL_SCHEME_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
                     && uri.getRawQuery() == null && uri.getRawFragment() == null) {
                 String host = getString(uri.getHost()).toLowerCase(Locale.ROOT);
                 String path = getString(uri.getRawPath());
                 if (SHELLY_LEGACY_FIRMWARE_HOST.equals(host) && path.startsWith(PATH_GEN1)) {
-                    return URL_SCHEME_HTTPS + SHELLY_FIRMWARE_REPOSITORY + PATH_FIRMWARE + path.substring(PATH_GEN1.length());
+                    return URL_HTTPS + SHELLY_FIRMWARE_REPOSITORY + PATH_FIRMWARE + path.substring(PATH_GEN1.length());
                 }
                 if (SHELLY_REGIONAL_FIRMWARE_HOST.matcher(host).matches() && path.startsWith(PATH_FIRMWARE)) {
-                    return URL_SCHEME_HTTPS + SHELLY_FIRMWARE_REPOSITORY + path;
+                    return URL_HTTPS + SHELLY_FIRMWARE_REPOSITORY + path;
                 }
             }
         } catch (IllegalArgumentException e) {

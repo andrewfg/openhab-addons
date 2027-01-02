@@ -95,8 +95,8 @@ public class ShellyUtils {
                 }
                 return obj;
             } catch (JsonSyntaxException e) {
-                throw new ShellyApiException(
-                        PRE + className + MSG_FROM_JSON_LPAREN_SYNTAX_SLASH_FORMAT_ERROR_COLON + e.getMessage() + "): " + json, e);
+                throw new ShellyApiException(PRE + className + MSG_FROM_JSON_LPAREN_SYNTAX_SLASH_FORMAT_ERROR_COLON
+                        + e.getMessage() + "): " + json, e);
             } catch (RuntimeException e) {
                 throw new ShellyApiException(
                         PRE + className + " from JSON (" + getString(e.getMessage() + "), JSON=" + json), e);

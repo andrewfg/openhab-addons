@@ -671,7 +671,9 @@ public class ShellyBindingConstants {
     public static final String ERR_ROLLER_POSITION = "roller position";
     public static final String ERR_RPC_SOCKET_IS_NOT_CONNECTED = "RPC socket is not connected";
     public static final String ERR_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID = "Script.Create returned no script id";
+    public static final String ERR_THING_PROFILE_NOT_INITIALIZED = "Thing/profile not initialized!";
     public static final String ERR_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
+    public static final String ERR_UNKNOWN_INVALID_HOST = "Unknown/invalid host: ";
     public static final String ERR_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
     public static final String ERR_VERSIONSTRING_IS_NULL = "versionString is null";
 
@@ -873,48 +875,40 @@ public class ShellyBindingConstants {
     public static final String MSG_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
     public static final String MSG_ROLLER_CALIBRATING = "roller.calibrating";
     public static final String MSG_STATUS_CONFIG_PENDING = "status.config_pending";
-    public static final String MSG_THING_DISPOSED = "Thing disposed";
-    public static final String MSG_THING_NOT_ACTIVE = "Thing not active";
-    public static final String MSG_THING_SLASH_PROFILE_NOT_INITIALIZED_BANG = "Thing/profile not initialized!";
-    public static final String MSG_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
-    public static final String MSG_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
-    public static final String MSG_UNKNOWN_SLASH_INVALID_HOST_COLON = "Unknown/invalid host: ";
-    public static final String MSG_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
-    public static final String MSG_UPDATE_INITIATED = "Update initiated";
-    public static final String MSG_VERSIONSTRING_IS_NULL = "versionString is null";
-    public static final String MSG_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
-    public static final String MSG_WEBSOCKET_ERROR = "WebSocket error";
     public static final String MSG_VERSIONCHECK_TOOOLD = "versioncheck.tooold";
     public static final String MSG_VERSIONCHECK_UPDATE = "versioncheck.update";
 
     public static final String NAME_SHELLYCOAPLISTENER = "ShellyCoapListener";
     public static final String NAME_SHELLYMANAGERTHREADPOOL = "ShellyManagerThreadpool";
 
-    public static final String PATH_IMAGE_SLASH_PNG = "image/png";
-    public static final String PATH_N_SLASH_A = "n/a";
-    public static final String PATH_SLASH_CIT_SLASH_D = "/cit/d";
-    public static final String PATH_SLASH_DEBUG_SLASH = "/debug/";
-    public static final String PATH_SLASH_EVENT_SLASH = "/event/";
-    public static final String PATH_SLASH_EVENT_SLASH_SHELLY = "/event/shelly";
-    public static final String PATH_SLASH_FIRMWARE_SLASH = "/firmware/";
-    public static final String PATH_SLASH_GEN1_SLASH = "/gen1/";
-    public static final String PATH_SLASH_LOGIN = "/login";
-    public static final String PATH_SLASH_LOGIN_QUESTION_ENABLED_EQ_YES_AMP_USERNAME = "/login?enabled=yes&username=";
-    public static final String PATH_SLASH_OTA_QUESTION = "/ota?";
-    public static final String PATH_SLASH_OTA_SLASH_CHECK = "/ota/check";
-    public static final String PATH_SLASH_POS = "/pos";
-    public static final String PATH_SLASH_SETTINGS_SLASH_CLOUD_SLASH_QUESTION_ENABLE = "/settings/cloud/?enabled=";
-    public static final String PATH_SLASH_SETTINGS_SLASH_THERMOSTAT_SLASH = "/settings/thermostat/";
-    public static final String PATH_SLASH_STAR = "/*";
-    public static final String PATH_SLASH_STA_CACHE_RESET = "/sta_cache_reset";
-    public static final String PATH_SLASH_THERMOSTAT_SLASH = "/thermostat/";
-    public static final String PATH_SLASH_THERMOSTAT_SLASH_0_QUESTION_BOOST_MINUTES = "/thermostat/0?boost_minutes=";
-    public static final String PATH_SLASH_V1_DOT_10_DOT_0_DASH = "/v1.10.0-";
-    public static final String PATH_SLASH_V1_DOT_12_DASH = "/v1.12-";
-    public static final String PATH_SLASH_V1_DOT_12_DOT_0 = "/v1.12.0";
-    public static final String PATH_SLASH_V_DOT_1_DOT_10_DASH = "/v.1.10-";
-    public static final String PATH_TEXT_SLASH = "@text/";
-    public static final String PATH_TEXT_SLASH_HTML = "text/html";
+    public static final String PATH_IMAGE_PNG = "image/png";
+    public static final String PATH_N_A = "n/a";
+    public static final String PATH_CIT_D = "/cit/d";
+    public static final String PATH_DEBUG = "/debug/";
+    public static final String PATH_EVENT = "/event/";
+    public static final String PATH_EVENT_SHELLY = "/event/shelly";
+    public static final String PATH_FIRMWARE = "/firmware/";
+    public static final String PATH_GEN1 = "/gen1/";
+    public static final String PATH_LOGIN = "/login";
+    public static final String PATH_LOGIN_QUERY_USERNAME = "/login?enabled=yes&username=";
+    public static final String PATH_OTA_QUERY = "/ota?";
+    public static final String PATH_OTA_CHECK = "/ota/check";
+    public static final String PATH_POS = "/pos";
+    public static final String PATH_SETTINGS_CLOUD_QUERY_ENABLED = "/settings/cloud/?enabled=";
+    public static final String PATH_SETTINGS_THERMOSTAT = "/settings/thermostat/";
+    public static final String PATH_WILDCARD = "/*";
+    public static final String PATH_STA_CACHE_RESET = "/sta_cache_reset";
+    public static final String PATH_THERMOSTAT = "/thermostat/";
+    public static final String PATH_THERMOSTAT_QUERY_BOOST_MINUTES = "/thermostat/0?boost_minutes=";
+
+    public static final String V_1_10_ = "/v.1.10-";
+    public static final String V1_10_0_ = "/v1.10.0-";
+    public static final String V1_12_ = "/v1.12-";
+    public static final String V1_12_0 = "/v1.12.0";
+
+    public static final String I18N_PREFIX = "@text/";
+    public static final String MEDIA_TEXT_HTML = "text/html";
+
     public static final String SENSOR_BATTERY = "Battery";
     public static final String SENSOR_BUTTON = "Button";
     public static final String SENSOR_COUNT = "Count";
@@ -933,14 +927,13 @@ public class ShellyBindingConstants {
     public static final String SENSOR_VOLTAGE = "Voltage";
     public static final String SENSOR_VOLUME = "Volume";
 
-    public static final String URL_COAP_COLON_SLASH_SLASH = "coap://";
-    public static final String URL_EQ_HTTP_COLON_SLASH_SLASH = "=http://";
-    public static final String URL_HTTP = "http";
-    public static final String URL_HTTPS = "https";
+    public static final String URL_COAP = "coap://";
+    public static final String URL_HTTP = "http://";
+    public static final String URL_HTTPS = "https://";
+    public static final String URL_WS = "ws://";
+    public static final String URL_SCHEME_HTTP = "http";
+    public static final String URL_SCHEME_HTTPS = "https";
 
-    public static final String URL_HTTPS_COLON_SLASH_SLASH = "https://";
-    public static final String URL_HTTP_COLON_SLASH_SLASH = "http://";
-    public static final String URL_WS_COLON_SLASH_SLASH = "ws://";
     public static final String VALUE_CONNECTED = "connected";
     public static final String VALUE_DISABLED = "disabled";
     public static final String VALUE_ENABLED = "enabled";

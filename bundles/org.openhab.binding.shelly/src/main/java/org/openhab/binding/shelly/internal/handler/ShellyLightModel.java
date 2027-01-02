@@ -699,8 +699,7 @@ public class ShellyLightModel extends LightModel {
 
     @Override
     public String toString() {
-        return FMT_COLOR_LOG.formatted(
-                getMode(), getOnOffState(), getBrightnessState(), Arrays.toString(getRGBX()),
+        return FMT_COLOR_LOG.formatted(getMode(), getOnOffState(), getBrightnessState(), Arrays.toString(getRGBX()),
                 getColorTemperaturePercentState(), getColorTemperatureAbsoluteState(), getEffectState());
     }
 

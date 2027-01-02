@@ -335,8 +335,9 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public ShellySettingsLogin setLoginCredentials(String user, String password) throws ShellyApiException {
-        return callApi(SHELLY_URL_SETTINGS + PATH_LOGIN_QUERY_USERNAME + urlEncode(user) + "&password="
-                + urlEncode(password), ShellySettingsLogin.class);
+        return callApi(
+                SHELLY_URL_SETTINGS + PATH_LOGIN_QUERY_USERNAME + urlEncode(user) + "&password=" + urlEncode(password),
+                ShellySettingsLogin.class);
     }
 
     @Override
