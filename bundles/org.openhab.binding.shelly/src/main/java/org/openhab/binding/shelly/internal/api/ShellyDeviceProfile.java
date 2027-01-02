@@ -164,12 +164,12 @@ public class ShellyDeviceProfile {
         String json = jsonIn;
         // It is not guaranteed, that the array entries are in order. Check all
         // possible variants. See openhab#15514.
-        if (json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT) || json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_2)
-                || json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_3)) {
+        if (json.contains("\"ext_temperature\":{\"0\":[{") || json.contains("\"ext_temperature\":{\"1\":[{")
+                || json.contains("\"ext_temperature\":{\"2\":[{")) {
             // Shelly UNI uses ext_temperature array, reformat to avoid GSON exception
             json = json.replace(COIOT_EXT_TEMPERATURE, COIOT_EXT_TEMPERATURE_ARRAY);
         }
-        if (json.contains(JSON_DQUOTE_EXT_HUMIDITY_DQUOTE_COLON_LBRACE_DQUOTE_0)) {
+        if (json.contains("\"ext_humidity\":{\"0\":[{")) {
             // Shelly UNI uses ext_humidity array, reformat to avoid GSON exception
             json = json.replace(COIOT_EXT_HUMIDITY, COIOT_EXT_HUMIDITY_ARRAY);
         }

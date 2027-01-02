@@ -159,7 +159,7 @@ public class ShellyManagerServlet extends HttpServlet {
             response.setContentType(MEDIA_TEXT_HTML);
             print = response.getWriter();
             print.write("Shelly Manager could not complete the request."
-                    + HTML_LT_P_SLASH_GT_LT_A_HREF_EQ_DQUOTE_SLASH_SHELLY_S);
+                    + "<p/><a href=\"/shelly/manager\">Return to Overview</a>");
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         } finally {
             if (print != null) {

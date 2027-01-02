@@ -324,7 +324,7 @@ public class ShellyManagerPage {
 
         String wiFiSignal = getString(properties.get(CHANNEL_DEVST_RSSI));
         if (!wiFiSignal.isEmpty()) {
-            properties.put(KEY_WIFISIGNALRSSI, wiFiSignal + MSG_SLASH + stats.wifiRssi + " dBm");
+            properties.put(KEY_WIFISIGNALRSSI, wiFiSignal + " / " + stats.wifiRssi + " dBm");
             properties.put(KEY_IMGWIFI, KEY_IMGWIFI + wiFiSignal);
         }
 
@@ -532,14 +532,14 @@ public class ShellyManagerPage {
             logger.debug("{}: Unable to get firmware list for device type {}: {}", LOG_PREFIX, deviceType,
                     e.toString());
         }
-        if (json.isEmpty() || json.startsWith(JSON_LBRACKET_RBRACKET)) {
+        if (json.isEmpty() || json.startsWith("[]")) {
             // no files available for this device type
             logger.info("{}: No firmware files found for device type {}", LOG_PREFIX, deviceType);
             list = new FwArchList();
             list.versions = new ArrayList<>();
         } else {
             // Create selection list
-            json = "{" + json.replace(JSON_LBRACKET_LBRACE, JSON_DQUOTE_VERSIONS_DQUOTE_COLON_LBRACKET_LBRACE) + "}"; // make it a named array
+            json = "{" + json.replace("[{", "\"versions\":[{") + "}"; // make it a named array
             list = fromJson(gson, json, FwArchList.class);
         }
 
@@ -609,11 +609,11 @@ public class ShellyManagerPage {
     }
 
     protected String getMessageP(String key, String msgClass, Object... arguments) {
-        return "<p class=\"" + escapeHtml(msgClass) + "\">" + getHtmlMessage(key, arguments) + HTML_LT_SLASH_P_GT_NL;
+        return "<p class=\"" + escapeHtml(msgClass) + "\">" + getHtmlMessage(key, arguments) + "</p>\n";
     }
 
     protected String getMessageS(String key, String msgClass, Object... arguments) {
-        return "<span class=\"" + escapeHtml(msgClass) + "\">" + getHtmlMessage(key, arguments) + HTML_LT_SLASH_SPAN_GT_NL;
+        return "<span class=\"" + escapeHtml(msgClass) + "\">" + getHtmlMessage(key, arguments) + "</span>\n";
     }
 
     protected static String getDeviceType(Map<String, String> properties) {

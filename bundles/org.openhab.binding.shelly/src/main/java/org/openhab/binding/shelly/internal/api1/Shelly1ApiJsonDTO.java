@@ -1388,8 +1388,8 @@ public class Shelly1ApiJsonDTO {
      * @return Modified Json
      */
     public static String fixDimmerJson(String json) {
-        return !json.contains(JSON_DQUOTE_LIGHTS_DQUOTE_COLON_LBRACKET) ? json
-                : json.replaceFirst(java.util.regex.Pattern.quote(JSON_DQUOTE_LIGHTS_DQUOTE_COLON_LBRACKET), JSON_DQUOTE_DIMMERS_DQUOTE_COLON_LBRACKET);
+        return !json.contains("\"lights\":[") ? json
+                : json.replaceFirst(java.util.regex.Pattern.quote("\"lights\":["), "\"dimmers\":[");
     }
 
     /**

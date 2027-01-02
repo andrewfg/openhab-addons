@@ -13,7 +13,6 @@
 package org.openhab.binding.shelly.internal.discovery;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.BINDING_ID;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.JSON_CARET_LPAREN_LBRACKET_A_DASH_Z0_DASH_9_RBRACKET;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.KEY_GEN;
 import static org.openhab.binding.shelly.internal.ShellyDevices.SUPPORTED_THING_TYPES;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
@@ -89,7 +88,7 @@ public class ShellyMDNSDiscoveryParticipant implements MDNSDiscoveryParticipant 
     private final ConfigurationAdmin configurationAdmin;
 
     public static final Pattern SHELLY_SERVICE_NAME_PATTERN = Pattern
-            .compile(JSON_CARET_LPAREN_LBRACKET_A_DASH_Z0_DASH_9_RBRACKET, Pattern.CASE_INSENSITIVE);
+            .compile("^([a-z0-9]*shelly[a-z0-9]*)-([a-z0-9]+)$", Pattern.CASE_INSENSITIVE);
 
     public static boolean isValidShellyServiceName(String serviceName) {
         return SHELLY_SERVICE_NAME_PATTERN.matcher(serviceName).matches();

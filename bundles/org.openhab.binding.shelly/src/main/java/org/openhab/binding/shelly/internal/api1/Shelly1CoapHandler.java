@@ -631,8 +631,8 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     private static String fixJSON(String payload) {
         String json = payload;
         json = json.replace("}{", "},{");
-        json = json.replace(JSON_RBRACKET_LBRACKET, JSON_RBRACKET_COMMA_LBRACKET);
-        json = json.replace(JSON_RBRACKET_COMMA_COMMA_LBRACKET, JSON_RBRACKET_COMMA_LBRACKET);
+        json = json.replace("][", "],[");
+        json = json.replace("],,[", "],[");
         return json;
     }
 

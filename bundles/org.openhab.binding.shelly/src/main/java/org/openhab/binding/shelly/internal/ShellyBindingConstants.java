@@ -680,23 +680,6 @@ public class ShellyBindingConstants {
     public static final String GEN_G3 = "g3";
     public static final String GEN_G4 = "g4";
 
-    public static final String HTML_EQ_SQUOTE_PLUS_THIS_DOT_OPTIONS_LBRACKET_THIS_DO = "='+this.options[this.selectedIndex].value);\">\n";
-    public static final String HTML_LT_META_HTTP_DASH_EQUIV_EQ_DQUOTE_REFRESH_DQUOTE = "<meta http-equiv=\"refresh\" content=\"60\" />";
-    public static final String HTML_LT_P_SLASH_GT_LT_A_HREF_EQ_DQUOTE_SLASH_SHELLY_S = "<p/><a href=\"/shelly/manager\">Return to Overview</a>";
-    public static final String HTML_LT_SLASH_OPTION_GT_NL = "</option>\n";
-    public static final String HTML_LT_SLASH_OPTION_GT_NL_TAB_TAB_TAB_TAB_LT_SLASH_S = "</option>\n\t\t\t\t</select>\n\t\t\t";
-    public static final String HTML_LT_SLASH_P_GT_NL = "</p>\n";
-    public static final String HTML_LT_SLASH_SPAN_GT_NL = "</span>\n";
-    public static final String HTML_LT_SLASH_TD_GT_LT_SLASH_TR_GT_NL = "</td></tr>\n";
-    public static final String HTML_LT_SLASH_TD_GT_LT_TD_GT = "</td><td>";
-    public static final String HTML_NBSP_LT_SLASH_SPAN_GT = "&nbsp;</span>";
-    public static final String HTML_NL_TAB_TAB_TAB_TAB_LT_SELECT_NAME_EQ_DQUOTE_FWLI = "\n\t\t\t\t<select name=\"fwList\" id=\"fwList\" onchange=\"location = this.options[this.selectedIndex].value;\">\n";
-    public static final String HTML_TAB_TAB_TAB_TAB_LT_SLASH_SELECT_GT_NL_TAB_TAB_TA = "\t\t\t\t</select>\n\t\t\t";
-    public static final String HTML_TAB_TAB_TAB_TAB_LT_TR_GT_LT_TD_COLSPAN_EQ_DQUOTE = "\t\t\t\t<tr><td colspan = \"2\">Notifications:</td></tr>";
-    public static final String HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_CLASS_EQ_DQUOTE_SE = "\t\t\t\t\t<option class=\"select-hr\" role=\"seperator\" disabled>&nbsp;</option>\n";
-    public static final String HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ = "\t\t\t\t\t<option value=\"\" selected disabled hidden>update to</option>\n";
-    public static final String HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ_2 = "\t\t\t\t\t<option value=\"\" disabled>-- Archive:</option>\n";
-    public static final String HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ_3 = "\t\t\t\t\t<option value=\"\" selected disabled>select</option>\n";
     public static final String HTTP_ACCEPT_RANGES = "accept-ranges";
     public static final String HTTP_CACHE_CONTROL = "Cache-Control";
     public static final String HTTP_ETAG = "ETag";
@@ -723,21 +706,6 @@ public class ShellyBindingConstants {
     public static final String INF_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
     public static final String INF_WEBSOCKET_ERROR = "WebSocket error";
 
-    public static final String JSON_CARET_LPAREN_LBRACKET_A_DASH_Z0_DASH_9_RBRACKET = "^([a-z0-9]*shelly[a-z0-9]*)-([a-z0-9]+)$";
-    public static final String JSON_DQUOTE_DIMMERS_DQUOTE_COLON_LBRACKET = "\"dimmers\":[";
-    public static final String JSON_DQUOTE_EXT_HUMIDITY_DQUOTE_COLON_LBRACE_DQUOTE_0 = "\"ext_humidity\":{\"0\":[{";
-    public static final String JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT = "\"ext_temperature\":{\"0\":[{";
-    public static final String JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_2 = "\"ext_temperature\":{\"1\":[{";
-    public static final String JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_3 = "\"ext_temperature\":{\"2\":[{";
-    public static final String JSON_DQUOTE_LIGHTS_DQUOTE_COLON_LBRACKET = "\"lights\":[";
-    public static final String JSON_DQUOTE_VERSIONS_DQUOTE_COLON_LBRACKET_LBRACE = "\"versions\":[{";
-    public static final String JSON_LBRACE_DQUOTE_KEY_CODES_DQUOTE_COLON_LBRACKET = "{\"key_codes\" : [";
-    public static final String JSON_LBRACKET_LBRACE = "[{";
-    public static final String JSON_LBRACKET_RBRACKET = "[]";
-    public static final String JSON_RBRACKET_COMMA_COMMA_LBRACKET = "],,[";
-    public static final String JSON_RBRACKET_COMMA_LBRACKET = "],[";
-    public static final String JSON_RBRACKET_LBRACKET = "][";
-    public static final String JSON_RBRACKET_RBRACE = "] }";
     public static final String KEY_ALARMCOUNT = "alarmCount";
     public static final String KEY_BLUETOOTH = "Bluetooth";
     public static final String KEY_BRIGHTNESSADVANCED = "brightnessAdvanced";
@@ -888,7 +856,6 @@ public class ShellyBindingConstants {
     public static final String MSG_FWUPDATE_NOTFOUND = "fwupdate.notfound";
     public static final String MSG_HTTP_USER_SLASH_PASSWORD_EQ = "HTTP user/password=";
     public static final String MSG_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL_SLASH_POSI = "Invalid value type for roller control/position";
-    public static final String MSG_LBRACKET = " [";
     public static final String MSG_MANAGER_ACTION_CHECKUPD_NEW = "manager.action.checkupd.new";
     public static final String MSG_OFFLINE_CONF_ERROR_ACCESS_DENIED = "offline.conf-error-access-denied";
     public static final String MSG_OFFLINE_CONF_ERROR_NO_CREDENTIALS = "offline.conf-error-no-credentials";
@@ -905,7 +872,6 @@ public class ShellyBindingConstants {
     public static final String MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
     public static final String MSG_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
     public static final String MSG_ROLLER_CALIBRATING = "roller.calibrating";
-    public static final String MSG_SLASH = " / ";
     public static final String MSG_STATUS_CONFIG_PENDING = "status.config_pending";
     public static final String MSG_THING_DISPOSED = "Thing disposed";
     public static final String MSG_THING_NOT_ACTIVE = "Thing not active";

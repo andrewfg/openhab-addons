@@ -472,7 +472,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
         keyList = keyList.replaceAll(java.util.regex.Pattern.quote("\",\""), "\", \"name\": \"");
         keyList = keyList.replaceAll(java.util.regex.Pattern.quote("["), "{ \"id\":");
         keyList = keyList.replaceAll(java.util.regex.Pattern.quote("]"), "} ");
-        String json = JSON_LBRACE_DQUOTE_KEY_CODES_DQUOTE_COLON_LBRACKET + keyList + JSON_RBRACKET_RBRACE;
+        String json = "{\"key_codes\" : [" + keyList + "] }";
         ShellySendKeyList codes = fromJson(gson, json, ShellySendKeyList.class);
         Map<String, String> list = new HashMap<>();
         for (ShellySenseKeyCode key : codes.keyCodes) {
