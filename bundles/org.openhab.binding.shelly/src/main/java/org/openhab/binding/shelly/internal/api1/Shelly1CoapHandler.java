@@ -736,6 +736,6 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     }
 
     private static String completeUrl(InetAddress ipAddress, int port, String uri) {
-        return URL_COAP_COLON_SLASH_SLASH + ipAddress.getHostAddress() + ":" + port + uri;
+        return URL_SCHEME_COAP + ipAddress.getHostAddress() + ":" + port + uri;
     }
 }

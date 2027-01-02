@@ -21,7 +21,7 @@ import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWU
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWUPDATE_NOTFOUND;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_OFFLINE_STATUS_ERROR_FWUPGRADE;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_EQ_HTTP_COLON_SLASH_SLASH;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_SCHEME_EQ_HTTP;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
@@ -126,7 +126,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
                             return new ShellyMgrResponse(getHtmlMessage(MSG_FWUPDATE_NOTFOUND, deviceType, version, ""),
                                     HttpStatus.BAD_REQUEST_400);
                         }
-                        url = URLPARM_URL + URL_EQ_HTTP_COLON_SLASH_SLASH + localIp + ":" + localPort + SHELLY_MGR_OTA_URI
+                        url = URLPARM_URL + URL_SCHEME_EQ_HTTP + localIp + ":" + localPort + SHELLY_MGR_OTA_URI
                                 + urlEncode("?" + TICKET_PARAMETER + "=" + ticket);
                     }
                     break;

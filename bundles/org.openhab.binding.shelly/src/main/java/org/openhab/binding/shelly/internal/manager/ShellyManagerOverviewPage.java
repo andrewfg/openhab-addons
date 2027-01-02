@@ -118,7 +118,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                     }
                     if (profile.isBlu) {
                         properties.put(ATTRIBUTE_DISPLAY_NAME, profile.thingName);
-                        properties.put(ATTRIBUTE_DEVICEIP, PATH_N_SLASH_A);
+                        properties.put(ATTRIBUTE_DEVICEIP, PATH_N_A);
                         properties.put(PROPERTY_WIFI_NETW, KEY_BLUETOOTH);
                     }
                     html += loadHTML(OVERVIEW_DEVICE, properties,

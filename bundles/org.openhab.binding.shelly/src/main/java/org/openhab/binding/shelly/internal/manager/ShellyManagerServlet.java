@@ -140,7 +140,7 @@ public class ShellyManagerServlet extends HttpServlet {
             ShellyMgrResponse output = manager.generateContent(path, parameters);
             response.setStatus(output.code);
             response.setContentType(output.mimeType);
-            if (PATH_TEXT_SLASH_HTML.equals(output.mimeType)) {
+            if (MEDIA_TEXT_HTML.equals(output.mimeType)) {
                 // Make sure it's UTF-8 encoded
                 response.setCharacterEncoding(UTF_8);
                 print = response.getWriter();
@@ -156,7 +156,7 @@ public class ShellyManagerServlet extends HttpServlet {
             }
         } catch (ShellyApiException | RuntimeException e) {
             logger.debug("{}: Request failed for {} ({})", className, path, e.getClass().getSimpleName());
-            response.setContentType(PATH_TEXT_SLASH_HTML);
+            response.setContentType(MEDIA_TEXT_HTML);
             print = response.getWriter();
             print.write("Shelly Manager could not complete the request."
                     + HTML_LT_P_SLASH_GT_LT_A_HREF_EQ_DQUOTE_SLASH_SHELLY_S);

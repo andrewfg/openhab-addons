@@ -62,7 +62,7 @@ public class ShellyManagerImageLoader extends ShellyManagerPage {
                 if (inputStream != null) {
                     byte[] buf = new byte[inputStream.available()];
                     inputStream.read(buf);
-                    return new ShellyMgrResponse(buf, HttpStatus.OK_200, PATH_IMAGE_SLASH_PNG);
+                    return new ShellyMgrResponse(buf, HttpStatus.OK_200, PATH_IMAGE_PNG);
                 }
             } catch (IOException | RuntimeException e) {
                 logger.debug("ShellyManager: Unable to read {} from bundle resources!", image, e);

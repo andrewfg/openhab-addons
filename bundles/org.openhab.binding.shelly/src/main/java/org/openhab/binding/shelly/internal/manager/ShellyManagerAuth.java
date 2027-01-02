@@ -156,7 +156,7 @@ final class ShellyManagerAuth {
         }
         response.setHeader(HTTP_REFERRER_POLICY, HTTP_NO_REFERRER);
         response.setHeader(HTTP_X_FRAME_OPTIONS, KEY_DENY);
-        response.setContentType(PATH_TEXT_SLASH_HTML);
+        response.setContentType(MEDIA_TEXT_HTML);
         response.setCharacterEncoding(UTF_8);
         response.getWriter().write(page);
     }

@@ -87,7 +87,7 @@ public class ShellyApiException extends Exception {
         if (!isEmpty()) {
             if (isUnknownHost()) {
                 String[] string = message.split(": "); // java.net.UnknownHostException: api.rach.io
-                message = MessageFormat.format(FMT_UNABLE_TO_CONNECT_TO_LBRACE_0_RBRACE_LPAREN_UNKN,
+                message = MessageFormat.format(FMT_UNABLE_TO_CONNECT_TO,
                         string[1]);
             } else if (isMalformedURL()) {
                 message = "Invalid URL: " + url;

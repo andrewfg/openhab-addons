@@ -675,8 +675,8 @@ public class ShellyBindingConstants {
     public static final String ERR_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
     public static final String ERR_VERSIONSTRING_IS_NULL = "versionString is null";
 
-    public static final String FMT_MODE_COLON_PCT_S_COMMA_POWER_COLON_PCT_S_COMMA_G = "mode:%s, power:%s, gain/bri:%s, rgbw:%s, temperature-pct:%s, temperature:%s, effect:%s";
-    public static final String FMT_UNABLE_TO_CONNECT_TO_LBRACE_0_RBRACE_LPAREN_UNKN = "Unable to connect to {0} (Unknown host / Network down / Low signal)";
+    public static final String FMT_COLOR_LOG = "mode:%s, power:%s, gain/bri:%s, rgbw:%s, temperature-pct:%s, temperature:%s, effect:%s";
+    public static final String FMT_UNABLE_TO_CONNECT_TO = "Unable to connect to {0} (Unknown host / Network down / Low signal)";
     public static final String GEN_G3 = "g3";
     public static final String GEN_G4 = "g4";
 

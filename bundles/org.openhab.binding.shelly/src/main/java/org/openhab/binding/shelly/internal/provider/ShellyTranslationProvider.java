@@ -48,7 +48,7 @@ public class ShellyTranslationProvider {
     }
 
     public String get(String key, @Nullable Object... arguments) {
-        return getText(key.contains(PATH_TEXT_SLASH) || key.contains(".shelly.") ? key : "message." + key, arguments);
+        return getText(key.contains(PATH_TEXT) || key.contains(".shelly.") ? key : "message." + key, arguments);
     }
 
     public String getText(String key, @Nullable Object... arguments) {

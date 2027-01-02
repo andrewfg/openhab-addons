@@ -16,8 +16,8 @@ import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COM
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_HTTP_USER_SLASH_PASSWORD_EQ;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY1_CALLBACK_URI;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY2_CALLBACK_URI;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_HTTP_COLON_SLASH_SLASH;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_WS_COLON_SLASH_SLASH;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_SCHEME_HTTP;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.URL_SCHEME_WS;
 import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.SHELLY2_DEFAULT_USERID;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
@@ -72,13 +72,13 @@ public class ShellyApiConfiguration {
         private final String eventCallback;
 
         public ShellyApiUrls(String localIp, String localPort, String deviceIp) {
-            deviceApi = URL_HTTP_COLON_SLASH_SLASH + deviceIp;
+            deviceApi = URL_SCHEME_HTTP + deviceIp;
             if (localIp.isBlank()) {
                 websocketCallback = "";
                 eventCallback = "";
             } else {
-                websocketCallback = URL_WS_COLON_SLASH_SLASH + localIp + ":" + localPort + SHELLY2_CALLBACK_URI;
-                eventCallback = URL_HTTP_COLON_SLASH_SLASH + localIp + ":" + localPort + SHELLY1_CALLBACK_URI + "/";
+                websocketCallback = URL_SCHEME_WS + localIp + ":" + localPort + SHELLY2_CALLBACK_URI;
+                eventCallback = URL_SCHEME_HTTP + localIp + ":" + localPort + SHELLY1_CALLBACK_URI + "/";
             }
         }
     }

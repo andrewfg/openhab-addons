@@ -124,7 +124,7 @@ public class Shelly2EventServlet extends JettyWebSocketServlet {
     @Override
     @NonNullByDefault({})
     public void configure(JettyWebSocketServletFactory factory) {
-        factory.addMapping(PATH_SLASH_STAR, new Shelly2WebSocketCreator(thingTable, webSocketClient));
+        factory.addMapping(PATH_WILDCARD, new Shelly2WebSocketCreator(thingTable, webSocketClient));
     }
 
     public static class Shelly2WebSocketCreator implements JettyWebSocketCreator {
