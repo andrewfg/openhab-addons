@@ -66,7 +66,7 @@ public class ShellyDeviceStats {
         prop.put(CHANNEL_DIAG_PROTOCOLERRORS, String.valueOf(protocolErrors));
         prop.put(KEY_WIFIRSSI, String.valueOf(wifiRssi));
         int maxTemp = maxInternalTemp.get();
-        prop.put(CHANNEL_DIAG_MAXITEMP, maxTemp != MAX_INTERNAL_TEMP_UNSET ? String.valueOf(maxTemp) : PATH_N_A);
+        prop.put(CHANNEL_DIAG_MAXITEMP, maxTemp != MAX_INTERNAL_TEMP_UNSET ? String.valueOf(maxTemp) : INF_N_A);
         return prop;
     }
 }

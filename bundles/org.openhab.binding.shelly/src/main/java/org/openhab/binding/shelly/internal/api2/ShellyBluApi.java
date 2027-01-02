@@ -91,7 +91,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
     private long lastTimeStampPacket = 0;
     private static final int PACKET_TIMESTAMP_TRESHOLD = 10;
     private static final String[] COMPASS_POINTS = { "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW",
-            KEY_WSW, "W", KEY_WNW, KEY_NW, KEY_NNW };
+            "WSW", "W", "WNW", "NW", "NNW" };
     private @Nullable Integer warnedDataVersion;
     private boolean warnedDataVersionSet;
     private final LocationProvider locationProvider;

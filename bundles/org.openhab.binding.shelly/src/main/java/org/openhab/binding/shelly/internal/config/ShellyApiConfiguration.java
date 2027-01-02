@@ -445,11 +445,10 @@ public class ShellyApiConfiguration {
     public synchronized String toString() {
         ShellyAuthCredentials credentials = this.credentials;
         String bdAddr = this.deviceBdAddr;
-        return (bdAddr != null ? "Bluetooth device address=" + bdAddr + ", " : "") + MSG_HTTP_USER_SLASH_PASSWORD_EQ
+        return (bdAddr != null ? "Bluetooth device address=" + bdAddr + ", " : "") + ", HTTP user/password="
                 + getUserId() + "/" + (credentials == null || credentials.password.isEmpty() ? "<none>" : "***") + "\n"
-                + "Events: Button: " + eventsButton + MSG_COMMA_SWITCH_LPAREN_ON_SLASH_OFF_RPAREN_COLON + eventsSwitch
-                + ", Push: " + eventsPush + ", Roller: " + eventsRoller + ", Sensor: " + eventsSensorReport
-                + ", CoIoT: " + enableCoIOT + "\n" + "Blu Gateway=" + enableBluGateway + ", Range Extender: "
-                + enableRangeExtender;
+                + "Events: Button: " + eventsButton + ", Switch (on/off): " + eventsSwitch + ", Push: " + eventsPush
+                + ", Roller: " + eventsRoller + ", Sensor: " + eventsSensorReport + ", CoIoT: " + enableCoIOT + "\n"
+                + "Blu Gateway=" + enableBluGateway + ", Range Extender: " + enableRangeExtender;
     }
 }

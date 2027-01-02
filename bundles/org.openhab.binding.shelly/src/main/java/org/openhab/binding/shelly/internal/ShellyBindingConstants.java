@@ -683,7 +683,6 @@ public class ShellyBindingConstants {
     public static final String ERR_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
     public static final String ERR_VERSIONSTRING_IS_NULL = "versionString is null";
 
-    public static final String FMT_COLOR_LOG = "mode:%s, power:%s, gain/bri:%s, rgbw:%s, temperature-pct:%s, temperature:%s, effect:%s";
     public static final String FMT_UNABLE_TO_CONNECT_TO = "Unable to connect to {0} (Unknown host / Network down / Low signal)";
 
     public static final String GEN_G3 = "g3";
@@ -705,6 +704,8 @@ public class ShellyBindingConstants {
     public static final String HTTP_X_FRAME_OPTIONS = "X-Frame-Options";
     public static final String HTTP_X_SHELLY_LOGIN_STATE = "X-Shelly-Login-State";
 
+    public static final String I18N_PREFIX = "@text/";
+
     public static final String INF_CONNECTION_REPLACED = "Connection replaced";
     public static final String INF_INVALID_REMOTE_IP = "Invalid remote IP";
     public static final String INF_RESTART_REQUIRED = "restart required";
@@ -714,6 +715,7 @@ public class ShellyBindingConstants {
     public static final String INF_UPDATE_INITIATED = "Update initiated";
     public static final String INF_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
     public static final String INF_WEBSOCKET_ERROR = "WebSocket error";
+    public static final String INF_N_A = "n/a";
 
     public static final String KEY_ALARMCOUNT = "alarmCount";
     public static final String KEY_BLUETOOTH = "Bluetooth";
@@ -735,11 +737,9 @@ public class ShellyBindingConstants {
     public static final String KEY_LOG1 = "log1";
     public static final String KEY_LONG_SHORT_PRESSED = "LONG_SHORT_PRESSED";
     public static final String KEY_NEW = "new";
-    public static final String KEY_NNW = "NNW";
     public static final String KEY_NO_COIOT_DISCOVERY = "NO_COIOT_DISCOVERY";
     public static final String KEY_NO_COIOT_MULTICAST = "NO_COIOT_MULTICAST";
     public static final String KEY_NUMBERDEVICES = "numberDevices";
-    public static final String KEY_NW = "NW";
     public static final String KEY_POWERADVANCED = "powerAdvanced";
     public static final String KEY_PRODUCTION_TEST = "production_test";
     public static final String KEY_PROTOCOLMESSAGES = "protocolMessages";
@@ -759,8 +759,6 @@ public class ShellyBindingConstants {
     public static final String KEY_USB = "USB";
     public static final String KEY_WIFIRSSI = "wifiRssi";
     public static final String KEY_WIFISIGNALRSSI = "wifiSignalRssi";
-    public static final String KEY_WNW = "WNW";
-    public static final String KEY_WSW = "WSW";
 
     public static final String LABEL_BATTERY_LOW = "Battery Low";
     public static final String LABEL_CHECK_FOR_UPDATE = "Check for Update";
@@ -804,6 +802,9 @@ public class ShellyBindingConstants {
 
     public static final String MARKER_NOT_CALIBRATED = "not calibrated";
     public static final String MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
+
+    public static final String MEDIA_IMAGE_PNG = "image/png";
+    public static final String MEDIA_TEXT_HTML = "text/html";
 
     public static final String MSG_ACTION_APROAMING_CONFIRM = "action.aproaming-confirm";
     public static final String MSG_ACTION_APROAMING_DISABLE = "action.aproaming-disable";
@@ -853,8 +854,6 @@ public class ShellyBindingConstants {
     public static final String MSG_COIOT_MODE_PEER = "coiot.mode-peer";
     public static final String MSG_COIOT_MULTICAST_NOT_SUPPORTED = "coiot.multicast-not-supported";
     public static final String MSG_COIOT_NEW_PEER = "coiot.new-peer";
-    public static final String MSG_COMMA_HTTP_USER_SLASH_PASSWORD_EQ = ", HTTP user/password=";
-    public static final String MSG_COMMA_SWITCH_LPAREN_ON_SLASH_OFF_RPAREN_COLON = ", Switch (on/off): ";
     public static final String MSG_CONFIG_STATUS_ERROR_MISSING_DEVICE_ADDRESS = "config-status.error.missing-device-address";
     public static final String MSG_CONFIG_STATUS_ERROR_NETWORK_CONFIG = "config-status.error.network-config";
     public static final String MSG_CONFIG_STATUS_ERROR_RESOLVE_FAILED = "config-status.error.resolve-failed";
@@ -888,8 +887,6 @@ public class ShellyBindingConstants {
     public static final String NAME_SHELLYCOAPLISTENER = "ShellyCoapListener";
     public static final String NAME_SHELLYMANAGERTHREADPOOL = "ShellyManagerThreadpool";
 
-    public static final String PATH_IMAGE_PNG = "image/png";
-    public static final String PATH_N_A = "n/a";
     public static final String PATH_CIT_D = "/cit/d";
     public static final String PATH_DEBUG = "/debug/";
     public static final String PATH_EVENT = "/event/";
@@ -907,14 +904,6 @@ public class ShellyBindingConstants {
     public static final String PATH_STA_CACHE_RESET = "/sta_cache_reset";
     public static final String PATH_THERMOSTAT = "/thermostat/";
     public static final String PATH_THERMOSTAT_QUERY_BOOST_MINUTES = "/thermostat/0?boost_minutes=";
-
-    public static final String V_1_10_ = "/v.1.10-";
-    public static final String V1_10_0_ = "/v1.10.0-";
-    public static final String V1_12_ = "/v1.12-";
-    public static final String V1_12_0 = "/v1.12.0";
-
-    public static final String I18N_PREFIX = "@text/";
-    public static final String MEDIA_TEXT_HTML = "text/html";
 
     public static final String SENSOR_BATTERY = "Battery";
     public static final String SENSOR_BUTTON = "Button";
@@ -940,6 +929,11 @@ public class ShellyBindingConstants {
     public static final String URL_WS = "ws://";
     public static final String URL_PREFIX_HTTP = "http";
     public static final String URL_PREFIX_HTTPS = "https";
+
+    public static final String V_1_10_ = "/v.1.10-";
+    public static final String V1_10_0_ = "/v1.10.0-";
+    public static final String V1_12_ = "/v1.12-";
+    public static final String V1_12_0 = "/v1.12.0";
 
     public static final String VALUE_CONNECTED = "connected";
     public static final String VALUE_DISABLED = "disabled";

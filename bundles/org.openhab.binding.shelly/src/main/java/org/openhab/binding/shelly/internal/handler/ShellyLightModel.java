@@ -12,7 +12,6 @@
  */
 package org.openhab.binding.shelly.internal.handler;
 
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.ShellyDevices.*;
 import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.*;
@@ -699,7 +698,8 @@ public class ShellyLightModel extends LightModel {
 
     @Override
     public String toString() {
-        return FMT_COLOR_LOG.formatted(getMode(), getOnOffState(), getBrightnessState(), Arrays.toString(getRGBX()),
+        return "mode:%s, power:%s, gain/bri:%s, rgbw:%s, temperature-pct:%s, temperature:%s, effect:%s".formatted(
+                getMode(), getOnOffState(), getBrightnessState(), Arrays.toString(getRGBX()),
                 getColorTemperaturePercentState(), getColorTemperatureAbsoluteState(), getEffectState());
     }
 

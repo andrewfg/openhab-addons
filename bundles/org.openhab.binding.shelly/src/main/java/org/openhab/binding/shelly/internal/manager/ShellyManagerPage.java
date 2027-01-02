@@ -296,22 +296,22 @@ public class ShellyManagerPage {
         properties.put(ATTRIBUTE_DISCOVERABLE, String.valueOf(getBool(profile.settings.discoverable)));
         properties.put(ATTRIBUTE_WIFI_RECOVERY, String.valueOf(getBool(profile.settings.wifiRecoveryReboot)));
         properties.put(ATTRIBUTE_APR_MODE,
-                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.enabled) : PATH_N_A);
+                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.enabled) : INF_N_A);
         properties.put(ATTRIBUTE_APR_TRESHOLD,
-                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.threshold) : PATH_N_A);
+                profile.settings.apRoaming != null ? getOption(profile.settings.apRoaming.threshold) : INF_N_A);
         properties.put(ATTRIBUTE_PWD_PROTECT,
                 getBool(profile.device.auth) ? "enabled, user=" + getString(profile.settings.login.username)
                         : VALUE_DISABLED);
         String tz = getString(profile.settings.timezone);
         properties.put(ATTRIBUTE_TIMEZONE,
-                (tz.isEmpty() ? PATH_N_A : tz) + ", auto-detect: " + getBool(profile.settings.tzautodetect));
+                (tz.isEmpty() ? INF_N_A : tz) + ", auto-detect: " + getBool(profile.settings.tzautodetect));
         properties.put(ATTRIBUTE_ACTIONS_SKIPPED,
-                profile.status.astats != null ? String.valueOf(profile.status.astats.skipped) : PATH_N_A);
+                profile.status.astats != null ? String.valueOf(profile.status.astats.skipped) : INF_N_A);
         int maxInternalTemp = stats.maxInternalTemp.get();
         boolean hasMaxInternalTemp = maxInternalTemp != ShellyDeviceStats.MAX_INTERNAL_TEMP_UNSET;
-        properties.put(ATTRIBUTE_MAX_ITEMP, hasMaxInternalTemp ? maxInternalTemp + " °C" : PATH_N_A);
+        properties.put(ATTRIBUTE_MAX_ITEMP, hasMaxInternalTemp ? maxInternalTemp + " °C" : INF_N_A);
         if (!hasMaxInternalTemp) {
-            properties.replace(CHANNEL_DEVST_ITEMP, PATH_N_A);
+            properties.replace(CHANNEL_DEVST_ITEMP, INF_N_A);
         }
 
         // Shelly H&T: When external power is connected the battery level is not valid
@@ -629,14 +629,14 @@ public class ShellyManagerPage {
 
     protected static String getOption(@Nullable Boolean option) {
         if (option == null) {
-            return PATH_N_A;
+            return INF_N_A;
         }
         return option ? VALUE_ENABLED : VALUE_DISABLED;
     }
 
     protected static String getOption(@Nullable Integer option) {
         if (option == null) {
-            return PATH_N_A;
+            return INF_N_A;
         }
         return option.toString();
     }
