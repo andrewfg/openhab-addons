@@ -195,6 +195,12 @@ Cameras also expose a Camera URL Channel (`camera-url`).
 The binding downloads and runs a [go2rtc](https://github.com/AlexxIT/go2rtc) process and serves a WebRTC viewer page from openHAB's own web server.
 Opening this URL in a browser lets you listen to the camera microphone and watch its video.
 The **Talk** button sends your browser microphone to the camera speaker.
+The viewer starts muted, so tap the speaker button to hear sound.
+The speaker button and the vertical volume slider control the sound, and the fit button switches between filling the screen and showing the whole picture.
+The controls fade after a few seconds; tap the screen to show them again.
+On a small square screen, such as a watch, the controls are round buttons along the edge, with + and - buttons instead of the slider.
+Add `?layout=watch` or `?layout=wide` to the viewer URL to choose the layout instead of letting the viewer detect it.
+The viewer stops the video, sound, and microphone when the page is hidden or closed, and reconnects muted when it is shown again.
 
 - The page is served from openHAB's own HTTP or HTTPS port, and browser signalling is relayed through openHAB.
   go2rtc's management API listens only on loopback. The WebRTC media port is the only go2rtc port reachable on the LAN.

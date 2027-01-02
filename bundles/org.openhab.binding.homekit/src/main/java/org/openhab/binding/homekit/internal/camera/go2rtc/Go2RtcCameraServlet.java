@@ -56,9 +56,8 @@ import jakarta.ws.rs.core.SecurityContext;
  * therefore never contacts go2rtc directly, so its certificate and scheme do not matter to the browser.
  *
  * @author Andrew Fiddian-Green - Initial contribution
+ * @author Andrew Fiddian-Green - Mobile viewer controls, start muted and stop when hidden
  */
-@NonNullByDefault
-@Component(immediate = true, service = { Servlet.class, Go2RtcCameraServlet.class }, property = {
         HttpWhiteboardConstants.HTTP_WHITEBOARD_SERVLET_PATTERN + "=" + Go2RtcCameraServlet.PATH + "/*",
         HttpWhiteboardConstants.HTTP_WHITEBOARD_SERVLET_NAME + "=homekit-camera",
         // The Main UI context also owns "/". Without this select the UI servlet handles a camera path the default
@@ -142,25 +141,67 @@ public class Go2RtcCameraServlet extends HttpServlet {
             <html>
             <head>
             <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>Camera</title>
             <style>
-            html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: sans-serif; }
-            video { width: 100%; height: calc(100% - 3em); }
-            #controls { height: 3em; display: flex; align-items: center; gap: 1em; padding: 0 1em; }
+            html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: sans-serif; }
+            video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+            body.whole video { object-fit: contain; }
+            .control { position: absolute; transition: opacity 0.3s; }
+            body.idle .control { opacity: 0; pointer-events: none; }
+            .button { box-sizing: border-box; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.6); color: #fff; font-size: 1.25rem; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+            .button:disabled { opacity: 0.4; cursor: default; }
+            .button svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+            .button.active { background: #c62828; }
+            #talk { left: 50%; bottom: 1rem; transform: translateX(-50%); }
+            #fit { left: 0.6rem; top: 0.6rem; }
+            #speaker { right: 0.6rem; top: calc(50% + 2.5rem); }
+            #speaker.muted .wave, #speaker:not(.muted) .slash { display: none; }
+            #volume-wrap { right: 0.6rem; top: calc(50% - 6rem); width: 2.5rem; height: 8rem; }
+            #volume { position: absolute; left: 50%; top: 50%; width: 8rem; margin: 0; transform: translate(-50%, -50%) rotate(-90deg); }
+            #message { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); padding: 0 1rem; text-align: center; pointer-events: none; }
+            body:not(.watch) .watch-only { display: none; }
+            body.watch .button { width: 2.75rem; height: 2.75rem; }
+            body.watch #volume-wrap { display: none; }
+            body.watch #fit { left: 50%; top: 8%; transform: translateX(-50%); }
+            body.watch #talk { bottom: 8%; }
+            body.watch #speaker { left: 8%; right: auto; top: 50%; transform: translateY(-50%); }
+            body.watch #volume-up { right: 8%; top: 36%; transform: translateY(-50%); }
+            body.watch #volume-down { right: 8%; top: 64%; transform: translateY(-50%); }
             </style>
             </head>
             <body>
-            <video id="video" autoplay playsinline controls></video>
-            <div id="controls">
-            <button id="talk" type="button" disabled>Talk</button>
-            <span id="message"></span>
-            </div>
+            <video id="video" autoplay muted playsinline></video>
+            <button id="fit" class="control button" type="button" aria-label="Show whole picture" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+            </button>
+            <div id="volume-wrap" class="control"><input id="volume" type="range" min="0" max="100" value="100" aria-label="Volume"></div>
+            <button id="speaker" class="control button" type="button" aria-label="Unmute">
+            <svg viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z"/><path class="wave" d="M16 9a4 4 0 0 1 0 6"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg>
+            </button>
+            <button id="volume-up" class="control button watch-only" type="button" aria-label="Volume up">+</button>
+            <button id="volume-down" class="control button watch-only" type="button" aria-label="Volume down">&minus;</button>
+            <button id="talk" class="control button" type="button" aria-label="Talk" aria-pressed="false" disabled>
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+            </button>
+            <div id="message"></div>
             <script>
-            (async () => {
+            (() => {
               const base = location.pathname.endsWith('/') ? location.pathname.slice(0, -1) : location.pathname;
               const video = document.getElementById('video');
               const talkButton = document.getElementById('talk');
               const message = document.getElementById('message');
+              const speaker = document.getElementById('speaker');
+              const volume = document.getElementById('volume');
+              const fit = document.getElementById('fit');
+
+              const shortSide = Math.min(window.innerWidth, window.innerHeight);
+              const longSide = Math.max(window.innerWidth, window.innerHeight);
+              const layout = new URLSearchParams(location.search).get('layout');
+              const watch = layout === 'watch' || (layout !== 'wide' && shortSide < 480 && shortSide >= longSide * 0.9);
+              document.body.classList.toggle('watch', watch);
+              document.body.classList.toggle('whole', !watch);
+              fit.setAttribute('aria-pressed', String(!watch));
 
               const exchange = async (pc, path) => {
                 await pc.setLocalDescription(await pc.createOffer());
@@ -171,36 +212,53 @@ public class Go2RtcCameraServlet extends HttpServlet {
                     if (pc.iceGatheringState === 'complete') { clearTimeout(timer); resolve(); }
                   });
                 });
+                if (pc.signalingState === 'closed') { return; }
                 const response = await fetch(base + path, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/sdp' },
                   body: pc.localDescription.sdp
                 });
                 if (!response.ok) { throw new Error('HTTP ' + response.status); }
-                await pc.setRemoteDescription({ type: 'answer', sdp: await response.text() });
+                const answer = await response.text();
+                if (pc.signalingState !== 'closed') { await pc.setRemoteDescription({ type: 'answer', sdp: answer }); }
               };
 
               let talk = null;
+              let session = 0;
+              let listen = null;
+              let hideTimer = 0;
+
+              const setTalkState = (on) => {
+                talkButton.classList.toggle('active', on);
+                talkButton.setAttribute('aria-pressed', String(on));
+                talkButton.setAttribute('aria-label', on ? 'Stop talk' : 'Talk');
+              };
               const stopTalk = () => {
                 if (talk) {
                   talk.stream.getTracks().forEach((track) => track.stop());
                   talk.pc.close();
                   talk = null;
                 }
-                talkButton.textContent = 'Talk';
+                setTalkState(false);
               };
               if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                 talkButton.disabled = false;
                 talkButton.addEventListener('click', async () => {
                   if (talk) { stopTalk(); return; }
+                  const started = session;
                   const pc = new RTCPeerConnection({});
                   talkButton.disabled = true;
                   try {
                     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    if (started !== session) {
+                      stream.getTracks().forEach((track) => track.stop());
+                      pc.close();
+                      return;
+                    }
                     talk = { pc, stream };
                     // sendonly, because go2rtc treats a sendrecv audio offer as a viewer and rejects it when no producer exists
                     stream.getAudioTracks().forEach((track) => pc.addTransceiver(track, { direction: 'sendonly', streams: [stream] }));
-                    talkButton.textContent = 'Stop talk';
+                    setTalkState(true);
                     message.textContent = '';
                     await exchange(pc, '/talk');
                   } catch (e) {
@@ -215,16 +273,70 @@ public class Go2RtcCameraServlet extends HttpServlet {
                 message.textContent = 'Talk requires a secure (HTTPS) connection';
               }
 
-              const listen = new RTCPeerConnection({});
-              const media = new MediaStream();
-              listen.ontrack = (event) => media.addTrack(event.track);
-              video.srcObject = media;
-              listen.addTransceiver('video', { direction: 'recvonly' });
-              listen.addTransceiver('audio', { direction: 'recvonly' });
-              await exchange(listen, '/webrtc');
-            })().catch((e) => {
-              document.getElementById('message').textContent = 'Camera stream unavailable: ' + e.message;
-            });
+              const start = async () => {
+                if (listen) { return; }
+                const started = session;
+                const pc = new RTCPeerConnection({});
+                const media = new MediaStream();
+                pc.ontrack = (event) => media.addTrack(event.track);
+                listen = pc;
+                video.srcObject = media;
+                video.muted = true;
+                message.textContent = '';
+                pc.addTransceiver('video', { direction: 'recvonly' });
+                pc.addTransceiver('audio', { direction: 'recvonly' });
+                try {
+                  await exchange(pc, '/webrtc');
+                } catch (e) {
+                  if (started === session) { message.textContent = 'Camera stream unavailable: ' + e.message; }
+                  if (listen === pc) { listen = null; }
+                  pc.close();
+                }
+              };
+              const stop = () => {
+                session++;
+                if (listen) { listen.close(); listen = null; }
+                video.srcObject = null;
+                stopTalk();
+              };
+
+              const showControls = () => {
+                document.body.classList.remove('idle');
+                clearTimeout(hideTimer);
+                hideTimer = setTimeout(() => { if (!talk) { document.body.classList.add('idle'); } }, 3000);
+              };
+              ['pointerdown', 'pointermove', 'keydown', 'focusin'].forEach((type) => document.addEventListener(type, showControls));
+              showControls();
+
+              const setVolume = (value) => {
+                video.volume = Math.min(1, Math.max(0, value));
+                video.muted = video.volume === 0;
+                volume.value = String(Math.round(video.volume * 100));
+                updateSpeaker();
+              };
+              const updateSpeaker = () => {
+                const silent = video.muted || video.volume === 0;
+                speaker.classList.toggle('muted', silent);
+                speaker.setAttribute('aria-label', silent ? 'Unmute' : 'Mute');
+              };
+              video.addEventListener('volumechange', updateSpeaker);
+              speaker.addEventListener('click', () => {
+                if (video.muted) { setVolume(video.volume || 1); } else { video.muted = true; updateSpeaker(); }
+              });
+              volume.addEventListener('input', () => setVolume(Number(volume.value) / 100));
+              document.getElementById('volume-up').addEventListener('click', () => setVolume(video.volume + 0.1));
+              document.getElementById('volume-down').addEventListener('click', () => setVolume(video.volume - 0.1));
+              fit.addEventListener('click', () => {
+                fit.setAttribute('aria-pressed', String(document.body.classList.toggle('whole')));
+              });
+              updateSpeaker();
+
+              document.addEventListener('visibilitychange', () => {
+                if (document.hidden) { stop(); } else { start(); }
+              });
+              window.addEventListener('pagehide', stop);
+              if (!document.hidden) { start(); }
+            })();
             </script>
             </body>
             </html>

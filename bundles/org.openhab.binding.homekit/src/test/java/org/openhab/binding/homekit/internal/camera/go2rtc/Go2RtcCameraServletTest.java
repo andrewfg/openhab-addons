@@ -78,6 +78,19 @@ class Go2RtcCameraServletTest {
         verify(captured.response, never()).sendError(anyInt(), anyString());
     }
 
+    @Test
+    void viewerStartsMutedAndStopsWhenHidden() throws Exception {
+        Go2RtcCameraServlet servlet = servlet();
+        allowAnonymous(servlet);
+        servlet.addProvider("55bcd1cd8b1e", provider());
+
+        String body = get(servlet, null, "/homekit/camera/55bcd1cd8b1e").body;
+
+        assertTrue(body.contains("<video id=\"video\" autoplay muted playsinline>"));
+        assertTrue(body.contains("addEventListener('visibilitychange'"));
+        assertTrue(body.contains("addEventListener('pagehide', stop)"));
+    }
+
     @SuppressWarnings("unchecked")
     @Test
     void aliasFollowsProviderLifecycle() {
