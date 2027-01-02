@@ -13,7 +13,7 @@
 package org.openhab.binding.shelly.internal.api;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
-import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
+import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
 import java.io.EOFException;
 import java.net.ConnectException;
@@ -105,7 +105,7 @@ public class ShellyApiException extends Exception {
     }
 
     public boolean isJsonError() {
-        return getString(getMessage()).startsWith(MSG_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
+        return getString(getMessage()).startsWith(MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
     }
 
     public boolean isApiException() {

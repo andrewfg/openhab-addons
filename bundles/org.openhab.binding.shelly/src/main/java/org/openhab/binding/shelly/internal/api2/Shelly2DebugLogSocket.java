@@ -121,7 +121,7 @@ public class Shelly2DebugLogSocket {
             disconnected = true;
         }
         if (session != null && session.isOpen()) {
-            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
+            session.close(StatusCode.NORMAL, INF_SOCKET_CLOSED, Callback.NOOP);
         }
     }
 
@@ -137,7 +137,7 @@ public class Shelly2DebugLogSocket {
         }
         if (abandoned) {
             logger.debug("{}: Closing Debug Log WebSocket connected after disconnect", thingName);
-            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
+            session.close(StatusCode.NORMAL, INF_SOCKET_CLOSED, Callback.NOOP);
             return;
         }
         session.setIdleTimeout(Duration.ofMillis(Shelly2RpcSocket.MAX_IDLE_TIME_MS));

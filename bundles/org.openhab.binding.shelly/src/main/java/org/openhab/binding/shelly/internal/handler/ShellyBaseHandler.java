@@ -263,7 +263,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         boolean calibrationError = false;
         if (e.isJsonError()) { // invalid JSON format
             logger.debug("{}: Unable to parse API response: {}; json={}", thingName, res.getUrl(), res.response, e);
-            status = I18N_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR;
+            status = MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR;
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (res.isHttpAccessUnauthorized()) {
@@ -271,7 +271,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (isWatchdogExpired()) {
-            status = profile.isBlu ? MSG_OFFLINE_STATUS_ERROR_BLU_TIMEOUT : I18N_OFFLINE_STATUS_ERROR_WATCHDOG;
+            status = profile.isBlu ? MSG_OFFLINE_STATUS_ERROR_BLU_TIMEOUT : MSG_OFFLINE_STATUS_ERROR_WATCHDOG;
         } else if (res.isNotCalibrated()) {
             calibrationError = true; // device needs calibration; don't go offline, keep retrying
         } else if (res.isHttpTooManyRequests()) {
@@ -733,7 +733,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
                     if (isWatchdogExpired()) {
                         logger.debug("{}: Device missed its wakeup window, going offline", thingName);
                         setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR,
-                                I18N_OFFLINE_STATUS_ERROR_WATCHDOG);
+                                MSG_OFFLINE_STATUS_ERROR_WATCHDOG);
                     } else {
                         logger.trace("{}: Sleep device, skip periodic poll, waiting for next wakeup", thingName);
                     }
@@ -1072,7 +1072,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             logger.debug("{}: Handler is shutting down, ignore", thingName);
             return;
         }
-        updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get(I18N_OFFLINE_STATUS_ERROR_RESTARTED));
+        updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get(MSG_OFFLINE_STATUS_ERROR_RESTARTED));
         requestUpdates(0, true);
     }
 
@@ -1418,7 +1418,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             String minVersion = !gen2 ? SHELLY_API_MIN_FWVERSION : SHELLY2_API_MIN_FWVERSION;
             if (version.compare(prf.fwVersion, minVersion) < 0) {
                 logger.warn("{}: {}", prf.device.hostname,
-                        messages.get("versioncheck.tooold", prf.fwVersion, prf.fwDate, minVersion));
+                        messages.get(MSG_VERSIONCHECK_TOOOLD, prf.fwVersion, prf.fwDate, minVersion));
             }
         }
         if (!gen2 && bindingConfig.isAutoCoIoT() && (version.compare(prf.fwVersion, SHELLY_API_MIN_FWCOIOT) >= 0
@@ -1429,7 +1429,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         if (getBool(status.update.hasUpdate) && !getString(status.update.newVersion).isEmpty()
                 && !version.checkBeta(getString(prf.fwVersion))) {
             logger.info("{}: {}", thingName,
-                    messages.get("versioncheck.update", status.update.oldVersion, status.update.newVersion));
+                    messages.get(MSG_VERSIONCHECK_UPDATE, status.update.oldVersion, status.update.newVersion));
         }
     }
 

@@ -12,90 +12,9 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.COIOT_MULTICAST;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_ACTION_RESTART_INFO;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_OFFLINE_STATUS_ERROR_RESTARTED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.KEY_LOG;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.KEY_LOG1;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_CHECK_FOR_UPDATE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_BLUETOOTH;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_CLOUD;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_DEBUG;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_DEBUG_LOG_STREAMING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_ETHERNET;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_RANGE_EXTENDER;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_WIFI_RECOVERY;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_DISABLE_WIFI_ROAMING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_BLUETOOTH;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_CLOUD;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_DEBUG;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_DEBUG_LOG_STREAMING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_ETHERNET;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_RANGE_EXTENDER;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_WIFI_RECOVERY;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_ENABLE_WIFI_ROAMING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_GET_DEBUG_LOG;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_GET_DEBUG_LOG1;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_OK;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_OK_CAPS;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_PROTECT_DEVICE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_REBOOT_DEVICE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_RECONNECT_WIFI;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_RESET_STATISTICS;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_SET_COIOT_MULTICAST_MODE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.LABEL_SET_COIOT_PEER_MODE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_APROAMING_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_APROAMING_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_APROAMING_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_APROAMING_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_CHECKUPD_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUGLOG_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUGLOG_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUGLOG_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUGLOG_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUG_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUG_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_DEBUG_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_GETDEBUG_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_PROTECT_APPLIED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_PROTECT_APPLY_CONFIGURED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_PROTECT_ID_MISSING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_PROTECT_STATE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESETSTA_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESETSTA_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESETSTA_INFO;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESET_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESET_WARNING;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESSTATS_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_RESTART_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETBLUETOOTH_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETBLUETOOTH_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETBLUETOOTH_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETBLUETOOTH_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETCLOUD_CONFIG;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETETHERNET_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETETHERNET_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETETHERNET_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETETHERNET_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIRANGEEXT_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIRANGEEXT_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIRANGEEXT_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIRANGEEXT_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIREC_CONFIRM;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIREC_DISABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIREC_ENABLE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_ACTION_SETWIFIREC_FAILED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_CURRENT_PEER;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_MODE_MCAST;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_MODE_NOT_SUPPORED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_MODE_PEER;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_MULTICAST_NOT_SUPPORTED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_COIOT_NEW_PEER;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.PROPERTY_SERVICE_NAME;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_ENABLED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_NO;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
-import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.SHELLY_COIOT_MCAST;
+import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
@@ -179,7 +98,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     break;
                 case ACTION_RESTART:
                     if (VALUE_YES.equalsIgnoreCase(update)) {
-                        message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
+                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                         actionButtonLabel = LABEL_OK;
                         new Thread(() -> { // schedule asynchronous reboot
                             try {
@@ -207,7 +126,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     if (!VALUE_YES.equalsIgnoreCase(update)) {
                         ShellySettingsLogin status = api.getLoginSettings();
                         message = getHtmlMessage(MSG_ACTION_PROTECT_STATE,
-                                getBool(status.enabled) ? VALUE_ENABLED : "disabled")
+                                getBool(status.enabled) ? VALUE_ENABLED : VALUE_DISABLED)
                                 + getMessageP(MSG_ACTION_PROTECT_APPLY_CONFIGURED, MCINFO);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
@@ -252,7 +171,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-reboot").start();
 
                         // The device needs a restart after changing the peer mode
-                        message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
+                        message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                         refreshTimer = 30;
                     }
                     break;
@@ -313,7 +232,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_DISDEBUGLOG:
                     boolean enableDebugLog = ACTION_ENDEBUGLOG.equalsIgnoreCase(action);
                     if (!VALUE_YES.equalsIgnoreCase(update)) {
-                        message = getHtmlMessage(enableDebugLog ? MSG_ACTION_DEBUGLOG_ENABLE : MSG_ACTION_DEBUGLOG_DISABLE);
+                        message = getHtmlMessage(
+                                enableDebugLog ? MSG_ACTION_DEBUGLOG_ENABLE : MSG_ACTION_DEBUGLOG_DISABLE);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
@@ -349,7 +269,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     } else {
                         try {
                             api.setWiFiRecovery(enable);
-                            message = getHtmlMessage(MSG_ACTION_SETWIFIREC_CONFIRM, enable ? VALUE_ENABLED : "disabled");
+                            message = getHtmlMessage(MSG_ACTION_SETWIFIREC_CONFIRM,
+                                    enable ? VALUE_ENABLED : "disabled");
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage(MSG_ACTION_SETWIFIREC_FAILED, e.toString());
                         }
@@ -383,11 +304,12 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             boolean res = api.setWiFiRangeExtender(enable);
                             if (res) {
-                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
-                                message = getHtmlMessage(MSG_ACTION_SETWIFIRANGEEXT_CONFIRM, res ? VALUE_YES : VALUE_NO);
+                                message = getHtmlMessage(MSG_ACTION_SETWIFIRANGEEXT_CONFIRM,
+                                        res ? VALUE_YES : VALUE_NO);
                                 refreshTimer = 5;
                             }
                         } catch (ShellyApiException e) {
@@ -401,13 +323,14 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_DISETHERNET:
                     enable = ACTION_ENETHERNET.equalsIgnoreCase(action);
                     if (!VALUE_YES.equalsIgnoreCase(update)) {
-                        message = getHtmlMessage(enable ? MSG_ACTION_SETETHERNET_ENABLE : MSG_ACTION_SETETHERNET_DISABLE);
+                        message = getHtmlMessage(
+                                enable ? MSG_ACTION_SETETHERNET_ENABLE : MSG_ACTION_SETETHERNET_DISABLE);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             boolean res = api.setEthernet(enable);
                             if (res) {
-                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
@@ -424,13 +347,14 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_DISBLUETOOTH:
                     enable = ACTION_ENBLUETOOTH.equalsIgnoreCase(action);
                     if (!VALUE_YES.equalsIgnoreCase(update)) {
-                        message = getHtmlMessage(enable ? MSG_ACTION_SETBLUETOOTH_ENABLE : MSG_ACTION_SETBLUETOOTH_DISABLE);
+                        message = getHtmlMessage(
+                                enable ? MSG_ACTION_SETBLUETOOTH_ENABLE : MSG_ACTION_SETBLUETOOTH_DISABLE);
                         actionUrl = buildActionUrl(uid, action);
                     } else {
                         try {
                             boolean res = api.setBluetooth(enable);
                             if (res) {
-                                message = getMessageP(I18N_ACTION_RESTART_INFO, MCINFO);
+                                message = getMessageP(MSG_ACTION_RESTART_INFO, MCINFO);
                                 actionButtonLabel = LABEL_OK;
                                 actionUrl = buildActionUrl(uid, ACTION_RESTART);
                             } else {
@@ -506,7 +430,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
         }
         if (profile.settings.wifiAp != null && profile.settings.wifiAp.rangeExtender != null) {
             list.put(!profile.settings.wifiAp.rangeExtender ? ACTION_ENRANGEEXT : ACTION_DISRANGEEXT,
-                    !profile.settings.wifiAp.rangeExtender ? LABEL_ENABLE_RANGE_EXTENDER : LABEL_DISABLE_RANGE_EXTENDER);
+                    !profile.settings.wifiAp.rangeExtender ? LABEL_ENABLE_RANGE_EXTENDER
+                            : LABEL_DISABLE_RANGE_EXTENDER);
         }
         if (profile.settings.ethernet != null) {
             list.put(!profile.settings.ethernet ? ACTION_ENETHERNET : ACTION_DISETHERNET,
@@ -527,7 +452,8 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
         if (!gen2 && profile.extFeatures) {
             list.put(ACTION_OTACHECK, LABEL_CHECK_FOR_UPDATE);
             boolean debugEnable = getBool(profile.settings.debugEnable);
-            list.put(!debugEnable ? ACTION_ENDEBUG : ACTION_DISDEBUG, !debugEnable ? LABEL_ENABLE_DEBUG : LABEL_DISABLE_DEBUG);
+            list.put(!debugEnable ? ACTION_ENDEBUG : ACTION_DISDEBUG,
+                    !debugEnable ? LABEL_ENABLE_DEBUG : LABEL_DISABLE_DEBUG);
             if (debugEnable) {
                 list.put(ACTION_GETDEB, LABEL_GET_DEBUG_LOG);
                 list.put(ACTION_GETDEB1, LABEL_GET_DEBUG_LOG1);
@@ -548,7 +474,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
     }
 
     private void setRestarted(ShellyManagerInterface th, String uid) {
-        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, I18N_OFFLINE_STATUS_ERROR_RESTARTED);
+        th.setThingOfflineAndDisconnect(ThingStatusDetail.GONE, MSG_OFFLINE_STATUS_ERROR_RESTARTED);
         scheduleUpdate(th, uid + "_upgrade", 25); // wait 25s before refresh
     }
 }

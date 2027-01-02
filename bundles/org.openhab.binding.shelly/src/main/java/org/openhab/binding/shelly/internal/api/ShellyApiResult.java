@@ -90,7 +90,7 @@ public class ShellyApiResult {
      * Covers Gen1 rollers ("Not calibrated!") and Gen2 Pro Dimmers ("Output not calibrated!").
      */
     public boolean isNotCalibrated() {
-        return response.toLowerCase(Locale.ROOT).contains(MSG_NOT_CALIBRATED);
+        return response.toLowerCase(Locale.ROOT).contains(MARKER_NOT_CALIBRATED);
     }
 
     public boolean isHttpTooManyRequests() {

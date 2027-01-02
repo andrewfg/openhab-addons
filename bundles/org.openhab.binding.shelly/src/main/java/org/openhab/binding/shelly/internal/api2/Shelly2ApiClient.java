@@ -1261,7 +1261,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
                 idx++;
             }
         }
-        throw new IllegalArgumentException(MSG_UPDATE_FOR_INVALID_ROLLER_INDEX);
+        throw new IllegalArgumentException(ERR_UPDATE_FOR_INVALID_ROLLER_INDEX);
     }
 
     /**

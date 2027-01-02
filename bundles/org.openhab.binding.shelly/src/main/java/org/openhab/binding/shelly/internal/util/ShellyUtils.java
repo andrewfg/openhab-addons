@@ -65,7 +65,7 @@ public class ShellyUtils {
         @Nullable
         T o = fromJson(gson, json, classOfT, true);
         if (o == null) {
-            throw new ShellyApiException(MSG_UNABLE_TO_CREATE_JSON_OBJECT);
+            throw new ShellyApiException(ERR_UNABLE_TO_CREATE_JSON_OBJECT);
         }
         return o;
     }

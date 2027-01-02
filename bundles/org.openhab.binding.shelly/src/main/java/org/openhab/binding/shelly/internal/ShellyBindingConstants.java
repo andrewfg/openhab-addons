@@ -259,8 +259,10 @@ public class ShellyBindingConstants {
     public static final String CHAN_FULL_WHITE_BRIGHT = CHANNEL_GROUP_WHITE_CONTROL + "#" + CHANNEL_BRIGHTNESS;
 
     // advanced channel types
-    public static final ChannelTypeUID TYPE_UID_ADV_POWER = new ChannelTypeUID(BINDING_ID, ShellyBindingConstants.KEY_POWERADVANCED);
-    public static final ChannelTypeUID TYPE_UID_ADV_BRIGHT = new ChannelTypeUID(BINDING_ID, ShellyBindingConstants.KEY_BRIGHTNESSADVANCED);
+    public static final ChannelTypeUID TYPE_UID_ADV_POWER = new ChannelTypeUID(BINDING_ID,
+            ShellyBindingConstants.KEY_POWERADVANCED);
+    public static final ChannelTypeUID TYPE_UID_ADV_BRIGHT = new ChannelTypeUID(BINDING_ID,
+            ShellyBindingConstants.KEY_BRIGHTNESSADVANCED);
 
     // Device Status
     public static final String CHANNEL_GROUP_DEV_STATUS = "device";
@@ -414,10 +416,12 @@ public class ShellyBindingConstants {
 
     public static final String ALIAS_SHELLY2API = "shelly2api";
     public static final String ALIAS_SHELLY2SERVLET = "shelly2servlet";
+
     public static final String AUTH_ALGORITHM = "algorithm";
     public static final String AUTH_AUTH = "auth";
     public static final String AUTH_NONCE = "nonce";
     public static final String AUTH_REALM = "realm";
+
     public static final String BTH_ACCELERATION = "Acceleration";
     public static final String BTH_ACCELERATIONSIGNED = "AccelerationSigned";
     public static final String BTH_BATTERYCHARGING = "BatteryCharging";
@@ -478,6 +482,7 @@ public class ShellyBindingConstants {
     public static final String BTH_VOLUMESTORAGE = "VolumeStorage";
     public static final String BTH_WATER = "Water";
     public static final String BTH_WINDOW = "Window";
+
     public static final String CHANNEL_TYPE_BOOSTCONTROL = "boostControl";
     public static final String CHANNEL_TYPE_COLORBLUE = "colorBlue";
     public static final String CHANNEL_TYPE_COLOREFFECTBULB = "colorEffectBulb";
@@ -602,7 +607,7 @@ public class ShellyBindingConstants {
     public static final String CHANNEL_TYPE_TIMERAUTOOFF = "timerAutoOff";
     public static final String CHANNEL_TYPE_TIMERAUTOON = "timerAutoOn";
     public static final String CHANNEL_TYPE_WHITEBRIGHTNESS = "whiteBrightness";
-    public static final String CHARSET_UTF_8 = "UTF-8";
+
     public static final String COIOT_ALARM_STATE = "alarm state";
     public static final String COIOT_BRIGHTNESS = "Brightness";
     public static final String COIOT_COLORTEMP = "colorTemp";
@@ -641,13 +646,29 @@ public class ShellyBindingConstants {
     public static final String COIOT_TF = "tf";
     public static final String COIOT_TOSTATE = "tostate";
     public static final String COIOT_VSWITCH = "vswitch";
+
     public static final String DEVICE_TYPE_BLU = "BLU";
+
     public static final String ERR_API_CALL_NOT_IMPLEMENTED = "API call not implemented";
     public static final String ERR_REQUEST_NOT_SUPPORTED = "Request not supported";
     public static final String ERR_UNABLE_TO_CONVERT_API_RESULT_TO_OBJECT = "Unable to convert API result to object";
     public static final String ERR_UPDATE_FOR_INVALID_RELAY_INDEX = "Update for invalid relay index";
+    public static final String ERR_API_CALL_NOT_IMPLEMENTED_FOR_THIS_LED_TYPE = "API call not implemented for this LED type";
+    public static final String ERR_API_TIMEOUT_OR_INCONSISTENT_RESULT = "API Timeout or inconsistent result";
+    public static final String ERR_INVALID_ROLLERINDEX_ON_GETROLLERSTATUS = "Invalid rollerIndex on getRollerStatus";
+    public static final String ERR_INVALID_SCRIPT_ID = "Invalid Script Id";
+    public static final String ERR_METER_RESET_IS_ONLY_SUPPORTED_BY_THE_LIGHT_COMPONENT = "Meter reset is only supported by the Light component";
+    public static final String ERR_NO_RELAY_SETTINGS = "No relay settings";
+    public static final String ERR_ROLLER_POSITION = "roller position";
+    public static final String ERR_RPC_SOCKET_IS_NOT_CONNECTED = "RPC socket is not connected";
+    public static final String ERR_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID = "Script.Create returned no script id";
+    public static final String ERR_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
+    public static final String ERR_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
+    public static final String ERR_VERSIONSTRING_IS_NULL = "versionString is null";
+
     public static final String GEN_G3 = "g3";
     public static final String GEN_G4 = "g4";
+
     public static final String HTTP_ACCEPT_RANGES = "accept-ranges";
     public static final String HTTP_CACHE_CONTROL = "Cache-Control";
     public static final String HTTP_ETAG = "ETag";
@@ -663,14 +684,18 @@ public class ShellyBindingConstants {
     public static final String HTTP_SAMEORIGIN = "SAMEORIGIN";
     public static final String HTTP_X_FRAME_OPTIONS = "X-Frame-Options";
     public static final String HTTP_X_SHELLY_LOGIN_STATE = "X-Shelly-Login-State";
-    public static final String I18N_ACTION_RESTART_INFO = "action.restart.info";
-    public static final String I18N_FWUPDATE_FAILED = "fwupdate.failed";
-    public static final String I18N_OFFLINE_STATUS_ERROR_FWUPGRADE = "offline.status-error-fwupgrade";
-    public static final String I18N_OFFLINE_STATUS_ERROR_RESTARTED = "offline.status-error-restarted";
-    public static final String I18N_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
-    public static final String I18N_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
+
+    public static final String INF_CONNECTION_REPLACED = "Connection replaced";
+    public static final String INF_INVALID_REMOTE_IP = "Invalid remote IP";
+    public static final String INF_RESTART_REQUIRED = "restart required";
+    public static final String INF_SOCKET_CLOSED = "Socket closed";
+    public static final String INF_THING_DISPOSED = "Thing disposed";
+    public static final String INF_THING_NOT_ACTIVE = "Thing not active";
+    public static final String INF_UPDATE_INITIATED = "Update initiated";
+    public static final String INF_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
+    public static final String INF_WEBSOCKET_ERROR = "WebSocket error";
+
     public static final String KEY_ALARMCOUNT = "alarmCount";
-    public static final String KEY_AUDIO = "AUDIO";
     public static final String KEY_BLUETOOTH = "Bluetooth";
     public static final String KEY_BRIGHTNESSADVANCED = "brightnessAdvanced";
     public static final String KEY_BYE = "Bye";
@@ -680,15 +705,11 @@ public class ShellyBindingConstants {
     public static final String KEY_COIOT_DISABLED = "COIOT_DISABLED";
     public static final String KEY_DENY = "DENY";
     public static final String KEY_DEVICERESTARTS = "deviceRestarts";
-    public static final String KEY_DISABLE = "Disable";
-    public static final String KEY_DISCONNECTED = "disconnected";
     public static final String KEY_DOWN = "down";
     public static final String KEY_DOWNLOAD = "download";
-    public static final String KEY_ENABLE = "Enable";
     public static final String KEY_ERROR = "error";
     public static final String KEY_GEN = "gen";
     public static final String KEY_IMGWIFI = "imgWiFi";
-    public static final String KEY_INSTALLED = "installed";
     public static final String KEY_LASTUPTIME = "lastUptime";
     public static final String KEY_LOG = "log";
     public static final String KEY_LOG1 = "log1";
@@ -702,7 +723,6 @@ public class ShellyBindingConstants {
     public static final String KEY_POWERADVANCED = "powerAdvanced";
     public static final String KEY_PRODUCTION_TEST = "production_test";
     public static final String KEY_PROTOCOLMESSAGES = "protocolMessages";
-    public static final String KEY_RADIO = "RADIO";
     public static final String KEY_READ = "read";
     public static final String KEY_REMAININGWATCHDOG = "remainingWatchdog";
     public static final String KEY_SHORT_LONG_PRESSED = "SHORT_LONG_PRESSED";
@@ -715,13 +735,13 @@ public class ShellyBindingConstants {
     public static final String KEY_TIMEOUT = "timeout";
     public static final String KEY_TIMEOUTSRECOVERED = "timeoutsRecovered";
     public static final String KEY_TRIPLE_PRESSED = "TRIPLE_PRESSED";
-    public static final String KEY_UN = "un";
-    public static final String KEY_UP = "up";
     public static final String KEY_USB = "USB";
+    public static final String KEY_UP = "up";
     public static final String KEY_WIFIRSSI = "wifiRssi";
     public static final String KEY_WIFISIGNALRSSI = "wifiSignalRssi";
     public static final String KEY_WNW = "WNW";
     public static final String KEY_WSW = "WSW";
+
     public static final String LABEL_BATTERY_LOW = "Battery Low";
     public static final String LABEL_CHECK_FOR_UPDATE = "Check for Update";
     public static final String LABEL_COIOT_DISCOVERY = "CoIoT Discovery";
@@ -761,154 +781,10 @@ public class ShellyBindingConstants {
     public static final String LABEL_SHA_256_IS_UNAVAILABLE = "SHA-256 is unavailable";
     public static final String LABEL_THING_STATUS = "Thing Status";
     public static final String LABEL_WEAK_WIFI_SIGNAL = "Weak WiFi Signal";
-    public static final String LANG_EN = "en";
-    public static final String MODEL_PLUGMG3 = "plugmg3";
-    public static final String MODEL_PLUGPM = "plugpm";
-    public static final String MODEL_PLUGSG3 = "plugsg3";
-    public static final String MODEL_PLUGUS = "plugus";
-    public static final String MODEL_SHELLY0110DIMG3 = "shelly0110dimg3";
-    public static final String MODEL_SHELLY0110DIMG4 = "shelly0110dimg4";
-    public static final String MODEL_SHELLY1 = "shelly1";
-    public static final String MODEL_SHELLY1G3 = "shelly1g3";
-    public static final String MODEL_SHELLY1G4 = "shelly1g4";
-    public static final String MODEL_SHELLY1L = "shelly1l";
-    public static final String MODEL_SHELLY1LG4 = "shelly1lg4";
-    public static final String MODEL_SHELLY1MINI = "shelly1mini";
-    public static final String MODEL_SHELLY1MINIG3 = "shelly1minig3";
-    public static final String MODEL_SHELLY1MINIG4 = "shelly1minig4";
-    public static final String MODEL_SHELLY1PM = "shelly1pm";
-    public static final String MODEL_SHELLY1PMG3 = "shelly1pmg3";
-    public static final String MODEL_SHELLY1PMG4 = "shelly1pmg4";
-    public static final String MODEL_SHELLY1PMMINI = "shelly1pmmini";
-    public static final String MODEL_SHELLY1PMMINIG3 = "shelly1pmminig3";
-    public static final String MODEL_SHELLY1PMMINIG4 = "shelly1pmminig4";
-    public static final String MODEL_SHELLY25_RELAY = "shelly25-relay";
-    public static final String MODEL_SHELLY25_ROLLER = "shelly25-roller";
-    public static final String MODEL_SHELLY2LG4 = "shelly2lg4";
-    public static final String MODEL_SHELLY2PMG4 = "shelly2pmg4";
-    public static final String MODEL_SHELLY2_RELAY = "shelly2-relay";
-    public static final String MODEL_SHELLY2_ROLLER = "shelly2-roller";
-    public static final String MODEL_SHELLY3EM63G3 = "shelly3em63g3";
-    public static final String MODEL_SHELLY4PRO = "shelly4pro";
-    public static final String MODEL_SHELLYAZHT = "shellyazht";
-    public static final String MODEL_SHELLYBLUBUTTON = "shellyblubutton";
-    public static final String MODEL_SHELLYBLUDISTANCE = "shellybludistance";
-    public static final String MODEL_SHELLYBLUDW = "shellybludw";
-    public static final String MODEL_SHELLYBLUGW = "shellyblugw";
-    public static final String MODEL_SHELLYBLUGWG3 = "shellyblugwg3";
-    public static final String MODEL_SHELLYBLUHT = "shellybluht";
-    public static final String MODEL_SHELLYBLUMOTION = "shellyblumotion";
-    public static final String MODEL_SHELLYBLURCBUTTON4 = "shellyblurcbutton4";
-    public static final String MODEL_SHELLYBLUREMOTE = "shellybluremote";
-    public static final String MODEL_SHELLYBLUWALLSWITCH4 = "shellybluwallswitch4";
-    public static final String MODEL_SHELLYBLUWS90 = "shellybluws90";
-    public static final String MODEL_SHELLYBULB = "shellybulb";
-    public static final String MODEL_SHELLYBULBDUO = "shellybulbduo";
-    public static final String MODEL_SHELLYBUTTON1 = "shellybutton1";
-    public static final String MODEL_SHELLYBUTTON2 = "shellybutton2";
-    public static final String MODEL_SHELLYCOLORBLBG3 = "shellycolorblbg3";
-    public static final String MODEL_SHELLYCOLORBULB = "shellycolorbulb";
-    public static final String MODEL_SHELLYDDIMMERG3 = "shellyddimmerg3";
-    public static final String MODEL_SHELLYDDIMMERG4 = "shellyddimmerg4";
-    public static final String MODEL_SHELLYDIMMER = "shellydimmer";
-    public static final String MODEL_SHELLYDIMMER2 = "shellydimmer2";
-    public static final String MODEL_SHELLYDIMMERG3 = "shellydimmerg3";
-    public static final String MODEL_SHELLYDIMMERG4 = "shellydimmerg4";
-    public static final String MODEL_SHELLYDIMMERG4US = "shellydimmerg4us";
-    public static final String MODEL_SHELLYDUOBULBG3 = "shellyduobulbg3";
-    public static final String MODEL_SHELLYDW = "shellydw";
-    public static final String MODEL_SHELLYDW2 = "shellydw2";
-    public static final String MODEL_SHELLYEM = "shellyem";
-    public static final String MODEL_SHELLYEM3 = "shellyem3";
-    public static final String MODEL_SHELLYEMG3 = "shellyemg3";
-    public static final String MODEL_SHELLYEMG4 = "shellyemg4";
-    public static final String MODEL_SHELLYEMMINI = "shellyemmini";
-    public static final String MODEL_SHELLYEMMINIG4 = "shellyemminig4";
-    public static final String MODEL_SHELLYFLOOD = "shellyflood";
-    public static final String MODEL_SHELLYFLOODG4 = "shellyfloodg4";
-    public static final String MODEL_SHELLYFLOODSG4 = "shellyfloodsg4";
-    public static final String MODEL_SHELLYGAS = "shellygas";
-    public static final String MODEL_SHELLYHT = "shellyht";
-    public static final String MODEL_SHELLYI4G3 = "shellyi4g3";
-    public static final String MODEL_SHELLYI4G4 = "shellyi4g4";
-    public static final String MODEL_SHELLYIX3 = "shellyix3";
-    public static final String MODEL_SHELLYMOTION = "shellymotion";
-    public static final String MODEL_SHELLYMOTION2 = "shellymotion2";
-    public static final String MODEL_SHELLYMOTIONSENSOR = "shellymotionsensor";
-    public static final String MODEL_SHELLYOUTDOORSG3 = "shellyoutdoorsg3";
-    public static final String MODEL_SHELLYPLUGMG3 = "shellyplugmg3";
-    public static final String MODEL_SHELLYPLUGPMG3 = "shellyplugpmg3";
-    public static final String MODEL_SHELLYPLUGPMGEN3 = "shellyplugpmgen3";
-    public static final String MODEL_SHELLYPLUGSG3 = "shellyplugsg3";
-    public static final String MODEL_SHELLYPLUGUS = "shellyplugus";
-    public static final String MODEL_SHELLYPLUGUSG4 = "shellyplugusg4";
-    public static final String MODEL_SHELLYPLUS010V = "shellyplus010v";
-    public static final String MODEL_SHELLYPLUS1 = "shellyplus1";
-    public static final String MODEL_SHELLYPLUS10V = "shellyplus10v";
-    public static final String MODEL_SHELLYPLUS1L = "shellyplus1l";
-    public static final String MODEL_SHELLYPLUS1PM = "shellyplus1pm";
-    public static final String MODEL_SHELLYPLUS2L = "shellyplus2l";
-    public static final String MODEL_SHELLYPLUS2PM_RELAY = "shellyplus2pm-relay";
-    public static final String MODEL_SHELLYPLUS2PM_ROLLER = "shellyplus2pm-roller";
-    public static final String MODEL_SHELLYPLUS3EM63 = "shellyplus3em63";
-    public static final String MODEL_SHELLYPLUSCOLORBULB = "shellypluscolorbulb";
-    public static final String MODEL_SHELLYPLUSDALIDIMMER = "shellyplusdalidimmer";
-    public static final String MODEL_SHELLYPLUSDIMMER = "shellyplusdimmer";
-    public static final String MODEL_SHELLYPLUSDUOBULB = "shellyplusduobulb";
-    public static final String MODEL_SHELLYPLUSEM = "shellyplusem";
-    public static final String MODEL_SHELLYPLUSFLOOD = "shellyplusflood";
-    public static final String MODEL_SHELLYPLUSHT = "shellyplusht";
-    public static final String MODEL_SHELLYPLUSI4 = "shellyplusi4";
-    public static final String MODEL_SHELLYPLUSI4DC = "shellyplusi4dc";
-    public static final String MODEL_SHELLYPLUSPLUG = "shellyplusplug";
-    public static final String MODEL_SHELLYPLUSPLUGCPM = "shellyplusplugcpm";
-    public static final String MODEL_SHELLYPLUSPLUGPM = "shellyplusplugpm";
-    public static final String MODEL_SHELLYPLUSPLUGS = "shellyplusplugs";
-    public static final String MODEL_SHELLYPLUSPLUGUS = "shellyplusplugus";
-    public static final String MODEL_SHELLYPLUSPRESENCE = "shellypluspresence";
-    public static final String MODEL_SHELLYPLUSRGBWPM = "shellyplusrgbwpm";
-    public static final String MODEL_SHELLYPLUSSHUTTER = "shellyplusshutter";
-    public static final String MODEL_SHELLYPLUSSMOKE = "shellyplussmoke";
-    public static final String MODEL_SHELLYPLUSSTRIP = "shellyplusstrip";
-    public static final String MODEL_SHELLYPLUSUNI = "shellyplusuni";
-    public static final String MODEL_SHELLYPLUSWDUS = "shellypluswdus";
-    public static final String MODEL_SHELLYPMMINI = "shellypmmini";
-    public static final String MODEL_SHELLYPMMINIG3 = "shellypmminig3";
-    public static final String MODEL_SHELLYPRESENCE = "shellypresence";
-    public static final String MODEL_SHELLYPRESENCEG4 = "shellypresenceg4";
-    public static final String MODEL_SHELLYPRO0110PM = "shellypro0110pm";
-    public static final String MODEL_SHELLYPRO1 = "shellypro1";
-    public static final String MODEL_SHELLYPRO1CB = "shellypro1cb";
-    public static final String MODEL_SHELLYPRO1PM = "shellypro1pm";
-    public static final String MODEL_SHELLYPRO2 = "shellypro2";
-    public static final String MODEL_SHELLYPRO2CB = "shellypro2cb";
-    public static final String MODEL_SHELLYPRO2PM_RELAY = "shellypro2pm-relay";
-    public static final String MODEL_SHELLYPRO2PM_ROLLER = "shellypro2pm-roller";
-    public static final String MODEL_SHELLYPRO3 = "shellypro3";
-    public static final String MODEL_SHELLYPRO3CB = "shellypro3cb";
-    public static final String MODEL_SHELLYPRO3EM = "shellypro3em";
-    public static final String MODEL_SHELLYPRO3EM3CT63 = "shellypro3em3ct63";
-    public static final String MODEL_SHELLYPRO3EM400 = "shellypro3em400";
-    public static final String MODEL_SHELLYPRO3EM63 = "shellypro3em63";
-    public static final String MODEL_SHELLYPRO4CB = "shellypro4cb";
-    public static final String MODEL_SHELLYPRO4PM = "shellypro4pm";
-    public static final String MODEL_SHELLYPROCB = "shellyprocb";
-    public static final String MODEL_SHELLYPRODIMMER10V = "shellyprodimmer10v";
-    public static final String MODEL_SHELLYPRODIMMER1PM = "shellyprodimmer1pm";
-    public static final String MODEL_SHELLYPRODIMMER2PM = "shellyprodimmer2pm";
-    public static final String MODEL_SHELLYPRODM1PM = "shellyprodm1pm";
-    public static final String MODEL_SHELLYPRODM2PM = "shellyprodm2pm";
-    public static final String MODEL_SHELLYPROEM50 = "shellyproem50";
-    public static final String MODEL_SHELLYPRORGBWWPM = "shellyprorgbwwpm";
-    public static final String MODEL_SHELLYPSTRIPG4 = "shellypstripg4";
-    public static final String MODEL_SHELLYRGBW2_COLOR = "shellyrgbw2-color";
-    public static final String MODEL_SHELLYRGBW2_WHITE = "shellyrgbw2-white";
-    public static final String MODEL_SHELLYSENSE = "shellysense";
-    public static final String MODEL_SHELLYSMOKE = "shellysmoke";
-    public static final String MODEL_SHELLYTRV = "shellytrv";
-    public static final String MODEL_SHELLYUNI = "shellyuni";
-    public static final String MODEL_SHELLYVINTAGE = "shellyvintage";
-    public static final String MODEL_SHELLYWALLDISPLAY = "shellywalldisplay";
+
+    public static final String MARKER_NOT_CALIBRATED = "not calibrated";
+    public static final String MARKER_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
+
     public static final String MSG_ACTION_APROAMING_CONFIRM = "action.aproaming-confirm";
     public static final String MSG_ACTION_APROAMING_DISABLE = "action.aproaming-disable";
     public static final String MSG_ACTION_APROAMING_ENABLE = "action.aproaming-enable";
@@ -933,6 +809,7 @@ public class ShellyBindingConstants {
     public static final String MSG_ACTION_RESET_WARNING = "action.reset.warning";
     public static final String MSG_ACTION_RESSTATS_CONFIRM = "action.resstats.confirm";
     public static final String MSG_ACTION_RESTART_CONFIRM = "action.restart.confirm";
+    public static final String MSG_ACTION_RESTART_INFO = "action.restart.info";
     public static final String MSG_ACTION_SETBLUETOOTH_CONFIRM = "action.setbluetooth-confirm";
     public static final String MSG_ACTION_SETBLUETOOTH_DISABLE = "action.setbluetooth-disable";
     public static final String MSG_ACTION_SETBLUETOOTH_ENABLE = "action.setbluetooth-enable";
@@ -950,8 +827,6 @@ public class ShellyBindingConstants {
     public static final String MSG_ACTION_SETWIFIREC_DISABLE = "action.setwifirec-disable";
     public static final String MSG_ACTION_SETWIFIREC_ENABLE = "action.setwifirec-enable";
     public static final String MSG_ACTION_SETWIFIREC_FAILED = "action.setwifirec-failed";
-    public static final String MSG_API_CALL_NOT_IMPLEMENTED_FOR_THIS_LED_TYPE = "API call not implemented for this LED type";
-    public static final String MSG_API_TIMEOUT_OR_INCONSISTENT_RESULT = "API Timeout or inconsistent result";
     public static final String MSG_COIOT_CURRENT_PEER = "coiot.current-peer";
     public static final String MSG_COIOT_MODE_MCAST = "coiot.mode-mcast";
     public static final String MSG_COIOT_MODE_NOT_SUPPORED = "coiot.mode-not-suppored";
@@ -961,17 +836,11 @@ public class ShellyBindingConstants {
     public static final String MSG_CONFIG_STATUS_ERROR_MISSING_DEVICE_ADDRESS = "config-status.error.missing-device-address";
     public static final String MSG_CONFIG_STATUS_ERROR_NETWORK_CONFIG = "config-status.error.network-config";
     public static final String MSG_CONFIG_STATUS_ERROR_RESOLVE_FAILED = "config-status.error.resolve-failed";
-    public static final String MSG_CONNECTION_REPLACED = "Connection replaced";
     public static final String MSG_DIMMER_NOT_CALIBRATED = "dimmer.not-calibrated";
     public static final String MSG_FWUPDATE_CONFIRM = "fwupdate.confirm";
+    public static final String MSG_FWUPDATE_FAILED = "fwupdate.failed";
     public static final String MSG_FWUPDATE_NOTFOUND = "fwupdate.notfound";
-    public static final String MSG_INVALID_REMOTE_IP = "Invalid remote IP";
-    public static final String MSG_INVALID_ROLLERINDEX_ON_GETROLLERSTATUS = "Invalid rollerIndex on getRollerStatus";
-    public static final String MSG_INVALID_SCRIPT_ID = "Invalid Script Id";
     public static final String MSG_MANAGER_ACTION_CHECKUPD_NEW = "manager.action.checkupd.new";
-    public static final String MSG_METER_RESET_IS_ONLY_SUPPORTED_BY_THE_LIGHT_COMPONENT = "Meter reset is only supported by the Light component";
-    public static final String MSG_NOT_CALIBRATED = "not calibrated";
-    public static final String MSG_NO_RELAY_SETTINGS = "No relay settings";
     public static final String MSG_OFFLINE_CONF_ERROR_ACCESS_DENIED = "offline.conf-error-access-denied";
     public static final String MSG_OFFLINE_CONF_ERROR_NO_CREDENTIALS = "offline.conf-error-no-credentials";
     public static final String MSG_OFFLINE_CONF_ERROR_WRONG_MODE = "offline.conf-error-wrong-mode";
@@ -981,28 +850,19 @@ public class ShellyBindingConstants {
     public static final String MSG_OFFLINE_STATUS_ERROR_BLU_TIMEOUT = "offline.status-error-blu-timeout";
     public static final String MSG_OFFLINE_STATUS_ERROR_CONNECT = "offline.status-error-connect";
     public static final String MSG_OFFLINE_STATUS_ERROR_FWCOMPLETED = "offline.status-error-fwcompleted";
+    public static final String MSG_OFFLINE_STATUS_ERROR_FWUPGRADE = "offline.status-error-fwupgrade";
     public static final String MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_API_RESULT = "offline.status-error-unexpected-api-result";
-    public static final String MSG_RESTART_REQUIRED = "restart required";
+    public static final String MSG_OFFLINE_STATUS_ERROR_RESTARTED = "offline.status-error-restarted";
+    public static final String MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
+    public static final String MSG_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
     public static final String MSG_ROLLER_CALIBRATING = "roller.calibrating";
-    public static final String MSG_ROLLER_POSITION = "roller position";
-    public static final String MSG_RPC_SOCKET_IS_NOT_CONNECTED = "RPC socket is not connected";
-    public static final String MSG_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID = "Script.Create returned no script id";
-    public static final String MSG_SOCKET_CLOSED = "Socket closed";
     public static final String MSG_STATUS_CONFIG_PENDING = "status.config_pending";
-    public static final String MSG_S_WERE = "s were";
-    public static final String MSG_THING_DISPOSED = "Thing disposed";
-    public static final String MSG_THING_NOT_ACTIVE = "Thing not active";
-    public static final String MSG_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
-    public static final String MSG_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
-    public static final String MSG_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
-    public static final String MSG_UPDATE_INITIATED = "Update initiated";
     public static final String MSG_VERSIONCHECK_TOOOLD = "versioncheck.tooold";
     public static final String MSG_VERSIONCHECK_UPDATE = "versioncheck.update";
-    public static final String MSG_VERSIONSTRING_IS_NULL = "versionString is null";
-    public static final String MSG_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
-    public static final String MSG_WEBSOCKET_ERROR = "WebSocket error";
+
     public static final String NAME_SHELLYCOAPLISTENER = "ShellyCoapListener";
     public static final String NAME_SHELLYMANAGERTHREADPOOL = "ShellyManagerThreadpool";
+
     public static final String SENSOR_BATTERY = "Battery";
     public static final String SENSOR_BUTTON = "Button";
     public static final String SENSOR_COUNT = "Count";
@@ -1020,13 +880,17 @@ public class ShellyBindingConstants {
     public static final String SENSOR_TEMPERATURE = "Temperature";
     public static final String SENSOR_VOLTAGE = "Voltage";
     public static final String SENSOR_VOLUME = "Volume";
+
     public static final String URL_HTTP = "http";
     public static final String URL_HTTPS = "https";
+
     public static final String VALUE_CONNECTED = "connected";
+    public static final String VALUE_DISABLED = "disabled";
     public static final String VALUE_ENABLED = "enabled";
     public static final String VALUE_FAILED = "failed";
     public static final String VALUE_NO = "no";
     public static final String VALUE_OK = "ok";
     public static final String VALUE_YES = "yes";
+
     public static final String VERSION_MASTER = "master";
 }

@@ -249,7 +249,8 @@ public class ShellyManagerPage {
         properties.put(KEY_THINGNAME, getString(thing.getLabel()));
         properties.put(KEY_THINGSTATUS, status.toString());
         ThingStatusDetail detail = thing.getStatusInfo().getStatusDetail();
-        properties.put(KEY_THINGSTATUSDETAIL, detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
+        properties.put(KEY_THINGSTATUSDETAIL,
+                detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
         properties.put(KEY_THINGSTATUSDESCR, getString(thing.getStatusInfo().getDescription()));
         properties.put(ATTRIBUTE_UID, uid);
 

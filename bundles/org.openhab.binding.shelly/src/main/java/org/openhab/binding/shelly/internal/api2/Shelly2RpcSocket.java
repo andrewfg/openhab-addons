@@ -12,19 +12,10 @@
  */
 package org.openhab.binding.shelly.internal.api2;
 
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_CACHE_CONTROL;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_NO_CACHE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ORIGIN;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_PRAGMA;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_CONNECTION_REPLACED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_INVALID_REMOTE_IP;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_SOCKET_CLOSED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_THING_DISPOSED;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_THING_NOT_ACTIVE;
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.api2.dto.ShellyBluJsonDTO.*;
-import static org.openhab.binding.shelly.internal.discovery.ShellyThingCreator.addBluThing;
+import static org.openhab.binding.shelly.internal.discovery.ShellyThingCreator.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
 import java.io.IOException;
@@ -60,6 +51,7 @@ import org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.Shelly2NotifyE
 import org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.Shelly2RpcBaseMessage;
 import org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.Shelly2RpcNotifyEvent;
 import org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.Shelly2RpcNotifyStatus;
+import org.openhab.binding.shelly.internal.api2.dto.ShellyBluJsonDTO.Shelly2NotifyBluEventData;
 import org.openhab.binding.shelly.internal.handler.ShellyThingInterface;
 import org.openhab.binding.shelly.internal.handler.ShellyThingTable;
 import org.openhab.core.io.net.http.WebSocketFactory;
@@ -216,7 +208,7 @@ public class Shelly2RpcSocket implements Callback {
             if (logger.isDebugEnabled()) {
                 logger.debug("{}: Invalid inbound WebSocket connect (invalid remote ip)", thingName);
             }
-            session.close(StatusCode.ABNORMAL, MSG_INVALID_REMOTE_IP, Callback.NOOP);
+            session.close(StatusCode.ABNORMAL, INF_INVALID_REMOTE_IP, Callback.NOOP);
             return;
         }
         // Jetty 12 no longer takes the idle timeout from the @WebSocket annotation
@@ -246,7 +238,7 @@ public class Shelly2RpcSocket implements Callback {
             } catch (IllegalArgumentException e) { // unknown thing
                 logger.debug("{}: Inbound connection request from {}, but unknown/disabled thing - {}, closing socket",
                         thingName, socketAddr, e.getMessage());
-                session.close(StatusCode.SHUTDOWN, MSG_THING_NOT_ACTIVE, Callback.NOOP);
+                session.close(StatusCode.SHUTDOWN, INF_THING_NOT_ACTIVE, Callback.NOOP);
                 return;
             }
         }
@@ -278,7 +270,7 @@ public class Shelly2RpcSocket implements Callback {
 
         if (replaced) {
             logger.debug("{}: WebSocket connect of a replaced attempt completed, closing session", thingName);
-            session.close(StatusCode.NORMAL, MSG_CONNECTION_REPLACED, Callback.NOOP);
+            session.close(StatusCode.NORMAL, INF_CONNECTION_REPLACED, Callback.NOOP);
             return;
         }
         if (handler == null) {
@@ -368,7 +360,7 @@ public class Shelly2RpcSocket implements Callback {
                 logger.trace("{}: Closing WebSocket session ({} -> {})", thingName, session.getLocalSocketAddress(),
                         session.getRemoteSocketAddress());
             }
-            session.close(StatusCode.NORMAL, MSG_SOCKET_CLOSED, Callback.NOOP);
+            session.close(StatusCode.NORMAL, INF_SOCKET_CLOSED, Callback.NOOP);
         }
     }
 
@@ -393,7 +385,7 @@ public class Shelly2RpcSocket implements Callback {
 
     private void closeDisposedSession(Session session) {
         logger.debug("{}: WebSocket connected after the Thing was disposed, closing session", thingName);
-        session.close(StatusCode.SHUTDOWN, MSG_THING_DISPOSED, Callback.NOOP);
+        session.close(StatusCode.SHUTDOWN, INF_THING_DISPOSED, Callback.NOOP);
     }
 
     /**
