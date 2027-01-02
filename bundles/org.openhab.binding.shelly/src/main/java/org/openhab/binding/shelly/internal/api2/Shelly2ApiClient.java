@@ -568,13 +568,13 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         while (matcher.find()) {
             String value = matcher.group(2) != null ? matcher.group(2) : matcher.group(3);
             switch (matcher.group(1).toLowerCase(Locale.ROOT)) {
-                case "realm":
+                case AUTH_REALM:
                     challenge.realm = value;
                     break;
-                case "nonce":
+                case AUTH_NONCE:
                     challenge.nonce = value;
                     break;
-                case "algorithm":
+                case AUTH_ALGORITHM:
                     challenge.algorithm = value;
                     break;
             }
@@ -862,7 +862,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         }
         Shelly2DeviceStatusTemp temperature = bs.temperature;
         if (temperature != null) {
-            updateDeviceInnerTemp(status, "cb" + id, temperature);
+            updateDeviceInnerTemp(status, KEY_CB + id, temperature);
         }
 
         if (profile.hasRelays) {
@@ -1261,7 +1261,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
                 idx++;
             }
         }
-        throw new IllegalArgumentException("Update for invalid roller index");
+        throw new IllegalArgumentException(MSG_UPDATE_FOR_INVALID_ROLLER_INDEX);
     }
 
     /**
@@ -1755,7 +1755,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
     }
 
     private static boolean hasReadError(@Nullable ArrayList<String> errors) {
-        return errors != null && errors.contains("read");
+        return errors != null && errors.contains(KEY_READ);
     }
 
     protected void updateHumidityStatus(ShellyStatusSensor sdata, @Nullable Shelly2DeviceStatusHumidity value) {

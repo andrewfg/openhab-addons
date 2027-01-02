@@ -66,7 +66,7 @@ public class Shelly2EventServlet extends JettyWebSocketServlet {
     @Activate
     public Shelly2EventServlet(@Reference ShellyThingTable thingTable, @Reference WebSocketFactory webSocketFactory) {
         this.thingTable = thingTable;
-        WebSocketClient client = Shelly2RpcSocket.createWebSocketClient(webSocketFactory, "shelly2servlet");
+        WebSocketClient client = Shelly2RpcSocket.createWebSocketClient(webSocketFactory, ALIAS_SHELLY2SERVLET);
         this.webSocketClient = client;
         try {
             client.start();
@@ -135,7 +135,7 @@ public class Shelly2EventServlet extends JettyWebSocketServlet {
 
         // A dedicated thread pool isn't needed - but passing the one from the ThingHander here is complicated,
         // which is why we simply acquire the same thread pool from the source.
-        private final ScheduledExecutorService scheduler = ThreadPoolManager.getScheduledPool("thingHandler");
+        private final ScheduledExecutorService scheduler = ThreadPoolManager.getScheduledPool(KEY_THINGHANDLER);
 
         public Shelly2WebSocketCreator(ShellyThingTable thingTable, WebSocketClient webSocketClient) {
             this.thingTable = thingTable;

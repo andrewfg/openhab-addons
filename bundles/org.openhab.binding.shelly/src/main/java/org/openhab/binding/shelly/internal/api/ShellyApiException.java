@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.api;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
 
 import java.io.EOFException;
@@ -104,7 +105,7 @@ public class ShellyApiException extends Exception {
     }
 
     public boolean isJsonError() {
-        return getString(getMessage()).startsWith("Unable to create object of type");
+        return getString(getMessage()).startsWith(MSG_UNABLE_TO_CREATE_OBJECT_OF_TYPE);
     }
 
     public boolean isApiException() {
@@ -115,7 +116,7 @@ public class ShellyApiException extends Exception {
         Class<?> extype = !isEmpty() ? getCauseClass() : null;
         return (extype != null) && ((extype == TimeoutException.class) || extype == InterruptedException.class
                 || extype == SocketTimeoutException.class
-                || nonNullString(getMessage()).toLowerCase(Locale.ROOT).contains("timeout"));
+                || nonNullString(getMessage()).toLowerCase(Locale.ROOT).contains(KEY_TIMEOUT));
     }
 
     public boolean isConnectionError() {

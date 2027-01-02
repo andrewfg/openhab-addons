@@ -167,11 +167,11 @@ public class ShellyDeviceProfile {
         if (json.contains("\"ext_temperature\":{\"0\":[{") || json.contains("\"ext_temperature\":{\"1\":[{")
                 || json.contains("\"ext_temperature\":{\"2\":[{")) {
             // Shelly UNI uses ext_temperature array, reformat to avoid GSON exception
-            json = json.replace("ext_temperature", "ext_temperature_array");
+            json = json.replace(COIOT_EXT_TEMPERATURE, COIOT_EXT_TEMPERATURE_ARRAY);
         }
         if (json.contains("\"ext_humidity\":{\"0\":[{")) {
             // Shelly UNI uses ext_humidity array, reformat to avoid GSON exception
-            json = json.replace("ext_humidity", "ext_humidity_array");
+            json = json.replace(COIOT_EXT_HUMIDITY, COIOT_EXT_HUMIDITY_ARRAY);
         }
         settingsJson = json;
         settings = fromJson(gson, json, ShellySettingsGlobal.class);
@@ -744,7 +744,7 @@ public class ShellyDeviceProfile {
     }
 
     public static boolean isGeneration2(String serviceName) {
-        return (serviceName.startsWith("shelly") && (serviceName.contains("g3") || serviceName.contains("g4")))
+        return (serviceName.startsWith("shelly") && (serviceName.contains(GEN_G3) || serviceName.contains(GEN_G4)))
                 || isGeneration2(ShellyThingCreator.getThingTypeUID(serviceName));
     }
 

@@ -230,7 +230,7 @@ public class ShellyComponents {
         if (relays != null) {
             rsettings = relays.get(id);
         } else {
-            throw new IllegalArgumentException("No relay settings");
+            throw new IllegalArgumentException(MSG_NO_RELAY_SETTINGS);
         }
 
         boolean updated = false;

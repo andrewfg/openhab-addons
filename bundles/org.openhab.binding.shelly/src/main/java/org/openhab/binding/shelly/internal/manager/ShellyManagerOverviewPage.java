@@ -119,7 +119,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                     if (profile.isBlu) {
                         properties.put(ATTRIBUTE_DISPLAY_NAME, profile.thingName);
                         properties.put(ATTRIBUTE_DEVICEIP, "n/a");
-                        properties.put(PROPERTY_WIFI_NETW, "Bluetooth");
+                        properties.put(PROPERTY_WIFI_NETW, KEY_BLUETOOTH);
                     }
                     html += loadHTML(OVERVIEW_DEVICE, properties,
                             Map.of(ATTRIBUTE_DEV_STATUS, fillDeviceStatus(warnings), ATTRIBUTE_FIRMWARE_SEL,
@@ -134,7 +134,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         String numberDevices = "<span class=\"footerDevices\">Number of devices: " + filteredDevices + " of "
                 + getThingHandlers().size() + "&nbsp;</span>";
         html += loadHTML(FOOTER_HTML, properties,
-                Map.of("numberDevices", numberDevices, ATTRIBUTE_CSS_FOOTER, loadHTML(OVERVIEW_FOOTER, properties)));
+                Map.of(KEY_NUMBERDEVICES, numberDevices, ATTRIBUTE_CSS_FOOTER, loadHTML(OVERVIEW_FOOTER, properties)));
         return new ShellyMgrResponse(html, HttpStatus.OK_200);
     }
 
@@ -253,18 +253,18 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         TreeMap<String, String> result = new TreeMap<>();
 
         if (status != ThingStatus.ONLINE && status != ThingStatus.UNKNOWN) {
-            result.put("Thing Status", status.toString());
+            result.put(LABEL_THING_STATUS, status.toString());
         }
         State wifiSignal = handler.getChannelValue(CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_RSSI);
         if ((profile.alwaysOn || (profile.hasBattery && (status == ThingStatus.ONLINE)))
                 && wifiSignal instanceof DecimalType signal && signal.intValue() < 2) {
-            result.put("Weak WiFi Signal", wifiSignal.toString());
+            result.put(LABEL_WEAK_WIFI_SIGNAL, wifiSignal.toString());
         }
         if (profile.hasBattery) {
             State lowBattery = handler.getChannelValue(CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LOW);
             if ((lowBattery == OnOffType.ON)) {
                 lowBattery = handler.getChannelValue(CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LEVEL);
-                result.put("Battery Low", lowBattery.toString());
+                result.put(LABEL_BATTERY_LOW, lowBattery.toString());
             }
         }
 
@@ -293,13 +293,13 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         if (profile.alwaysOn && (status == ThingStatus.ONLINE)) {
             if (config.getEnableCoIOT() && profile.settings.coiot != null) {
                 if (profile.settings.coiot.enabled != null && !profile.settings.coiot.enabled) {
-                    result.put("CoIoT Status", "COIOT_DISABLED");
+                    result.put(LABEL_COIOT_STATUS, KEY_COIOT_DISABLED);
                 } else {
                     long protocolMessages = stats.protocolMessages.get();
                     if (protocolMessages == 0) {
-                        result.put("CoIoT Discovery", "NO_COIOT_DISCOVERY");
+                        result.put(LABEL_COIOT_DISCOVERY, KEY_NO_COIOT_DISCOVERY);
                     } else if (protocolMessages < 2) {
-                        result.put("CoIoT Multicast", "NO_COIOT_MULTICAST");
+                        result.put(LABEL_COIOT_MULTICAST, KEY_NO_COIOT_MULTICAST);
                     }
                 }
             }

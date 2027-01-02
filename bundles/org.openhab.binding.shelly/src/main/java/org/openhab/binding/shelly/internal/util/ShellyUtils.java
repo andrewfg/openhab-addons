@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.util;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -63,7 +65,7 @@ public class ShellyUtils {
         @Nullable
         T o = fromJson(gson, json, classOfT, true);
         if (o == null) {
-            throw new ShellyApiException("Unable to create JSON object");
+            throw new ShellyApiException(MSG_UNABLE_TO_CREATE_JSON_OBJECT);
         }
         return o;
     }

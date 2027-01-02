@@ -457,7 +457,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                             ShellyScriptResponse.class);
                     Integer createdId = rsp.id;
                     if (createdId == null) {
-                        throw new ShellyApiException("Script.Create returned no script id");
+                        throw new ShellyApiException(MSG_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID);
                     }
                     ourId = createdId;
                     logger.debug("{}: Script has been created, id={}", thingName, ourId);
@@ -547,7 +547,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
 
     private boolean deleteScript(int id) {
         if (id == -1) {
-            throw new IllegalArgumentException("Invalid Script Id");
+            throw new IllegalArgumentException(MSG_INVALID_SCRIPT_ID);
         }
         try {
             logger.debug("{}: Delete existing script with id{}", thingName, id);
@@ -736,7 +736,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                     break;
                 case SHELLY2_EVENT_OTADONE:
                     logger.debug("{}: Firmware update completed with status {}", thingName, getString(e.msg));
-                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, "offline.status-error-fwcompleted");
+                    getThing().setThingStatus(ThingStatusDetail.DUTY_CYCLE, MSG_OFFLINE_STATUS_ERROR_FWCOMPLETED);
                     break;
                 case SHELLY2_EVENT_RESTART:
                     logger.debug("{}: Device was restarted: {}", thingName, getString(e.msg));
@@ -843,12 +843,12 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         try {
             String reason = getString(description);
             logger.debug("{}: WebSocket connection closed, status = {}/{}", thingName, statusCode, reason);
-            if ("Bye".equalsIgnoreCase(reason) || inbound) {
+            if (KEY_BYE.equalsIgnoreCase(reason) || inbound) {
                 logger.debug("{}: Device went to sleep mode or was restarted", thingName);
             } else if (statusCode == StatusCode.ABNORMAL && alwaysOn) {
                 // e.g. device rebooted
                 if (getThing().getThingStatusDetail() != ThingStatusDetail.DUTY_CYCLE) {
-                    thingOffline(connectionId, "WebSocket connection closed abnormally");
+                    thingOffline(connectionId, MSG_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY);
                 }
             }
         } catch (ShellyApiException e) {
@@ -868,7 +868,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         }
         ShellyThingInterface thing = this.thing;
         if (thing != null && alwaysOn) {
-            thingOffline(connectionId, "WebSocket error");
+            thingOffline(connectionId, MSG_WEBSOCKET_ERROR);
         }
     }
 
@@ -1009,7 +1009,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         if (rollers != null && rollerIndex >= 0 && rollerIndex < rollers.size()) {
             return rollers.get(rollerIndex);
         }
-        throw new IllegalArgumentException("Invalid rollerIndex on getRollerStatus");
+        throw new IllegalArgumentException(MSG_INVALID_ROLLERINDEX_ON_GETROLLERSTATUS);
     }
 
     @Override
@@ -1242,7 +1242,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         } else if (ledName.equals(SHELLY_LED_POWER_DISABLE)) {
             config.powerLed = value ? SHELLY2_POWERLED_OFF : SHELLY2_POWERLED_MATCH;
         } else {
-            throw new ShellyApiException("API call not implemented for this LED type");
+            throw new ShellyApiException(MSG_API_CALL_NOT_IMPLEMENTED_FOR_THIS_LED_TYPE);
         }
         apiRequest(SHELLYRPC_METHOD_LED_SETCONFIG, params, Shelly2WsConfigResult.class);
     }
@@ -1253,7 +1253,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         // RGBW PM meters live on rgb:N/rgbw:N/cct:N/light:N, not a shared pm1:N
         if (profile.isRGBW2) {
             if (!profile.supportsMeterReset(id)) {
-                throw new ShellyApiException("Meter reset is only supported by the Light component");
+                throw new ShellyApiException(MSG_METER_RESET_IS_ONLY_SUPPORTED_BY_THE_LIGHT_COMPONENT);
             }
             apiRequest(new Shelly2RpcRequest().withMethod(SHELLYRPC_METHOD_LIGHT_RESETCOUNTERS)
                     .withId(profile.getLightComponentId(id)));
@@ -1377,7 +1377,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
         Shelly2DeviceStatusSysAvlUpdate status = apiRequest(SHELLYRPC_METHOD_CHECKUPD, null,
                 Shelly2DeviceStatusSysAvlUpdate.class);
         ShellyOtaCheckResult result = new ShellyOtaCheckResult();
-        result.status = status.stable != null || status.beta != null ? "new" : VALUE_OK;
+        result.status = status.stable != null || status.beta != null ? KEY_NEW : VALUE_OK;
         return result;
     }
 
@@ -1389,12 +1389,12 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
 
         Shelly2RpcRequestParams params = new Shelly2RpcRequestParams();
         if (prod || beta) {
-            params.stage = prod ? "stable" : "beta";
+            params.stage = prod ? KEY_STABLE : "beta";
         } else {
             params.url = fwurl;
         }
         apiRequest(SHELLYRPC_METHOD_UPDATE, params, String.class);
-        res.status = "Update initiated";
+        res.status = MSG_UPDATE_INITIATED;
         return res;
     }
 
@@ -1402,7 +1402,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
     public String setCloud(boolean enable) throws ShellyApiException {
         Shelly2ConfigParms config = new Shelly2ConfigParms();
         config.enable = enable;
-        return setConfig(SHELLYRPC_METHOD_CLOUDSET, config) ? "restart required" : VALUE_OK;
+        return setConfig(SHELLYRPC_METHOD_CLOUDSET, config) ? MSG_RESTART_REQUIRED : VALUE_OK;
     }
 
     @Override
@@ -1761,7 +1761,7 @@ public class Shelly2ApiRpc extends Shelly2ApiClient implements ShellyApiInterfac
                 rpcSocket.connect();
             }
         } else {
-            throw new ShellyApiException("RPC socket is not connected");
+            throw new ShellyApiException(MSG_RPC_SOCKET_IS_NOT_CONNECTED);
         }
     }
 

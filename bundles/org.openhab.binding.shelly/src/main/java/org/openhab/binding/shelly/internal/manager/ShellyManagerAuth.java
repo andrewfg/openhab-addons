@@ -144,7 +144,7 @@ final class ShellyManagerAuth {
                 return;
             }
             page = CALLBACK_PAGE.formatted(pending.verifier());
-        } else if (request.getParameter("error") != null) {
+        } else if (request.getParameter(KEY_ERROR) != null) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         } else {
@@ -154,8 +154,8 @@ final class ShellyManagerAuth {
                     new PendingLogin(state, verifier, Instant.now().plusSeconds(LOGIN_TIMEOUT_SECONDS)));
             page = START_PAGE.formatted(challenge(verifier), state);
         }
-        response.setHeader("Referrer-Policy", "no-referrer");
-        response.setHeader(HTTP_X_FRAME_OPTIONS, "DENY");
+        response.setHeader(HTTP_REFERRER_POLICY, HTTP_NO_REFERRER);
+        response.setHeader(HTTP_X_FRAME_OPTIONS, KEY_DENY);
         response.setContentType("text/html");
         response.setCharacterEncoding(UTF_8);
         response.getWriter().write(page);
@@ -164,7 +164,7 @@ final class ShellyManagerAuth {
     private void completeLogin(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession(false);
         if (session == null || !(session.getAttribute(PENDING_LOGIN) instanceof PendingLogin pending)
-                || !pending.matches(request.getHeader("X-Shelly-Login-State"))) {
+                || !pending.matches(request.getHeader(HTTP_X_SHELLY_LOGIN_STATE))) {
             response.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }
@@ -193,7 +193,7 @@ final class ShellyManagerAuth {
             byte[] digest = MessageDigest.getInstance("SHA-256").digest(verifier.getBytes(StandardCharsets.US_ASCII));
             return BASE64.encodeToString(digest);
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 is unavailable", e);
+            throw new IllegalStateException(LABEL_SHA_256_IS_UNAVAILABLE, e);
         }
     }
 }

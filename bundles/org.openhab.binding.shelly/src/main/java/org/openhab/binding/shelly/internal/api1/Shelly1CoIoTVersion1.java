@@ -94,14 +94,14 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_TEMP,
                                 toQuantityType(value, DIGITS_TEMP, SIUnits.CELSIUS));
                         break;
-                    case "temperature f": // Device Temp -> ignore (we use C only)
+                    case COIOT_TEMPERATURE_F: // Device Temp -> ignore (we use C only)
                         break;
-                    case "temperature c": // Device Temp in C
+                    case COIOT_TEMPERATURE_C: // Device Temp in C
                         // Device temperature
                         updateChannel(updates, CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_ITEMP,
                                 toQuantityType(value, DIGITS_NONE, SIUnits.CELSIUS));
                         break;
-                    case "external temperature f": // Shelly 1/1PM external temp sensors
+                    case COIOT_EXTERNAL_TEMPERATURE_F: // Shelly 1/1PM external temp sensors
                         // ignore F, we use C only
                         break;
                     case COIOT_EXTERNAL_TEMPERATURE_C: // Shelly 1/1PM external temp sensors
@@ -166,7 +166,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, rGroup, CHANNEL_EMETER_CURRENT,
                                 toQuantityType(getDouble(s.value), DIGITS_AMPERE, Units.AMPERE));
                         break;
-                    case "pf":
+                    case COIOT_PF:
                         updateChannel(updates, rGroup, CHANNEL_EMETER_PFACTOR, getDecimal(s.value));
                         break;
                     case "position":
@@ -177,10 +177,10 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, CHANNEL_GROUP_ROL_CONTROL, CHANNEL_ROL_CONTROL_POS,
                                 toQuantityType(pos, Units.PERCENT));
                         break;
-                    case "input event": // Shelly Button 1
+                    case COIOT_INPUT_EVENT: // Shelly Button 1
                         handleInputEvent(sen, getString(s.valueStr), -1, serial, updates);
                         break;
-                    case "input event counter": // Shelly Button 1/ix3
+                    case COIOT_INPUT_EVENT_COUNTER: // Shelly Button 1/ix3
                         handleInputEvent(sen, "", getInteger((int) s.value), serial, updates);
                         break;
                     case "flood":
@@ -203,7 +203,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         }
                         break;
                     case SHELLY_COLOR_TEMP: // Shelly Bulb
-                    case "colortemperature": // Shelly Duo
+                    case COIOT_COLORTEMPERATURE: // Shelly Duo
                         if (profile.inColor) {
                             break;
                         }
@@ -215,18 +215,18 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                                     thingName, sen.desc);
                         }
                         break;
-                    case "sensor state": // Shelly Gas
+                    case COIOT_SENSOR_STATE: // Shelly Gas
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_SSTATE, getStringType(s.valueStr));
                         break;
-                    case "alarm state": // Shelly Gas
+                    case COIOT_ALARM_STATE: // Shelly Gas
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ALARM_STATE,
                                 getStringType(s.valueStr));
                         break;
-                    case "self-test state":// Shelly Gas
+                    case COIOT_SELF_TEST_STATE:// Shelly Gas
                         updateChannel(updates, CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_SELFTTEST,
                                 getStringType(s.valueStr));
                         break;
-                    case "concentration":// Shelly Gas
+                    case COIOT_CONCENTRATION:// Shelly Gas
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_PPM,
                                 toQuantityType(getDouble(s.value), DIGITS_NONE, Units.PARTS_PER_MILLION));
                         break;
@@ -301,13 +301,13 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 sen.type = "P";
                 sen.desc = SENSOR_POWER;
                 break;
-            case "tc":
+            case COIOT_TC:
                 sen.type = "T";
-                sen.desc = "Temperature C";
+                sen.desc = COIOT_TEMPERATURE_C_CAPITAL;
                 break;
-            case "tf":
+            case COIOT_TF:
                 sen.type = "T";
-                sen.desc = "Temperature F";
+                sen.desc = COIOT_TEMPERATURE_F_CAPITAL;
                 break;
             case COIOT_OVERTEMP:
                 sen.type = "S";
@@ -344,7 +344,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
             case "e cnt 1 [w-min]":
             case "e cnt 2 [w-min]":
             case "e cnt total [w-min]": // 4 Pro
-                sen.desc = sen.desc.toLowerCase(Locale.ROOT).replace("e cnt", "energy counter");
+                sen.desc = sen.desc.toLowerCase(Locale.ROOT).replace(COIOT_E_CNT, COIOT_ENERGY_COUNTER);
                 break;
 
         }
@@ -359,15 +359,15 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     break;
                 case "input":
                     sen.type = "S";
-                    sen.desc = "Input";
+                    sen.desc = COIOT_INPUT;
                     break;
                 case "output":
                     sen.type = "S";
-                    sen.desc = "Output";
+                    sen.desc = COIOT_OUTPUT;
                     break;
                 case SHELLY_COLOR_BRIGHTNESS:
                     sen.type = "S";
-                    sen.desc = "Brightness";
+                    sen.desc = COIOT_BRIGHTNESS;
                     break;
                 case SHELLY_COLOR_RED:
                 case SHELLY_COLOR_GREEN:
@@ -386,7 +386,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     break;
                 // Default: set no description
                 // (there are no T values defined in the CoIoT spec)
-                case "tostate":
+                case COIOT_TOSTATE:
                 default:
                     sen.desc = "";
             }

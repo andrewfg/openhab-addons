@@ -36,7 +36,7 @@ public class ShellyVersionComparator {
 
         public VersionTokenizer(@Nullable String versionString) {
             if (versionString == null) {
-                throw new IllegalArgumentException("versionString is null");
+                throw new IllegalArgumentException(MSG_VERSIONSTRING_IS_NULL);
             }
 
             this.versionString = versionString;

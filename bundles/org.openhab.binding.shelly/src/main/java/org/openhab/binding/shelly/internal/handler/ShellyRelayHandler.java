@@ -304,7 +304,7 @@ public class ShellyRelayHandler extends ShellyBaseHandler {
             // OH: 0=closed, 100=open; Shelly 0=open, 100=closed)
             // take position 1:1 from position channel
             position = isControl ? SHELLY_MAX_ROLLER_POS - position : position;
-            validateRange("roller position", position, SHELLY_MIN_ROLLER_POS, SHELLY_MAX_ROLLER_POS);
+            validateRange(MSG_ROLLER_POSITION, position, SHELLY_MIN_ROLLER_POS, SHELLY_MAX_ROLLER_POS);
 
             if (logger.isDebugEnabled()) {
                 logger.debug("{}: Changing roller position to {}", thingName, position);

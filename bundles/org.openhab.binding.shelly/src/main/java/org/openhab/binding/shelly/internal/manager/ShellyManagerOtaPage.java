@@ -17,6 +17,9 @@ import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_ET
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.HTTP_LAST_MODIFIED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_FWUPDATE_FAILED;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.I18N_OFFLINE_STATUS_ERROR_FWUPGRADE;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.KEY_DOWNLOAD;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWUPDATE_CONFIRM;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_FWUPDATE_NOTFOUND;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.VALUE_YES;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
@@ -119,7 +122,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
                     if (VALUE_YES.equalsIgnoreCase(update)) {
                         String ticket = issueDownloadTicket(uri);
                         if (ticket == null) {
-                            return new ShellyMgrResponse(getHtmlMessage("fwupdate.notfound", deviceType, version, ""),
+                            return new ShellyMgrResponse(getHtmlMessage(MSG_FWUPDATE_NOTFOUND, deviceType, version, ""),
                                     HttpStatus.BAD_REQUEST_400);
                         }
                         url = URLPARM_URL + "=http://" + localIp + ":" + localPort + SHELLY_MGR_OTA_URI
@@ -166,7 +169,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
                 }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-scheduleUpdate").start();
             } else {
                 html += loadHTML(FWUPDATE1_HTML, properties,
-                        Map.of(ATTRIBUTE_MESSAGE, getMessageP("fwupdate.confirm", MCINFO)));
+                        Map.of(ATTRIBUTE_MESSAGE, getMessageP(MSG_FWUPDATE_CONFIRM, MCINFO)));
             }
         }
 
@@ -189,7 +192,7 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
         if (url == null) {
             return new ShellyMgrResponse("Firmware download link is invalid or expired.", HttpStatus.FORBIDDEN_403);
         }
-        String failure = getMessage(I18N_FWUPDATE_FAILED, "download");
+        String failure = getMessage(I18N_FWUPDATE_FAILED, KEY_DOWNLOAD);
         try {
             Request request = httpClient.newRequest(url).followRedirects(false).method(HttpMethod.GET)
                     .timeout(SHELLY_API_TIMEOUT_MS, TimeUnit.MILLISECONDS);

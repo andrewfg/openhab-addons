@@ -85,8 +85,8 @@ public class ShellyManagerServlet extends HttpServlet {
         }
 
         String path = getString(request.getRequestURI()).toLowerCase(Locale.ROOT);
-        response.setHeader(HTTP_CACHE_CONTROL, "no-store");
-        response.setHeader(HTTP_X_FRAME_OPTIONS, "SAMEORIGIN");
+        response.setHeader(HTTP_CACHE_CONTROL, HTTP_NO_STORE);
+        response.setHeader(HTTP_X_FRAME_OPTIONS, HTTP_SAMEORIGIN);
         if (ShellyManagerAuth.LOGIN_URI.equals(path)) {
             auth.handleLogin(request, response);
             return;

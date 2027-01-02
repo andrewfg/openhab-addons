@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -31,7 +33,7 @@ import org.openhab.core.common.ThreadPoolManager;
  */
 @NonNullByDefault
 public class ShellyManagerCache<K, V> {
-    protected final ScheduledExecutorService scheduler = ThreadPoolManager.getScheduledPool("ShellyManagerThreadpool");
+    protected final ScheduledExecutorService scheduler = ThreadPoolManager.getScheduledPool(NAME_SHELLYMANAGERTHREADPOOL);
     private static final long EXPIRY_IN_MILLIS = 15 * 60 * 1000; // 15min
 
     private record CacheEntry<V>(Long created, V value) {

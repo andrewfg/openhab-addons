@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.api1;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1413,17 +1415,17 @@ public class Shelly1ApiJsonDTO {
                 return CommonTriggerEvents.DOUBLE_PRESSED;
             case SHELLY_BTNEVENT_3SHORTPUSH:
             case SHELLY_EVENT_TRIPLE_SHORTPUSH:
-                return "TRIPLE_PRESSED";
+                return KEY_TRIPLE_PRESSED;
             case "2":
             case SHELLY_BTNEVENT_LONGPUSH:
             case SHELLY_EVENT_LONGPUSH:
                 return CommonTriggerEvents.LONG_PRESSED;
             case SHELLY_BTNEVENT_SHORTLONGPUSH:
             case SHELLY_EVENT_SHORT_LONGTPUSH:
-                return "SHORT_LONG_PRESSED";
+                return KEY_SHORT_LONG_PRESSED;
             case SHELLY_BTNEVENT_LONGSHORTPUSH:
             case SHELLY_EVENT_LONG_SHORTPUSH:
-                return "LONG_SHORT_PRESSED";
+                return KEY_LONG_SHORT_PRESSED;
             case SHELLY_EVENT_HOLDING:
                 return SHELLY_EVENT_HOLDING;
             default:

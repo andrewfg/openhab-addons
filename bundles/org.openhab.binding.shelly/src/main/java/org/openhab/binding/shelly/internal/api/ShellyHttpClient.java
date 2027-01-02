@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.api;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.AUTH_AUTH;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.MSG_API_TIMEOUT_OR_INCONSISTENT_RESULT;
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
 import static org.openhab.binding.shelly.internal.ShellyDevices.THING_TYPE_SHELLYUNKNOWN;
 import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
@@ -160,7 +162,7 @@ public class ShellyHttpClient {
                 }
             }
         }
-        throw new ShellyApiException("API Timeout or inconsistent result"); // successful
+        throw new ShellyApiException(MSG_API_TIMEOUT_OR_INCONSISTENT_RESULT); // successful
     }
 
     public String httpPost(String uri, String data) throws ShellyApiException {
@@ -301,7 +303,7 @@ public class ShellyHttpClient {
         response.algorithm = challenge.algorithm;
         String ha1 = sha256(response.username + ":" + response.realm + ":" + password);
         response.response = sha256(
-                ha1 + ":" + response.nonce + ":" + response.nc + ":" + response.cnonce + ":" + "auth" + ":" + ha2);
+                ha1 + ":" + response.nonce + ":" + response.nc + ":" + response.cnonce + ":" + AUTH_AUTH + ":" + ha2);
         return response;
     }
 

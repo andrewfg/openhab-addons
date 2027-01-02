@@ -267,11 +267,11 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (res.isHttpAccessUnauthorized()) {
-            status = "offline.conf-error-access-denied";
+            status = MSG_OFFLINE_CONF_ERROR_ACCESS_DENIED;
             errorCode = ThingStatusDetail.CONFIGURATION_ERROR;
             retry = false;
         } else if (isWatchdogExpired()) {
-            status = profile.isBlu ? "offline.status-error-blu-timeout" : I18N_OFFLINE_STATUS_ERROR_WATCHDOG;
+            status = profile.isBlu ? MSG_OFFLINE_STATUS_ERROR_BLU_TIMEOUT : I18N_OFFLINE_STATUS_ERROR_WATCHDOG;
         } else if (res.isNotCalibrated()) {
             calibrationError = true; // device needs calibration; don't go offline, keep retrying
         } else if (res.isHttpTooManyRequests()) {
@@ -285,10 +285,10 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             return true;
         } else if (res.httpCode >= 400) {
             logger.debug("{}: Unexpected API result: {}/{}", thingName, res.httpCode, res.httpReason, e);
-            status = "offline.status-error-unexpected-api-result";
+            status = MSG_OFFLINE_STATUS_ERROR_UNEXPECTED_API_RESULT;
             retry = false;
         } else if (profile.alwaysOn && (e.isConnectionError() || res.isHttpTimeout())) {
-            status = "offline.status-error-connect";
+            status = MSG_OFFLINE_STATUS_ERROR_CONNECT;
         }
 
         if (!status.isEmpty()) {
@@ -398,7 +398,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         if (!isThingOffline() && (profile.alwaysOn || !profile.isInitialized() && !isThingOnline())) {
             ThingStatusDetail detail = getThingStatusDetail();
             if (detail != ThingStatusDetail.DUTY_CYCLE) {
-                updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get("status.config_pending"));
+                updateStatus(ThingStatusDetail.CONFIGURATION_PENDING, messages.get(MSG_STATUS_CONFIG_PENDING));
             }
         }
 
@@ -414,7 +414,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         api.initialize();
         ShellySettingsDevice device = profile.device = api.getDeviceInfo();
         if (getBool(device.auth) && apiConfig.getPassword().isBlank()) {
-            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, "offline.conf-error-no-credentials");
+            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, MSG_OFFLINE_CONF_ERROR_NO_CREDENTIALS);
             return false;
         }
         if (apiConfig.getRealm().isEmpty()) {
@@ -435,7 +435,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
         // Validate device mode
         String reqMode = thingType.contains("-") ? substringAfter(thingType, "-") : "";
         if (!reqMode.isEmpty() && !mode.equals(reqMode)) {
-            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, "offline.conf-error-wrong-mode", mode,
+            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, MSG_OFFLINE_CONF_ERROR_WRONG_MODE, mode,
                     reqMode);
             return false;
         }
@@ -675,7 +675,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
 
             ShellyApiResult res = e.getApiResult();
             if (res.isNotCalibrated()) {
-                String key = profile.isDimmer ? "dimmer.not-calibrated" : "roller.calibrating";
+                String key = profile.isDimmer ? MSG_DIMMER_NOT_CALIBRATED : MSG_ROLLER_CALIBRATING;
                 logger.warn("{}: {}", thingName, messages.get(key));
             } else if (e.isTimeout() && profile.isSensor) {
                 logger.debug(
@@ -770,7 +770,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
                     boolean updateAvailable = getBool(status.update.hasUpdate);
                     if (updateAvailable && !updateMarkerSet) {
                         updateStatus(ThingStatus.ONLINE,
-                                messages.get("manager.action.checkupd.new", getString(status.update.newVersion)));
+                                messages.get(MSG_MANAGER_ACTION_CHECKUPD_NEW, getString(status.update.newVersion)));
                         updateMarkerSet = true; // specifically set update marker flag only in this case
                     } else if (!updateAvailable && updateMarkerSet) {
                         updateStatus(ThingStatus.ONLINE);
@@ -1340,7 +1340,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
     protected boolean initializeThingConfig() {
         thingType = getThing().getThingTypeUID().getId();
         if (THING_TYPE_SHELLYUNKNOWN.equals(getThing().getThingTypeUID())) {
-            setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR, "offline.device-unsupported");
+            setThingOfflineAndDisconnect(ThingStatusDetail.COMMUNICATION_ERROR, MSG_OFFLINE_DEVICE_UNSUPPORTED);
             return false;
         }
 
@@ -1360,7 +1360,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             if (bdAddr == null || bdAddr.isBlank()) {
                 // may not be set in .things file
                 setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR,
-                        "config-status.error.missing-device-address");
+                        MSG_CONFIG_STATUS_ERROR_MISSING_DEVICE_ADDRESS);
                 return false;
 
             }
@@ -1368,13 +1368,13 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             if (!apiConfig.resolveIp()) {
                 // may not be set in .things file
                 setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR,
-                        "config-status.error.resolve-failed", apiConfig.getDeviceHostAddress());
+                        MSG_CONFIG_STATUS_ERROR_RESOLVE_FAILED, apiConfig.getDeviceHostAddress());
                 return false;
             }
         }
 
         if (apiConfig.getLocalIp().startsWith("169.254")) {
-            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, "config-status.error.network-config",
+            setThingOfflineAndDisconnect(ThingStatusDetail.CONFIGURATION_ERROR, MSG_CONFIG_STATUS_ERROR_NETWORK_CONFIG,
                     apiConfig.getLocalIp());
             return false;
         }
@@ -1422,7 +1422,7 @@ public abstract class ShellyBaseHandler extends BaseThingHandler
             }
         }
         if (!gen2 && bindingConfig.isAutoCoIoT() && (version.compare(prf.fwVersion, SHELLY_API_MIN_FWCOIOT) >= 0
-                || "production_test".equalsIgnoreCase(prf.fwVersion))) {
+                || KEY_PRODUCTION_TEST.equalsIgnoreCase(prf.fwVersion))) {
             logger.debug("{}: {}", thingName, messages.get("versioncheck.autocoiot"));
             autoCoIoT = true;
         }

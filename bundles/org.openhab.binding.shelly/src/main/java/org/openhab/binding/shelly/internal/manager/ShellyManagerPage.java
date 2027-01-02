@@ -178,7 +178,7 @@ public class ShellyManagerPage {
     }
 
     public ShellyMgrResponse generateContent(String path, Map<String, String[]> parameters) throws ShellyApiException {
-        return new ShellyMgrResponse("Invalid Request", HttpStatus.BAD_REQUEST_400);
+        return new ShellyMgrResponse(LABEL_INVALID_REQUEST, HttpStatus.BAD_REQUEST_400);
     }
 
     protected String loadHTML(String template) throws ShellyApiException {
@@ -246,11 +246,11 @@ public class ShellyManagerPage {
 
         Thing thing = th.getThing();
         ThingStatus status = thing.getStatus();
-        properties.put("thingName", getString(thing.getLabel()));
-        properties.put("thingStatus", status.toString());
+        properties.put(KEY_THINGNAME, getString(thing.getLabel()));
+        properties.put(KEY_THINGSTATUS, status.toString());
         ThingStatusDetail detail = thing.getStatusInfo().getStatusDetail();
-        properties.put("thingStatusDetail", detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
-        properties.put("thingStatusDescr", getString(thing.getStatusInfo().getDescription()));
+        properties.put(KEY_THINGSTATUSDETAIL, detail.equals(ThingStatusDetail.NONE) ? "" : getString(detail.toString()));
+        properties.put(KEY_THINGSTATUSDESCR, getString(thing.getStatusInfo().getDescription()));
         properties.put(ATTRIBUTE_UID, uid);
 
         ShellyDeviceProfile profile = th.getProfile();
@@ -318,12 +318,12 @@ public class ShellyManagerPage {
         if (!profile.isHT || (getInteger(profile.settings.externalPower) == 0)) {
             addAttribute(properties, th, CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LEVEL);
         } else {
-            properties.put(CHANNEL_SENSOR_BAT_LEVEL, "USB");
+            properties.put(CHANNEL_SENSOR_BAT_LEVEL, KEY_USB);
         }
 
         String wiFiSignal = getString(properties.get(CHANNEL_DEVST_RSSI));
         if (!wiFiSignal.isEmpty()) {
-            properties.put("wifiSignalRssi", wiFiSignal + " / " + stats.wifiRssi + " dBm");
+            properties.put(KEY_WIFISIGNALRSSI, wiFiSignal + " / " + stats.wifiRssi + " dBm");
             properties.put(KEY_IMGWIFI, KEY_IMGWIFI + wiFiSignal);
         }
 
@@ -336,7 +336,7 @@ public class ShellyManagerPage {
         if ((profile.settings.coiot != null) && (profile.settings.coiot.enabled != null)) {
             coiotEnabled = profile.settings.coiot.enabled;
         }
-        properties.put(ATTRIBUTE_COIOT_STATUS, !coiotEnabled ? "Disabled in settings"
+        properties.put(ATTRIBUTE_COIOT_STATUS, !coiotEnabled ? LABEL_DISABLED_IN_SETTINGS
                 : "Events are " + (config.getEnableCoIOT() ? VALUE_ENABLED : "disabled"));
         properties.put(ATTRIBUTE_COIOT_PEER,
                 (profile.settings.coiot != null) && !getString(profile.settings.coiot.peer).isEmpty()
@@ -433,7 +433,7 @@ public class ShellyManagerPage {
     }
 
     private static boolean isApprovedFirmwareDownload(URI uri) {
-        return "https".equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
+        return URL_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
                 && (uri.getPort() == -1 || uri.getPort() == 443)
                 && FIRMWARE_DOWNLOAD_HOSTS.contains(getString(uri.getHost()).toLowerCase(Locale.ROOT));
     }
@@ -446,7 +446,7 @@ public class ShellyManagerPage {
             }
 
             // The official catalog still publishes legacy HTTP links mirrored by the HTTPS repository.
-            if ("http".equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
+            if (URL_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
                     && uri.getRawQuery() == null && uri.getRawFragment() == null) {
                 String host = getString(uri.getHost()).toLowerCase(Locale.ROOT);
                 String path = getString(uri.getRawPath());
@@ -584,7 +584,7 @@ public class ShellyManagerPage {
             }
             return response;
         } catch (ExecutionException | TimeoutException | InterruptedException | IllegalArgumentException e) {
-            throw new ShellyApiException("HTTP GET failed", e);
+            throw new ShellyApiException(LABEL_HTTP_GET_FAILED, e);
         }
     }
 

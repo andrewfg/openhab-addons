@@ -135,7 +135,7 @@ public class Shelly1CoIoTProtocol {
                                     EVENT_TYPE_VIBRATION);
                         }
                         break;
-                    case "luminositylevel": // +
+                    case COIOT_LUMINOSITYLEVEL: // +
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ILLUM, getStringType(s.valueStr));
                         break;
                     case "charger": // Sense
@@ -379,7 +379,7 @@ public class Shelly1CoIoTProtocol {
             CoIotDescrSen sen = se.getValue();
             if (COIOT_EXTERNAL_TEMPERATURE.equalsIgnoreCase(sen.desc)
                     || COIOT_EXTERNAL_TEMPERATURE_C.equalsIgnoreCase(sen.desc)
-                    || ("extTemp".equalsIgnoreCase(sen.desc) && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
+                    || (COIOT_EXTTEMP.equalsIgnoreCase(sen.desc) && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
                 idx++; // iterate from temperature1..2..n
             }
             if (sen.id.equalsIgnoreCase(sensorId)) {
