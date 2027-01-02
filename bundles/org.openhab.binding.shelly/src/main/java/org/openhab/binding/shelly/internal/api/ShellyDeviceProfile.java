@@ -164,12 +164,12 @@ public class ShellyDeviceProfile {
         String json = jsonIn;
         // It is not guaranteed, that the array entries are in order. Check all
         // possible variants. See openhab#15514.
-        if (json.contains("\"ext_temperature\":{\"0\":[{") || json.contains("\"ext_temperature\":{\"1\":[{")
-                || json.contains("\"ext_temperature\":{\"2\":[{")) {
+        if (json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT) || json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_2)
+                || json.contains(JSON_DQUOTE_EXT_TEMPERATURE_DQUOTE_COLON_LBRACE_DQUOT_3)) {
             // Shelly UNI uses ext_temperature array, reformat to avoid GSON exception
             json = json.replace(COIOT_EXT_TEMPERATURE, COIOT_EXT_TEMPERATURE_ARRAY);
         }
-        if (json.contains("\"ext_humidity\":{\"0\":[{")) {
+        if (json.contains(JSON_DQUOTE_EXT_HUMIDITY_DQUOTE_COLON_LBRACE_DQUOTE_0)) {
             // Shelly UNI uses ext_humidity array, reformat to avoid GSON exception
             json = json.replace(COIOT_EXT_HUMIDITY, COIOT_EXT_HUMIDITY_ARRAY);
         }
@@ -714,8 +714,8 @@ public class ShellyDeviceProfile {
             // fix version e.g.
             // 20210319-122304/v.1.10-Dimmer1-gfd4cc10 (with v.1. instead of v1.)
             // 20220809-125346/v1.12-g99f7e0b (.0 in 1.12.0 missing)
-            String vers = version.replace("/v.1.10-", "/v1.10.0-") //
-                    .replace("/v1.12-", "/v1.12.0");
+            String vers = version.replace(PATH_SLASH_V_DOT_1_DOT_10_DASH, PATH_SLASH_V1_DOT_10_DOT_0_DASH) //
+                    .replace(PATH_SLASH_V1_DOT_12_DASH, PATH_SLASH_V1_DOT_12_DOT_0);
 
             // Extract version from string, e.g. 20210226-091047/v1.10.0-rc2-89-g623b41ec0-master
             Matcher matcher = version.startsWith("v") ? GEN1_VERSION_PATTERN.matcher(vers)
@@ -744,7 +744,7 @@ public class ShellyDeviceProfile {
     }
 
     public static boolean isGeneration2(String serviceName) {
-        return (serviceName.startsWith("shelly") && (serviceName.contains(GEN_G3) || serviceName.contains(GEN_G4)))
+        return (serviceName.startsWith(BINDING_ID) && (serviceName.contains(GEN_G3) || serviceName.contains(GEN_G4)))
                 || isGeneration2(ShellyThingCreator.getThingTypeUID(serviceName));
     }
 

@@ -193,40 +193,40 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ITEMP, CHANNEL_TYPE_SYSTEM_INDOOR_TEMPERATURE,
                         ITEMT_TEMP))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_WAKEUP, CHANNEL_TYPE_SENSORWAKEUP, ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_WAKEUP_PERIOD, "wakeupPeriod", ITEMT_TIME))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_RESTARTREQ, "restartReq", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_WAKEUP_PERIOD, CHANNEL_DEVST_WAKEUP_PERIOD, ITEMT_TIME))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_RESTARTREQ, CHANNEL_DEVST_RESTARTREQ, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCUWATTS, CHANNEL_TYPE_METERACCUWATTS,
                         ITEMT_POWER))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCUMULATEDPOWER, "accumulatedPower", ITEMT_POWER))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCUMULATEDPOWER, CHANNEL_DEVST_ACCUMULATEDPOWER, ITEMT_POWER))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCUTOTAL, CHANNEL_TYPE_METERACCUTOTAL,
                         ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_TOTALENERGY, "totalEnergy", ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCURETURNED, CHANNEL_TYPE_METERACCURETURNED,
                         ITEMT_ENERGY))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCURETURNEDENERGY, "accumulatedReturnedEnergy",
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCURETURNEDENERGY, CHANNEL_DEVST_ACCURETURNEDENERGY,
                         ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_ACCUAPPARENT, CHANNEL_TYPE_METERACCUAPPARENT,
                         ITEMT_POWER))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_RESETTOTAL, CHANNEL_TYPE_METERRESETTOTALS,
                         ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_VOLTAGE, "supplyVoltage", ITEMT_VOLT))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_CHARGER, "charger", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_VOLTAGE, CHANNEL_DEVST_VOLTAGE, ITEMT_VOLT))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_CHARGER, CHANNEL_DEVST_CHARGER, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_LED_STATUS_DISABLE, CHANNEL_TYPE_LEDSTATUSDISABLE,
                         ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_LED_POWER_DISABLE, CHANNEL_TYPE_LEDPOWERDISABLE,
                         ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_SCREEN, CHANNEL_TYPE_DISPLAYSCREEN, ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_SELFTTEST, "selfTest", ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_UPTIME, "uptime", ITEMT_NUMBER))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_HEARTBEAT, "heartBeat", ITEMT_DATETIME))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_SELFTTEST, CHANNEL_DEVST_SELFTTEST, ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_UPTIME, CHANNEL_DEVST_UPTIME, ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_HEARTBEAT, CHANNEL_DEVST_HEARTBEAT, ITEMT_DATETIME))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_UPDATE, "updateAvailable", ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_DEBUG, "deviceDebug", ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_CALIBRATED, "calibrated", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_DEBUG, CHANNEL_DEVST_DEBUG, ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_CALIBRATED, CHANNEL_DEVST_CALIBRATED, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_FIRMWARE, CHANNEL_TYPE_DEVICEFIRMWARE,
                         ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_RELAY_IN_THERMOSTAT, "relayInThermostat",
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_RELAY_IN_THERMOSTAT, CHANNEL_DEVST_RELAY_IN_THERMOSTAT,
                         ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_SENSOR_IN_THERMOSTAT, "sensorInThermostat",
+                .add(new ShellyChannel(m, CHGR_DEVST, CHANNEL_DEVST_SENSOR_IN_THERMOSTAT, CHANNEL_DEVST_SENSOR_IN_THERMOSTAT,
                         ITEMT_SWITCH))
 
                 // Diagnostics (Gen2+ only)
@@ -245,22 +245,22 @@ public class ShellyChannelDefinitions {
                         ITEMT_TEMP))
 
                 // Relay
-                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_OUTPUT_NAME, "outputName", ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_OUTPUT_NAME, CHANNEL_OUTPUT_NAME, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_OUTPUT, CHANNEL_TYPE_RELAYOUTPUT, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_INPUT, CHANNEL_TYPE_INPUTSTATE, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_BUTTON_TRIGGER, CHANNEL_TYPE_SYSTEM_BUTTON, ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_STATUS_EVENTTYPE, "lastEvent", ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_STATUS_EVENTCOUNT, "eventCount", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_STATUS_EVENTTYPE, CHANNEL_STATUS_EVENTTYPE, ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_STATUS_EVENTCOUNT, CHANNEL_STATUS_EVENTCOUNT, ITEMT_NUMBER))
                 .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_TIMER_AUTOON, CHANNEL_TYPE_TIMERAUTOON, ITEMT_TIME))
                 .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_TIMER_AUTOOFF, CHANNEL_TYPE_TIMERAUTOOFF, ITEMT_TIME))
-                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_TIMER_ACTIVE, "timerActive", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_RELAY, CHANNEL_TIMER_ACTIVE, CHANNEL_TIMER_ACTIVE, ITEMT_SWITCH))
 
                 // Dimmer
                 .add(new ShellyChannel(m, CHANNEL_GROUP_DIMMER_CONTROL, CHANNEL_BRIGHTNESS,
                         CHANNEL_TYPE_DIMMERBRIGHTNESS, ITEMT_DIMMER))
-                .add(new ShellyChannel(m, CHANNEL_GROUP_DIMMER_CONTROL, CHANNEL_DALI_DEVICES, "daliDeviceCount",
+                .add(new ShellyChannel(m, CHANNEL_GROUP_DIMMER_CONTROL, CHANNEL_DALI_DEVICES, CHANNEL_DALI_DEVICES,
                         ITEMT_NUMBER))
-                .add(new ShellyChannel(m, CHANNEL_GROUP_DIMMER_CONTROL, CHANNEL_DALI_SCAN_ACTIVE, "daliScanActive",
+                .add(new ShellyChannel(m, CHANNEL_GROUP_DIMMER_CONTROL, CHANNEL_DALI_SCAN_ACTIVE, CHANNEL_DALI_SCAN_ACTIVE,
                         ITEMT_SWITCH))
 
                 // Roller
@@ -277,16 +277,16 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_ROL_CONTROL_SAFETY, CHANNEL_TYPE_ROLLERSAFETY,
                         ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_INPUT, CHANNEL_TYPE_INPUTSTATE, ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_STATUS_EVENTTYPE, "lastEvent", ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_STATUS_EVENTCOUNT, "eventCount", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_STATUS_EVENTTYPE, CHANNEL_STATUS_EVENTTYPE, ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_STATUS_EVENTCOUNT, CHANNEL_STATUS_EVENTCOUNT, ITEMT_NUMBER))
                 .add(new ShellyChannel(m, CHGR_ROLLER, CHANNEL_EVENT_TRIGGER, CHANNEL_TYPE_SYSTEM_BUTTON,
                         CHANNEL_TYPE_SYSTEM_BUTTON))
 
                 // Bulb/Duo/Vintage
                 .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_INPUT, CHANNEL_TYPE_INPUTSTATE, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_BUTTON_TRIGGER, CHANNEL_TYPE_SYSTEM_BUTTON, ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_STATUS_EVENTTYPE, "lastEvent", ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_STATUS_EVENTCOUNT, "eventCount", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_STATUS_EVENTTYPE, CHANNEL_STATUS_EVENTTYPE, ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_STATUS_EVENTCOUNT, CHANNEL_STATUS_EVENTCOUNT, ITEMT_NUMBER))
                 .add(new ShellyChannel(m, CHGR_WHITE, CHANNEL_BRIGHTNESS, CHANNEL_TYPE_WHITEBRIGHTNESS, ITEMT_DIMMER))
                 .add(new ShellyChannel(m, CHGR_WHITE, CHANNEL_COLOR_TEMP_PCT, CHANNEL_TYPE_SYSTEM_COLOR_TEMPERATURE,
                         ITEMT_DIMMER))
@@ -297,7 +297,7 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_LIGHT_POWER, CHANNEL_TYPE_SYSTEM_POWER, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_TIMER_AUTOON, CHANNEL_TYPE_TIMERAUTOON, ITEMT_TIME))
                 .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_TIMER_AUTOOFF, CHANNEL_TYPE_TIMERAUTOOFF, ITEMT_TIME))
-                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_TIMER_ACTIVE, "timerActive", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_LIGHT, CHANNEL_TIMER_ACTIVE, CHANNEL_TIMER_ACTIVE, ITEMT_SWITCH))
 
                 // RGBW PM color mode: brightness share the color component's own "control" group, since
                 // these Thing types never declare a "white" channel-group (only Bulb/Duo do)
@@ -307,7 +307,7 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_LIGHTCH, CHANNEL_BRIGHTNESS, CHANNEL_TYPE_WHITEBRIGHTNESS, ITEMT_DIMMER))
                 .add(new ShellyChannel(m, CHGR_LIGHTCH, CHANNEL_TIMER_AUTOON, CHANNEL_TYPE_TIMERAUTOON, ITEMT_TIME))
                 .add(new ShellyChannel(m, CHGR_LIGHTCH, CHANNEL_TIMER_AUTOOFF, CHANNEL_TYPE_TIMERAUTOOFF, ITEMT_TIME))
-                .add(new ShellyChannel(m, CHGR_LIGHTCH, CHANNEL_TIMER_ACTIVE, "timerActive", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_LIGHTCH, CHANNEL_TIMER_ACTIVE, CHANNEL_TIMER_ACTIVE, ITEMT_SWITCH))
 
                 // RGBW2-white / RGBW PM-white
                 .add(new ShellyChannel(m, CHGR_LIGHT_IDX, CHANNEL_BRIGHTNESS, CHANNEL_TYPE_WHITEBRIGHTNESS,
@@ -318,7 +318,7 @@ public class ShellyChannelDefinitions {
                         ITEMT_TEMP))
                 .add(new ShellyChannel(m, CHGR_LIGHT_IDX, CHANNEL_TIMER_AUTOON, CHANNEL_TYPE_TIMERAUTOON, ITEMT_TIME))
                 .add(new ShellyChannel(m, CHGR_LIGHT_IDX, CHANNEL_TIMER_AUTOOFF, CHANNEL_TYPE_TIMERAUTOOFF, ITEMT_TIME))
-                .add(new ShellyChannel(m, CHGR_LIGHT_IDX, CHANNEL_TIMER_ACTIVE, "timerActive", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_LIGHT_IDX, CHANNEL_TIMER_ACTIVE, CHANNEL_TIMER_ACTIVE, ITEMT_SWITCH))
 
                 // Color control group channels
                 .add(new ShellyChannel(m, CHGR_COLOR, CHANNEL_COLOR_PICKER, CHANNEL_TYPE_COLORMAIN, ITEMT_COLOR))
@@ -332,18 +332,18 @@ public class ShellyChannelDefinitions {
 
                 // Power Meter
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_CURRENTWATTS, CHANNEL_TYPE_METERWATTS, ITEMT_POWER))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_CURRENTPOWER, "currentPower", ITEMT_POWER))
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_CURRENTPOWER, CHANNEL_METER_CURRENTPOWER, ITEMT_POWER))
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_TOTALKWH, CHANNEL_TYPE_METERTOTAL, ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_TOTALENERGY, "totalEnergy", ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_LASTMIN1, CHANNEL_TYPE_LASTPOWER1, ITEMT_POWER))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN1, "energyHistMin1", ITEMT_ENERGY))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN2, "energyHistMin2", ITEMT_ENERGY))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN3, "energyHistMin3", ITEMT_ENERGY))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYAVGLAST3MIN, "energyAvgLast3Min",
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN1, CHANNEL_METER_ENERGYHISTMIN1, ITEMT_ENERGY))
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN2, CHANNEL_METER_ENERGYHISTMIN2, ITEMT_ENERGY))
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYHISTMIN3, CHANNEL_METER_ENERGYHISTMIN3, ITEMT_ENERGY))
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_METER_ENERGYAVGLAST3MIN, CHANNEL_METER_ENERGYAVGLAST3MIN,
                         ITEMT_ENERGY))
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_EMETER_RESETTOTAL, CHANNEL_TYPE_METERRESETTOTALS,
                         ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_LAST_UPDATE, "lastUpdate", ITEMT_DATETIME))
+                .add(new ShellyChannel(m, CHGR_METER, CHANNEL_LAST_UPDATE, CHANNEL_LAST_UPDATE, ITEMT_DATETIME))
 
                 // EMeter
                 .add(new ShellyChannel(m, CHGR_METER, CHANNEL_EMETER_TOTALRET, CHANNEL_TYPE_METERRETURNED,
@@ -364,11 +364,11 @@ public class ShellyChannelDefinitions {
                         ITEMT_FREQ))
 
                 // 3EM: neutral current (emeter_n)
-                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_CURRENT, "ncurrent", ITEMT_AMP))
-                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_IXSUM, "ixsum", ITEMT_AMP))
-                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_MTRESHHOLD, "nmTreshhold", ITEMT_AMP))
-                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_THRESHOLD, "nmThreshold", ITEMT_AMP))
-                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_MISMATCH, "nmismatch", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_CURRENT, CHANNEL_NMETER_CURRENT, ITEMT_AMP))
+                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_IXSUM, CHANNEL_NMETER_IXSUM, ITEMT_AMP))
+                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_MTRESHHOLD, CHANNEL_NMETER_MTRESHHOLD, ITEMT_AMP))
+                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_THRESHOLD, CHANNEL_NMETER_THRESHOLD, ITEMT_AMP))
+                .add(new ShellyChannel(m, CHGR_EMN, CHANNEL_NMETER_MISMATCH, CHANNEL_NMETER_MISMATCH, ITEMT_SWITCH))
 
                 // Sensors
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_TEMP, CHANNEL_TYPE_SYSTEM_INDOOR_TEMPERATURE,
@@ -383,8 +383,8 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_SSTATE, CHANNEL_TYPE_SENSORSTATE, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_TILT, CHANNEL_TYPE_SENSORTILT, ITEMT_ANGLE))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_MOTION, CHANNEL_TYPE_SENSORMOTION, ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_MOTION_TS, "motionTimestamp", ITEMT_DATETIME))
-                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_MOTION_ACT, "motionActive", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_MOTION_TS, CHANNEL_SENSOR_MOTION_TS, ITEMT_DATETIME))
+                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_MOTION_ACT, CHANNEL_SENSOR_MOTION_ACT, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_VIBRATION, CHANNEL_TYPE_SENSORVIBRATION,
                         ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_FLOOD, CHANNEL_TYPE_SENSORFLOOD, ITEMT_SWITCH))
@@ -413,10 +413,10 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_SEALEVEL_PRESSURE,
                         CHANNEL_TYPE_SENSORSEALEVELPRESSURE, ITEMT_PRESSURE))
 
-                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_ALARM_STATE, "alarmState", ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_ALARM_STATE, CHANNEL_SENSOR_ALARM_STATE, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_ERROR, CHANNEL_TYPE_SENSORERROR, ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_LAST_UPDATE, "lastUpdate", ITEMT_DATETIME))
-                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_SLEEPTIME, "sensorSleepTime", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_LAST_UPDATE, CHANNEL_LAST_UPDATE, ITEMT_DATETIME))
+                .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSOR_SLEEPTIME, CHANNEL_SENSOR_SLEEPTIME, ITEMT_NUMBER))
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_SENSE_KEY, CHANNEL_TYPE_SENSEKEY, ITEMT_STRING)) // Sense
 
                 // BLU Remote
@@ -444,11 +444,11 @@ public class ShellyChannelDefinitions {
 
                 // Button/ix3
                 .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_INPUT, CHANNEL_TYPE_INPUTSTATE, ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_STATUS_EVENTTYPE, "lastEvent", ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_STATUS_EVENTCOUNT, "eventCount", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_STATUS_EVENTTYPE, CHANNEL_STATUS_EVENTTYPE, ITEMT_STRING))
+                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_STATUS_EVENTCOUNT, CHANNEL_STATUS_EVENTCOUNT, ITEMT_NUMBER))
                 .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_BUTTON_TRIGGER, CHANNEL_TYPE_SYSTEM_BUTTON,
                         ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_LAST_UPDATE, "lastUpdate", ITEMT_DATETIME))
+                .add(new ShellyChannel(m, CHGR_STATUS, CHANNEL_LAST_UPDATE, CHANNEL_LAST_UPDATE, ITEMT_DATETIME))
 
                 // Addon with external sensors
                 .add(new ShellyChannel(m, CHGR_SENSOR, CHANNEL_ESENSOR_TEMP1, CHANNEL_TYPE_SYSTEM_OUTDOOR_TEMPERATURE,
@@ -486,14 +486,14 @@ public class ShellyChannelDefinitions {
                         ITEMT_SWITCH))
 
                 // Wall Display Media Player
-                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_CONTROL, "mediaControl", ITEMT_PLAYER))
+                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_CONTROL, CHANNEL_MEDIA_CONTROL, ITEMT_PLAYER))
                 .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_VOLUME, CHANNEL_TYPE_SYSTEM_VOLUME, ITEMT_DIMMER))
                 .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_TITLE, CHANNEL_TYPE_MEDIATITLE, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_ARTIST, CHANNEL_TYPE_MEDIAARTIST, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_ALBUM, CHANNEL_TYPE_MEDIAALBUM, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_TYPE, CHANNEL_TYPE_MEDIACONTENTTYPE, ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_PLAY_MEDIA_ID, "playMediaId", ITEMT_NUMBER))
-                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_PLAY_RADIO_FAV_ID, "playRadioFavId", ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_PLAY_MEDIA_ID, CHANNEL_MEDIA_PLAY_MEDIA_ID, ITEMT_NUMBER))
+                .add(new ShellyChannel(m, CHGR_MEDIA, CHANNEL_MEDIA_PLAY_RADIO_FAV_ID, CHANNEL_MEDIA_PLAY_RADIO_FAV_ID, ITEMT_NUMBER))
 
                 // TRV
                 .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_POSITION, CHANNEL_TYPE_SENSORPOSITION,
@@ -501,13 +501,13 @@ public class ShellyChannelDefinitions {
                 .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_MODE, CHANNEL_TYPE_CONTROLMODE, ITEMT_STRING))
                 .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_PROFILE, CHANNEL_TYPE_CONTROLPROFILE,
                         ITEMT_STRING))
-                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_SETTEMP, "targetTemp", ITEMT_TEMP))
+                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_SETTEMP, CHANNEL_CONTROL_SETTEMP, ITEMT_TEMP))
 
                 // Wall Display Thermostat (reuses CHGR_CONTROL / CHANNEL_CONTROL_SETTEMP from TRV above)
-                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_THERMOSTAT_ENABLE, "thermostatEnable", ITEMT_SWITCH))
+                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_THERMOSTAT_ENABLE, CHANNEL_THERMOSTAT_ENABLE, ITEMT_SWITCH))
                 .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_BCONTROL, CHANNEL_TYPE_BOOSTCONTROL,
                         ITEMT_SWITCH))
-                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_BTIMER, "boostTimer", ITEMT_TIME))
+                .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_BTIMER, CHANNEL_CONTROL_BTIMER, ITEMT_TIME))
                 .add(new ShellyChannel(m, CHGR_CONTROL, CHANNEL_CONTROL_SCHEDULE, CHANNEL_TYPE_CONTROLSCHEDULE,
                         ITEMT_SWITCH))
 

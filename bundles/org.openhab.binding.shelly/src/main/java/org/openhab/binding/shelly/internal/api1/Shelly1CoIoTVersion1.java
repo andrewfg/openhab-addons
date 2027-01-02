@@ -129,12 +129,12 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 break;
             case "s" /* CatchAll */:
                 switch (sen.desc.toLowerCase(Locale.ROOT)) {
-                    case "overtemp":
+                    case COIOT_OVERTEMP_LOWERCASE:
                         if (s.value == 1) {
                             thingHandler.postEvent(ALARM_TYPE_OVERTEMP, true);
                         }
                         break;
-                    case "energy counter 0 [w-min]":
+                    case COIOT_ENERGY_COUNTER_0_LBRACKET_W_DASH_MIN_RBRACKET:
                         // lastPower1 (W, backward compat) has no dual-write mapping — the W state is
                         // incompatible with the Wh channel — so both channels are written explicitly.
                         updateChannel(updates, rGroup, CHANNEL_METER_LASTMIN1,
@@ -142,18 +142,18 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, rGroup, CHANNEL_METER_ENERGYHISTMIN1,
                                 toQuantityType(s.value / 60.0, DIGITS_KWH, Units.WATT_HOUR));
                         break;
-                    case "energy counter 1 [w-min]":
+                    case COIOT_ENERGY_COUNTER_1_LBRACKET_W_DASH_MIN_RBRACKET:
                         updateChannel(updates, rGroup, CHANNEL_METER_ENERGYHISTMIN2,
                                 toQuantityType(s.value / 60.0, DIGITS_KWH, Units.WATT_HOUR));
                         break;
-                    case "energy counter 2 [w-min]":
+                    case COIOT_ENERGY_COUNTER_2_LBRACKET_W_DASH_MIN_RBRACKET:
                         // energyAvgLast3Min is not computed here: each counter arrives as an independent
                         // CoIoT event, so the poll path remains the only source for that average
                         updateChannel(updates, rGroup, CHANNEL_METER_ENERGYHISTMIN3,
                                 toQuantityType(s.value / 60.0, DIGITS_KWH, Units.WATT_HOUR));
                         break;
-                    case "energy counter total [w-h]": // 3EM reports W/h
-                    case "energy counter total [w-min]":
+                    case COIOT_ENERGY_COUNTER_TOTAL_LBRACKET_W_DASH_H_RBRACKET: // 3EM reports W/h
+                    case COIOT_ENERGY_COUNTER_TOTAL_LBRACKET_W_DASH_MIN_RBRACKE:
                         Double total = profile.isEMeter ? s.value / 1000 : s.value / 60 / 1000;
                         updateChannel(updates, rGroup, CHANNEL_METER_TOTALKWH,
                                 toQuantityType(total, DIGITS_KWH, Units.KILOWATT_HOUR));
@@ -162,14 +162,14 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                         updateChannel(updates, rGroup, CHANNEL_EMETER_VOLTAGE,
                                 toQuantityType(getDouble(s.value), DIGITS_VOLT, Units.VOLT));
                         break;
-                    case "current":
+                    case CHANNEL_EMETER_CURRENT:
                         updateChannel(updates, rGroup, CHANNEL_EMETER_CURRENT,
                                 toQuantityType(getDouble(s.value), DIGITS_AMPERE, Units.AMPERE));
                         break;
                     case COIOT_PF:
                         updateChannel(updates, rGroup, CHANNEL_EMETER_PFACTOR, getDecimal(s.value));
                         break;
-                    case "position":
+                    case CHANNEL_CONTROL_POSITION:
                         // work around: Roller reports 101% instead max 100
                         double pos = Math.max(SHELLY_MIN_ROLLER_POS, Math.min(s.value, SHELLY_MAX_ROLLER_POS));
                         updateChannel(updates, CHANNEL_GROUP_ROL_CONTROL, CHANNEL_ROL_CONTROL_CONTROL,
@@ -183,11 +183,11 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     case COIOT_INPUT_EVENT_COUNTER: // Shelly Button 1/ix3
                         handleInputEvent(sen, "", getInteger((int) s.value), serial, updates);
                         break;
-                    case "flood":
+                    case CHANNEL_SENSOR_FLOOD:
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_FLOOD,
                                 OnOffType.from(s.value == 1));
                         break;
-                    case "tilt": // DW with FW1.6.5+ //+
+                    case CHANNEL_SENSOR_TILT: // DW with FW1.6.5+ //+
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_TILT,
                                 toQuantityType(s.value, DIGITS_NONE, Units.DEGREE_ANGLE));
                         break;
@@ -279,7 +279,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
         // RGBW2 reports Power_0, Power_1, Power_2, Power_3; same for VSwitch and Brightness, all of them linkted to L:0
         // we break it up to Power with L:0, Power with L:1...
         if (desc.contains("_")
-                && (desc.contains("power") || desc.contains(COIOT_VSWITCH) || desc.contains(SHELLY_COLOR_BRIGHTNESS))) {
+                && (desc.contains(CHANNEL_LIGHT_POWER) || desc.contains(COIOT_VSWITCH) || desc.contains(SHELLY_COLOR_BRIGHTNESS))) {
             String newDesc = substringBefore(sen.desc, "_");
             String newLink = substringAfter(sen.desc, "_");
             sen.desc = newDesc;
@@ -322,11 +322,11 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
         }
 
         switch (sen.desc.toLowerCase(Locale.ROOT)) {
-            case "motion": // fix acc to spec it's T=M
+            case CHANNEL_SENSOR_MOTION: // fix acc to spec it's T=M
                 sen.type = "M";
                 sen.desc = SENSOR_MOTION;
                 break;
-            case "battery": // fix: type is B not H
+            case CHANNEL_GROUP_BATTERY: // fix: type is B not H
                 sen.type = "B";
                 sen.desc = SENSOR_BATTERY;
                 break;
@@ -340,10 +340,10 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                 sen.type = "S";
                 sen.desc = SENSOR_STATE;
                 break;
-            case "e cnt 0 [w-min]": // 4 Pro
-            case "e cnt 1 [w-min]":
-            case "e cnt 2 [w-min]":
-            case "e cnt total [w-min]": // 4 Pro
+            case COIOT_E_CNT_0_LBRACKET_W_DASH_MIN_RBRACKET: // 4 Pro
+            case COIOT_E_CNT_1_LBRACKET_W_DASH_MIN_RBRACKET:
+            case COIOT_E_CNT_2_LBRACKET_W_DASH_MIN_RBRACKET:
+            case COIOT_E_CNT_TOTAL_LBRACKET_W_DASH_MIN_RBRACKET: // 4 Pro
                 sen.desc = sen.desc.toLowerCase(Locale.ROOT).replace(COIOT_E_CNT, COIOT_ENERGY_COUNTER);
                 break;
 
@@ -361,7 +361,7 @@ public class Shelly1CoIoTVersion1 extends Shelly1CoIoTProtocol implements Shelly
                     sen.type = "S";
                     sen.desc = COIOT_INPUT;
                     break;
-                case "output":
+                case CHANNEL_OUTPUT:
                     sen.type = "S";
                     sen.desc = COIOT_OUTPUT;
                     break;

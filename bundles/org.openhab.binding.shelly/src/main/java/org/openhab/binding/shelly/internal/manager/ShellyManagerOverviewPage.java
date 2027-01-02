@@ -78,7 +78,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         }
 
         String html = loadHTML(HEADER_HTML, properties,
-                Map.of(ATTRIBUTE_METATAG, "<meta http-equiv=\"refresh\" content=\"60\" />", ATTRIBUTE_CSS_HEADER,
+                Map.of(ATTRIBUTE_METATAG, HTML_LT_META_HTTP_DASH_EQUIV_EQ_DQUOTE_REFRESH_DQUOTE, ATTRIBUTE_CSS_HEADER,
                         loadHTML(OVERVIEW_HEADER, properties)));
         html += loadHTML(OVERVIEW_HTML, properties);
 
@@ -118,7 +118,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                     }
                     if (profile.isBlu) {
                         properties.put(ATTRIBUTE_DISPLAY_NAME, profile.thingName);
-                        properties.put(ATTRIBUTE_DEVICEIP, "n/a");
+                        properties.put(ATTRIBUTE_DEVICEIP, PATH_N_SLASH_A);
                         properties.put(PROPERTY_WIFI_NETW, KEY_BLUETOOTH);
                     }
                     html += loadHTML(OVERVIEW_DEVICE, properties,
@@ -132,7 +132,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
 
         properties.clear();
         String numberDevices = "<span class=\"footerDevices\">Number of devices: " + filteredDevices + " of "
-                + getThingHandlers().size() + "&nbsp;</span>";
+                + getThingHandlers().size() + HTML_NBSP_LT_SLASH_SPAN_GT;
         html += loadHTML(FOOTER_HTML, properties,
                 Map.of(KEY_NUMBERDEVICES, numberDevices, ATTRIBUTE_CSS_FOOTER, loadHTML(OVERVIEW_FOOTER, properties)));
         return new ShellyMgrResponse(html, HttpStatus.OK_200);
@@ -140,8 +140,8 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
 
     private String fillFirmwareHtml(ShellyDeviceProfile profile, String uid, String deviceType)
             throws ShellyApiException {
-        String html = "\n\t\t\t\t<select name=\"fwList\" id=\"fwList\" onchange=\"location = this.options[this.selectedIndex].value;\">\n";
-        html += "\t\t\t\t\t<option value=\"\" selected disabled hidden>update to</option>\n";
+        String html = HTML_NL_TAB_TAB_TAB_TAB_LT_SELECT_NAME_EQ_DQUOTE_FWLI;
+        html += HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ;
 
         String pVersion = "";
         String bVersion = "";
@@ -159,17 +159,17 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
             }
             if (!pVersion.isEmpty()) {
                 html += "\t\t\t\t\t<option value=\"" + updateUrl + "&" + URLPARM_VERSION + "=" + FWPROD + "\">Release "
-                        + escapeHtml(pVersion) + "</option>\n";
+                        + escapeHtml(pVersion) + HTML_LT_SLASH_OPTION_GT_NL;
             }
             if (!bVersion.isEmpty()) {
                 html += "\t\t\t\t\t<option value=\"" + updateUrl + "&" + URLPARM_VERSION + "=" + FWBETA + "\">Beta "
-                        + escapeHtml(bVersion) + "</option>\n";
+                        + escapeHtml(bVersion) + HTML_LT_SLASH_OPTION_GT_NL;
             }
 
             if (!profile.isGen2) { // currently no online repo for Gen2
                 ArrayList<FwArchEntry> versions = getFirmwareArchiveList(deviceType).versions;
                 if (versions != null && !versions.isEmpty()) {
-                    html += "\t\t\t\t\t<option value=\"\" disabled>-- Archive:</option>\n";
+                    html += HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ_2;
                     for (int i = versions.size() - 1; i >= 0; i--) {
                         String version = getString(versions.get(i).version);
                         ShellyVersionComparator comparator = new ShellyVersionComparator();
@@ -177,7 +177,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                                 && comparator.compare(version, SHELLY_API_MIN_FWCOIOT) >= 0
                                 || version.contains(VERSION_MASTER)) {
                             html += "\t\t\t\t\t<option value=\"" + updateUrl + "&amp;" + URLPARM_VERSION + "="
-                                    + urlEncode(version) + "\">" + escapeHtml(version) + "</option>\n";
+                                    + urlEncode(version) + "\">" + escapeHtml(version) + HTML_LT_SLASH_OPTION_GT_NL;
                         }
                     }
                 }
@@ -194,7 +194,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         } else {
             html += "\">Check Device App";
         }
-        html += "</option>\n\t\t\t\t</select>\n\t\t\t";
+        html += HTML_LT_SLASH_OPTION_GT_NL_TAB_TAB_TAB_TAB_LT_SLASH_S;
 
         return html;
     }
@@ -202,8 +202,8 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
     private String fillActionHtml(ShellyManagerInterface handler, String uid) {
         String html = "\n\t\t\t\t<select name=\"actionList\" id=\"actionList\" onchange=\"shellyManagerNavigate('"
                 + SHELLY_MGR_ACTION_URI + "?uid=" + urlEncode(uid) + "&" + URLPARM_ACTION
-                + "='+this.options[this.selectedIndex].value);\">\n";
-        html += "\t\t\t\t\t<option value=\"\" selected disabled>select</option>\n";
+                + HTML_EQ_SQUOTE_PLUS_THIS_DOT_OPTIONS_LBRACKET_THIS_DO;
+        html += HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_VALUE_EQ_DQUOTE_DQ_3;
 
         Map<String, String> actionList = ShellyManagerActionPage.getActions(handler.getProfile());
         for (Map.Entry<String, String> a : actionList.entrySet()) {
@@ -211,13 +211,13 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
             String seperator = "";
             if (value.startsWith("-")) {
                 // seperator = "class=\"select-hr\" ";
-                html += "\t\t\t\t\t<option class=\"select-hr\" role=\"seperator\" disabled>&nbsp;</option>\n";
+                html += HTML_TAB_TAB_TAB_TAB_TAB_LT_OPTION_CLASS_EQ_DQUOTE_SE;
                 value = substringAfterLast(value, "-");
             }
             html += "\t\t\t\t\t<option " + seperator + "value=\"" + a.getKey()
-                    + (value.startsWith(ACTION_NONE) ? " disabled " : "") + "\">" + value + "</option>\n";
+                    + (value.startsWith(ACTION_NONE) ? " disabled " : "") + "\">" + value + HTML_LT_SLASH_OPTION_GT_NL;
         }
-        html += "\t\t\t\t</select>\n\t\t\t";
+        html += HTML_TAB_TAB_TAB_TAB_LT_SLASH_SELECT_GT_NL_TAB_TAB_TA;
         return html;
     }
 
@@ -313,10 +313,10 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
             return "";
         }
 
-        String result = "\t\t\t\t<tr><td colspan = \"2\">Notifications:</td></tr>";
+        String result = HTML_TAB_TAB_TAB_TAB_LT_TR_GT_LT_TD_COLSPAN_EQ_DQUOTE;
         for (Map.Entry<String, String> ds : devStatus.entrySet()) {
-            result += "\t\t\t\t<tr><td>" + escapeHtml(ds.getKey()) + "</td><td>" + escapeHtml(ds.getValue())
-                    + "</td></tr>\n";
+            result += "\t\t\t\t<tr><td>" + escapeHtml(ds.getKey()) + HTML_LT_SLASH_TD_GT_LT_TD_GT + escapeHtml(ds.getValue())
+                    + HTML_LT_SLASH_TD_GT_LT_SLASH_TR_GT_NL;
         }
         return result;
     }

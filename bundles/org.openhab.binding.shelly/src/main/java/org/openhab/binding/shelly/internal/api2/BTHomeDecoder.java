@@ -249,7 +249,7 @@ public class BTHomeDecoder {
             int id = buffer[offset++] & 0xFF;
             BthObject obj = BTH.get(id);
             if (obj == null) {
-                result.addProperty(KEY_CODE, "BTH_UNKNOWN_TYPE");
+                result.addProperty(KEY_CODE, ALARM_TYPE_BTH_UNKNOWN_TYPE);
                 break;
             }
 
@@ -263,8 +263,8 @@ public class BTHomeDecoder {
                     break;
                 }
                 JsonObject dimmer = new JsonObject();
-                dimmer.addProperty("direction", buffer[offset] & 0xFF);
-                dimmer.addProperty("steps", buffer[offset + 1] & 0xFF);
+                dimmer.addProperty(CHANNEL_SENSOR_DIRECTION, buffer[offset] & 0xFF);
+                dimmer.addProperty(CHANNEL_SENSOR_STEPS, buffer[offset + 1] & 0xFF);
                 result.add(obj.name, dimmer);
                 offset += 2;
                 continue;

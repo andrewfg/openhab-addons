@@ -179,7 +179,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                 case ACTION_DISCLOUD:
                     boolean enabled = action.equals(ACTION_ENCLOUD);
                     api.setCloud(enabled);
-                    message = getMessageP(MSG_ACTION_SETCLOUD_CONFIG, MCINFO, enabled ? VALUE_ENABLED : "disabled");
+                    message = getMessageP(MSG_ACTION_SETCLOUD_CONFIG, MCINFO, enabled ? VALUE_ENABLED : VALUE_DISABLED);
                     refreshTimer = 20;
                     break;
                 case ACTION_RESET:
@@ -224,7 +224,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                             }
                         }, "OH-binding-" + ShellyBindingConstants.BINDING_ID + "-" + uid + "-setDebug").start();
 
-                        message = getHtmlMessage(MSG_ACTION_DEBUG_CONFIRM, enable ? VALUE_ENABLED : "disabled");
+                        message = getHtmlMessage(MSG_ACTION_DEBUG_CONFIRM, enable ? VALUE_ENABLED : VALUE_DISABLED);
                         refreshTimer = 3;
                     }
                     break;
@@ -239,7 +239,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             api.setDebugLogEnabled(enableDebugLog);
                             message = getHtmlMessage(MSG_ACTION_DEBUGLOG_CONFIRM,
-                                    enableDebugLog ? VALUE_ENABLED : "disabled");
+                                    enableDebugLog ? VALUE_ENABLED : VALUE_DISABLED);
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage(MSG_ACTION_DEBUGLOG_FAILED, e.toString());
                         }
@@ -270,7 +270,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                         try {
                             api.setWiFiRecovery(enable);
                             message = getHtmlMessage(MSG_ACTION_SETWIFIREC_CONFIRM,
-                                    enable ? VALUE_ENABLED : "disabled");
+                                    enable ? VALUE_ENABLED : VALUE_DISABLED);
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage(MSG_ACTION_SETWIFIREC_FAILED, e.toString());
                         }
@@ -286,7 +286,7 @@ public class ShellyManagerActionPage extends ShellyManagerPage {
                     } else {
                         try {
                             api.setApRoaming(enable);
-                            message = getHtmlMessage(MSG_ACTION_APROAMING_CONFIRM, enable ? VALUE_ENABLED : "disabled");
+                            message = getHtmlMessage(MSG_ACTION_APROAMING_CONFIRM, enable ? VALUE_ENABLED : VALUE_DISABLED);
                         } catch (ShellyApiException e) {
                             message = getHtmlMessage(MSG_ACTION_APROAMING_FAILED, e.toString());
                         }

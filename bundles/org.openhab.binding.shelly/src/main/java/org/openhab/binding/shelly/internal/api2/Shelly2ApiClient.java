@@ -2032,7 +2032,7 @@ public class Shelly2ApiClient extends ShellyHttpClient implements ShellyDiscover
         if (thing != null) {
             return thing;
         }
-        throw new ShellyApiException("Thing/profile not initialized!");
+        throw new ShellyApiException(MSG_THING_SLASH_PROFILE_NOT_INITIALIZED_BANG);
     }
 
     protected ShellyDeviceProfile getProfile() throws ShellyApiException {

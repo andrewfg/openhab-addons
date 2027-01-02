@@ -213,7 +213,7 @@ public class ShellyApiResult {
         @Override
         public String toString() {
             StringBuilder sb = new StringBuilder();
-            sb.append(getClass().getSimpleName()).append(" [");
+            sb.append(getClass().getSimpleName()).append(MSG_LBRACKET);
             if (url != null) {
                 sb.append("url=").append(url).append(", ");
             }

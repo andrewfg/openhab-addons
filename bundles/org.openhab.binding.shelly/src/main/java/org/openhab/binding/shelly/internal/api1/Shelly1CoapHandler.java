@@ -127,7 +127,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
 
             InetAddress deviceAddr = config.getDeviceIpAddress();
             if (deviceAddr == null) {
-                throw new ShellyApiException("Unknown/invalid host: " + config.getDeviceHostAddress());
+                throw new ShellyApiException(MSG_UNKNOWN_SLASH_INVALID_HOST_COLON + config.getDeviceHostAddress());
             }
 
             logger.debug("{}: Starting CoAP Listener", thingName);
@@ -587,7 +587,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
             return false;
         }
         String sensorDesc = sen.desc.toLowerCase(Locale.ROOT);
-        if (!"state".equals(sensorDesc) && !"output".equals(sensorDesc)) {
+        if (!"state".equals(sensorDesc) && !CHANNEL_OUTPUT.equals(sensorDesc)) {
             return false;
         }
         CoIotDescrBlk blk = blkMap.get(sen.links);
@@ -631,8 +631,8 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     private static String fixJSON(String payload) {
         String json = payload;
         json = json.replace("}{", "},{");
-        json = json.replace("][", "],[");
-        json = json.replace("],,[", "],[");
+        json = json.replace(JSON_RBRACKET_LBRACKET, JSON_RBRACKET_COMMA_LBRACKET);
+        json = json.replace(JSON_RBRACKET_COMMA_COMMA_LBRACKET, JSON_RBRACKET_COMMA_LBRACKET);
         return json;
     }
 
@@ -736,6 +736,6 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     }
 
     private static String completeUrl(InetAddress ipAddress, int port, String uri) {
-        return "coap://" + ipAddress.getHostAddress() + ":" + port + uri;
+        return URL_COAP_COLON_SLASH_SLASH + ipAddress.getHostAddress() + ":" + port + uri;
     }
 }
