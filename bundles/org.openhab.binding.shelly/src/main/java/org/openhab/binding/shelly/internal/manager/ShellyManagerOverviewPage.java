@@ -118,8 +118,8 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                     }
                     if (profile.isBlu) {
                         properties.put(ATTRIBUTE_DISPLAY_NAME, profile.thingName);
-                        properties.put(ATTRIBUTE_DEVICEIP, "n/a");
-                        properties.put(PROPERTY_WIFI_NETW, "Bluetooth");
+                        properties.put(ATTRIBUTE_DEVICEIP, PATH_N_A);
+                        properties.put(PROPERTY_WIFI_NETW, KEY_BLUETOOTH);
                     }
                     html += loadHTML(OVERVIEW_DEVICE, properties,
                             Map.of(ATTRIBUTE_DEV_STATUS, fillDeviceStatus(warnings), ATTRIBUTE_FIRMWARE_SEL,
@@ -134,7 +134,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         String numberDevices = "<span class=\"footerDevices\">Number of devices: " + filteredDevices + " of "
                 + getThingHandlers().size() + "&nbsp;</span>";
         html += loadHTML(FOOTER_HTML, properties,
-                Map.of("numberDevices", numberDevices, ATTRIBUTE_CSS_FOOTER, loadHTML(OVERVIEW_FOOTER, properties)));
+                Map.of(KEY_NUMBERDEVICES, numberDevices, ATTRIBUTE_CSS_FOOTER, loadHTML(OVERVIEW_FOOTER, properties)));
         return new ShellyMgrResponse(html, HttpStatus.OK_200);
     }
 
@@ -175,7 +175,7 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
                         ShellyVersionComparator comparator = new ShellyVersionComparator();
                         if (!version.equalsIgnoreCase(pVersion) && !version.equalsIgnoreCase(bVersion)
                                 && comparator.compare(version, SHELLY_API_MIN_FWCOIOT) >= 0
-                                || version.contains("master")) {
+                                || version.contains(VERSION_MASTER)) {
                             html += "\t\t\t\t\t<option value=\"" + updateUrl + "&amp;" + URLPARM_VERSION + "="
                                     + urlEncode(version) + "\">" + escapeHtml(version) + "</option>\n";
                         }
@@ -253,53 +253,53 @@ public class ShellyManagerOverviewPage extends ShellyManagerPage {
         TreeMap<String, String> result = new TreeMap<>();
 
         if (status != ThingStatus.ONLINE && status != ThingStatus.UNKNOWN) {
-            result.put("Thing Status", status.toString());
+            result.put(LABEL_THING_STATUS, status.toString());
         }
         State wifiSignal = handler.getChannelValue(CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_RSSI);
         if ((profile.alwaysOn || (profile.hasBattery && (status == ThingStatus.ONLINE)))
                 && wifiSignal instanceof DecimalType signal && signal.intValue() < 2) {
-            result.put("Weak WiFi Signal", wifiSignal.toString());
+            result.put(LABEL_WEAK_WIFI_SIGNAL, wifiSignal.toString());
         }
         if (profile.hasBattery) {
             State lowBattery = handler.getChannelValue(CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LOW);
             if ((lowBattery == OnOffType.ON)) {
                 lowBattery = handler.getChannelValue(CHANNEL_GROUP_BATTERY, CHANNEL_SENSOR_BAT_LEVEL);
-                result.put("Battery Low", lowBattery.toString());
+                result.put(LABEL_BATTERY_LOW, lowBattery.toString());
             }
         }
 
         ShellyDeviceAlarm lastAlarm = stats.lastAlarm.get();
         if (lastAlarm != null && lastAlarm.message().equalsIgnoreCase(ALARM_TYPE_RESTARTED)) {
-            result.put("Device Alarm", ALARM_TYPE_RESTARTED + " (" + convertTimestamp(lastAlarm.timeStamp()) + ")");
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_RESTARTED + " (" + convertTimestamp(lastAlarm.timeStamp()) + ")");
         }
 
         if (getBool(profile.status.overtemperature)) {
-            result.put("Device Alarm", ALARM_TYPE_OVERTEMP);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_OVERTEMP);
         }
         if (getBool(profile.status.overload)) {
-            result.put("Device Alarm", ALARM_TYPE_OVERLOAD);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_OVERLOAD);
         }
         if (getBool(profile.status.loaderror)) {
-            result.put("Device Alarm", ALARM_TYPE_LOADERR);
+            result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_LOADERR);
         }
         if (profile.isSensor) {
             State sensorError = handler.getChannelValue(CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ERROR);
             if (sensorError != UnDefType.NULL) {
                 if (!sensorError.toString().isEmpty()) {
-                    result.put("Device Alarm", ALARM_TYPE_SENSOR_ERROR);
+                    result.put(LABEL_DEVICE_ALARM, ALARM_TYPE_SENSOR_ERROR);
                 }
             }
         }
         if (profile.alwaysOn && (status == ThingStatus.ONLINE)) {
             if (config.getEnableCoIOT() && profile.settings.coiot != null) {
                 if (profile.settings.coiot.enabled != null && !profile.settings.coiot.enabled) {
-                    result.put("CoIoT Status", "COIOT_DISABLED");
+                    result.put(LABEL_COIOT_STATUS, KEY_COIOT_DISABLED);
                 } else {
                     long protocolMessages = stats.protocolMessages.get();
                     if (protocolMessages == 0) {
-                        result.put("CoIoT Discovery", "NO_COIOT_DISCOVERY");
+                        result.put(LABEL_COIOT_DISCOVERY, KEY_NO_COIOT_DISCOVERY);
                     } else if (protocolMessages < 2) {
-                        result.put("CoIoT Multicast", "NO_COIOT_MULTICAST");
+                        result.put(LABEL_COIOT_MULTICAST, KEY_NO_COIOT_MULTICAST);
                     }
                 }
             }

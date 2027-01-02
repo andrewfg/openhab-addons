@@ -13,6 +13,7 @@
 package org.openhab.binding.shelly.internal.discovery;
 
 import static org.openhab.binding.shelly.internal.ShellyBindingConstants.BINDING_ID;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.KEY_GEN;
 import static org.openhab.binding.shelly.internal.ShellyDevices.SUPPORTED_THING_TYPES;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
 
@@ -164,7 +165,7 @@ public class ShellyMDNSDiscoveryParticipant implements MDNSDiscoveryParticipant 
                 cfg = new ShellyBindingRuntimeConfig(rawConfig, -1, networkAddressService);
             }
 
-            String gen = getString(service.getPropertyString("gen"));
+            String gen = getString(service.getPropertyString(KEY_GEN));
             boolean gen2 = "2".equals(gen) || "3".equals(gen) || "4".equals(gen)
                     || ShellyDeviceProfile.isGeneration2(serviceName);
             result = ShellyBasicDiscoveryService.createResult(gen2, serviceName, address, cfg, httpClient, messages,

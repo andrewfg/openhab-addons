@@ -100,22 +100,22 @@ public class Shelly1CoIoTProtocol {
                 break;
             case "s": // CatchAll
                 switch (sen.desc.toLowerCase(Locale.ROOT)) {
-                    case "state": // Relay status +
-                    case "output":
+                    case CHANNEL_STATE: // Relay status +
+                    case CHANNEL_OUTPUT:
                         updatePower(profile, updates, rIndex, sen, s, sensorUpdates, lightModels);
                         break;
-                    case "input":
+                    case CHANNEL_INPUT:
                         handleInput(sen, s, rGroup, updates);
                         break;
                     case SHELLY_COLOR_BRIGHTNESS:
                         // already handled by state/output
                         break;
-                    case "overtemp": // ++
+                    case COIOT_OVERTEMP_LOWERCASE: // ++
                         if (s.value == 1) {
                             thingHandler.postEvent(ALARM_TYPE_OVERTEMP, true);
                         }
                         break;
-                    case "position":
+                    case CHANNEL_CONTROL_POSITION:
                         // work around: Roller reports 101% instead max 100
                         double pos = Math.max(SHELLY_MIN_ROLLER_POS, Math.min(s.value, SHELLY_MAX_ROLLER_POS));
                         updateChannel(updates, CHANNEL_GROUP_ROL_CONTROL, CHANNEL_ROL_CONTROL_CONTROL,
@@ -123,7 +123,7 @@ public class Shelly1CoIoTProtocol {
                         updateChannel(updates, CHANNEL_GROUP_ROL_CONTROL, CHANNEL_ROL_CONTROL_POS,
                                 toQuantityType(pos, Units.PERCENT));
                         break;
-                    case "flood":
+                    case CHANNEL_SENSOR_FLOOD:
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_FLOOD,
                                 OnOffType.from(s.value == 1));
                         break;
@@ -135,10 +135,10 @@ public class Shelly1CoIoTProtocol {
                                     EVENT_TYPE_VIBRATION);
                         }
                         break;
-                    case "luminositylevel": // +
+                    case COIOT_LUMINOSITYLEVEL: // +
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ILLUM, getStringType(s.valueStr));
                         break;
-                    case "charger": // Sense
+                    case CHANNEL_DEVST_CHARGER: // Sense
                         updateChannel(updates, CHANNEL_GROUP_DEV_STATUS, CHANNEL_DEVST_CHARGER,
                                 OnOffType.from(s.value == 1));
                         break;
@@ -148,7 +148,7 @@ public class Shelly1CoIoTProtocol {
                     case SHELLY_COLOR_BLUE:
                     case SHELLY_COLOR_WHITE:
                     case SHELLY_COLOR_GAIN:
-                    case "effect":
+                    case CHANNEL_COLOR_EFFECT:
                         if (!profile.inColor) {
                             break;
                         }
@@ -170,7 +170,7 @@ public class Shelly1CoIoTProtocol {
                                 case SHELLY_COLOR_GAIN:
                                     model.setGain((int) s.value);
                                     break;
-                                case "effect":
+                                case CHANNEL_COLOR_EFFECT:
                                     model.setEffect((int) s.value);
                                     break;
                             }
@@ -179,7 +179,7 @@ public class Shelly1CoIoTProtocol {
                                     sen.id);
                         }
                         break;
-                    case "sensorerror":
+                    case COIOT_SENSORERROR:
                         String sensorError = s.valueStr != null ? getString(s.valueStr) : "" + s.value;
                         updateChannel(updates, CHANNEL_GROUP_SENSOR, CHANNEL_SENSOR_ERROR, getStringType(sensorError));
                         break;
@@ -266,7 +266,7 @@ public class Shelly1CoIoTProtocol {
                 }
                 if (SHELLY_COLOR_BRIGHTNESS.equalsIgnoreCase(d.desc)) {
                     brightness = update.value;
-                } else if ("output".equalsIgnoreCase(d.desc) || "state".equalsIgnoreCase(d.desc)) {
+                } else if (CHANNEL_OUTPUT.equalsIgnoreCase(d.desc) || CHANNEL_STATE.equalsIgnoreCase(d.desc)) {
                     power = update.value;
                 }
             }
@@ -377,8 +377,10 @@ public class Shelly1CoIoTProtocol {
         int idx = 0;
         for (Map.Entry<String, CoIotDescrSen> se : sensorMap.entrySet()) {
             CoIotDescrSen sen = se.getValue();
-            if ("external_temperature".equalsIgnoreCase(sen.desc) || "external temperature c".equalsIgnoreCase(sen.desc)
-                    || ("extTemp".equalsIgnoreCase(sen.desc) && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
+            if (COIOT_EXTERNAL_TEMPERATURE.equalsIgnoreCase(sen.desc)
+                    || COIOT_EXTERNAL_TEMPERATURE_C.equalsIgnoreCase(sen.desc)
+                    || (COIOT_EXTTEMP.equalsIgnoreCase(sen.desc)
+                            && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
                 idx++; // iterate from temperature1..2..n
             }
             if (sen.id.equalsIgnoreCase(sensorId)) {

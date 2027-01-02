@@ -12,8 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.api;
 
-import static org.openhab.binding.shelly.internal.ShellyBindingConstants.SHELLY_API_TIMEOUT_MS;
-import static org.openhab.binding.shelly.internal.ShellyDevices.THING_TYPE_SHELLYUNKNOWN;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+import static org.openhab.binding.shelly.internal.ShellyDevices.*;
 import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.api2.Shelly2ApiJsonDTO.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.*;
@@ -160,7 +160,7 @@ public class ShellyHttpClient {
                 }
             }
         }
-        throw new ShellyApiException("API Timeout or inconsistent result"); // successful
+        throw new ShellyApiException(ERR_API_TIMEOUT_OR_INCONSISTENT_RESULT); // successful
     }
 
     public String httpPost(String uri, String data) throws ShellyApiException {
@@ -247,8 +247,8 @@ public class ShellyHttpClient {
                 throw new ShellyApiException(builder.build());
             }
 
-            if (response.isEmpty() || !response.startsWith("{") && !response.startsWith("[") && !url.contains("/debug/")
-                    && !url.contains("/sta_cache_reset")) {
+            if (response.isEmpty() || !response.startsWith("{") && !response.startsWith("[")
+                    && !url.contains(PATH_DEBUG) && !url.contains(PATH_STA_CACHE_RESET)) {
                 throw new ShellyApiException("Unexpected response: " + response);
             }
         } catch (ExecutionException | InterruptedException | TimeoutException | IllegalArgumentException e) {
@@ -301,7 +301,7 @@ public class ShellyHttpClient {
         response.algorithm = challenge.algorithm;
         String ha1 = sha256(response.username + ":" + response.realm + ":" + password);
         response.response = sha256(
-                ha1 + ":" + response.nonce + ":" + response.nc + ":" + response.cnonce + ":" + "auth" + ":" + ha2);
+                ha1 + ":" + response.nonce + ":" + response.nc + ":" + response.cnonce + ":" + AUTH_AUTH + ":" + ha2);
         return response;
     }
 

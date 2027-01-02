@@ -13,6 +13,7 @@
 package org.openhab.binding.shelly.internal.api;
 
 import static org.eclipse.jetty.http.HttpStatus.*;
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.*;
 
 import java.util.Locale;
@@ -89,7 +90,7 @@ public class ShellyApiResult {
      * Covers Gen1 rollers ("Not calibrated!") and Gen2 Pro Dimmers ("Output not calibrated!").
      */
     public boolean isNotCalibrated() {
-        return response.toLowerCase(Locale.ROOT).contains("not calibrated");
+        return response.toLowerCase(Locale.ROOT).contains(MARKER_NOT_CALIBRATED);
     }
 
     public boolean isHttpTooManyRequests() {

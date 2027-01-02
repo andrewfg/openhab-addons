@@ -109,7 +109,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public String getDebugLog(String id) throws ShellyApiException {
-        return callApi("/debug/" + id, String.class);
+        return callApi(PATH_DEBUG + id, String.class);
     }
 
     /**
@@ -214,7 +214,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public ShellyRollerStatus getRollerStatus(int rollerIndex) throws ShellyApiException {
-        String uri = SHELLY_URL_CONTROL_ROLLER + "/" + rollerIndex + "/pos";
+        String uri = SHELLY_URL_CONTROL_ROLLER + "/" + rollerIndex + PATH_POS;
         return callApi(uri, ShellyRollerStatus.class);
     }
 
@@ -276,28 +276,28 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public void setValveTemperature(int valveId, double value) throws ShellyApiException {
-        httpRequest("/thermostat/" + valveId + "?target_t_enabled=1&target_t=" + value);
+        httpRequest(PATH_THERMOSTAT + valveId + "?target_t_enabled=1&target_t=" + value);
     }
 
     @Override
     public void setValveMode(int valveId, boolean auto) throws ShellyApiException {
-        httpRequest("/settings/thermostat/" + valveId + "?schedule=" + (auto ? "1" : "0"));
+        httpRequest(PATH_SETTINGS_THERMOSTAT + valveId + "?schedule=" + (auto ? "1" : "0"));
     }
 
     @Override
     public void setValveProfile(int valveId, int value) throws ShellyApiException {
-        String uri = "/settings/thermostat/" + valveId + "?";
+        String uri = PATH_SETTINGS_THERMOSTAT + valveId + "?";
         httpRequest(uri + (value == 0 ? "schedule=0" : "schedule=1&schedule_profile=" + value));
     }
 
     @Override
     public void setValvePosition(int valveId, double value) throws ShellyApiException {
-        httpRequest("/thermostat/" + valveId + "?pos=" + value); // percentage to open the valve
+        httpRequest(PATH_THERMOSTAT + valveId + "?pos=" + value); // percentage to open the valve
     }
 
     @Override
     public void setValveBoostTime(int valveId, int value) throws ShellyApiException {
-        httpRequest("/settings/thermostat/" + valveId + "?boost_minutes=" + value);
+        httpRequest(PATH_SETTINGS_THERMOSTAT + valveId + "?boost_minutes=" + value);
     }
 
     @Override
@@ -306,7 +306,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
         if (thermostats != null) {
             ShellyThermnostat t = thermostats.get(0);
             int minutes = value != -1 ? value : getInteger(t.boostMinutes);
-            httpRequest("/thermostat/0?boost_minutes=" + minutes);
+            httpRequest(PATH_THERMOSTAT_QUERY_BOOST_MINUTES + minutes);
         }
     }
 
@@ -330,19 +330,20 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public ShellySettingsLogin getLoginSettings() throws ShellyApiException {
-        return callApi(SHELLY_URL_SETTINGS + "/login", ShellySettingsLogin.class);
+        return callApi(SHELLY_URL_SETTINGS + PATH_LOGIN, ShellySettingsLogin.class);
     }
 
     @Override
     public ShellySettingsLogin setLoginCredentials(String user, String password) throws ShellyApiException {
-        return callApi(SHELLY_URL_SETTINGS + "/login?enabled=yes&username=" + urlEncode(user) + "&password="
-                + urlEncode(password), ShellySettingsLogin.class);
+        return callApi(
+                SHELLY_URL_SETTINGS + PATH_LOGIN_QUERY_USERNAME + urlEncode(user) + "&password=" + urlEncode(password),
+                ShellySettingsLogin.class);
     }
 
     @Override
     public String getCoIoTDescription() throws ShellyApiException {
         try {
-            return callApi("/cit/d", String.class);
+            return callApi(PATH_CIT_D, String.class);
         } catch (ShellyApiException e) {
             if (e.getApiResult().isNotFound()) {
                 return ""; // only supported by FW 1.10+
@@ -368,7 +369,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public ShellyOtaCheckResult checkForUpdate() throws ShellyApiException {
-        return callApi("/ota/check", ShellyOtaCheckResult.class); // nw FW 1.10+: trigger update check
+        return callApi(PATH_OTA_CHECK, ShellyOtaCheckResult.class); // nw FW 1.10+: trigger update check
     }
 
     @Override
@@ -399,17 +400,17 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public String resetStaCache() throws ShellyApiException { // FW 1.10+: Reset cached STA/AP list and to a rescan
-        return callApi("/sta_cache_reset", String.class);
+        return callApi(PATH_STA_CACHE_RESET, String.class);
     }
 
     @Override
     public ShellySettingsUpdate firmwareUpdate(String uri) throws ShellyApiException {
-        return callApi("/ota?" + uri, ShellySettingsUpdate.class);
+        return callApi(PATH_OTA_QUERY + uri, ShellySettingsUpdate.class);
     }
 
     @Override
     public String setCloud(boolean enabled) throws ShellyApiException {
-        return callApi("/settings/cloud/?enabled=" + (enabled ? "1" : "0"), String.class);
+        return callApi(PATH_SETTINGS_CLOUD_QUERY_ENABLED + (enabled ? "1" : "0"), String.class);
     }
 
     /**
@@ -519,7 +520,7 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public void loraSendData(int id, String data) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     /**
@@ -558,17 +559,17 @@ public class Shelly1HttpApi extends ShellyHttpClient implements ShellyApiInterfa
 
     @Override
     public void muteSmokeAlarm(int id) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     @Override
     public void setPresenceSensor(boolean enable) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     @Override
     public void setFloodConfig(int id, @Nullable String alarmMode, int reportHoldoff) throws ShellyApiException {
-        throw new ShellyApiException("Request not supported");
+        throw new ShellyApiException(ERR_REQUEST_NOT_SUPPORTED);
     }
 
     /**

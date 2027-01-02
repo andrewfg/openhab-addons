@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.handler;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -49,22 +51,22 @@ public class ShellyDeviceStats {
 
     public Map<String, String> asProperties() {
         Map<String, String> prop = new HashMap<>();
-        prop.put("lastUptime", String.valueOf(lastUptime));
-        prop.put("deviceRestarts", String.valueOf(restarts));
-        prop.put("timeoutErrors", String.valueOf(timeoutErrors));
-        prop.put("timeoutsRecovered", String.valueOf(timeoutsRecovered));
-        prop.put("remainingWatchdog", String.valueOf(remainingWatchdog));
-        prop.put("alarmCount", String.valueOf(alarms));
+        prop.put(KEY_LASTUPTIME, String.valueOf(lastUptime));
+        prop.put(KEY_DEVICERESTARTS, String.valueOf(restarts));
+        prop.put(CHANNEL_DIAG_TIMEOUTERRORS, String.valueOf(timeoutErrors));
+        prop.put(KEY_TIMEOUTSRECOVERED, String.valueOf(timeoutsRecovered));
+        prop.put(KEY_REMAININGWATCHDOG, String.valueOf(remainingWatchdog));
+        prop.put(KEY_ALARMCOUNT, String.valueOf(alarms));
         ShellyDeviceAlarm alarm = lastAlarm.get();
         if (alarm != null) {
-            prop.put("lastAlarm", alarm.message);
+            prop.put(CHANNEL_DIAG_LASTALARM, alarm.message);
             prop.put("lastAlarmTs", ShellyUtils.convertTimestamp(alarm.timeStamp));
         }
-        prop.put("protocolMessages", String.valueOf(protocolMessages));
-        prop.put("protocolErrors", String.valueOf(protocolErrors));
-        prop.put("wifiRssi", String.valueOf(wifiRssi));
+        prop.put(KEY_PROTOCOLMESSAGES, String.valueOf(protocolMessages));
+        prop.put(CHANNEL_DIAG_PROTOCOLERRORS, String.valueOf(protocolErrors));
+        prop.put(KEY_WIFIRSSI, String.valueOf(wifiRssi));
         int maxTemp = maxInternalTemp.get();
-        prop.put("maxInternalTemp", maxTemp != MAX_INTERNAL_TEMP_UNSET ? String.valueOf(maxTemp) : "n/a");
+        prop.put(CHANNEL_DIAG_MAXITEMP, maxTemp != MAX_INTERNAL_TEMP_UNSET ? String.valueOf(maxTemp) : PATH_N_A);
         return prop;
     }
 }

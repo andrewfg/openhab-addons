@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.provider;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import java.util.Locale;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
@@ -46,7 +48,7 @@ public class ShellyTranslationProvider {
     }
 
     public String get(String key, @Nullable Object... arguments) {
-        return getText(key.contains("@text/") || key.contains(".shelly.") ? key : "message." + key, arguments);
+        return getText(key.contains(I18N_PREFIX) || key.contains(".shelly.") ? key : "message." + key, arguments);
     }
 
     public String getText(String key, @Nullable Object... arguments) {

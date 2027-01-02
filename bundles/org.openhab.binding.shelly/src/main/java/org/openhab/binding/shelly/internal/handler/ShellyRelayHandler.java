@@ -184,7 +184,7 @@ public class ShellyRelayHandler extends ShellyBaseHandler {
             }
             logger.debug("{}: Increase/Decrease brightness from {} to {}", thingName, light.brightness, value);
         }
-        validateRange("brightness", value, 0, 100);
+        validateRange(CHANNEL_BRIGHTNESS, value, 0, 100);
 
         // Switch light off on brightness = 0
         if (value == 0) {
@@ -297,14 +297,14 @@ public class ShellyRelayHandler extends ShellyBaseHandler {
                 position = decimalCommand.intValue();
             } else {
                 throw new IllegalArgumentException(
-                        "Invalid value type for roller control/position" + command.getClass().toString());
+                        MSG_INVALID_VALUE_TYPE_FOR_ROLLER_CONTROL_SLASH_POSI + command.getClass().toString());
             }
 
             // take position from RollerShutter control and map to Shelly positon
             // OH: 0=closed, 100=open; Shelly 0=open, 100=closed)
             // take position 1:1 from position channel
             position = isControl ? SHELLY_MAX_ROLLER_POS - position : position;
-            validateRange("roller position", position, SHELLY_MIN_ROLLER_POS, SHELLY_MAX_ROLLER_POS);
+            validateRange(ERR_ROLLER_POSITION, position, SHELLY_MIN_ROLLER_POS, SHELLY_MAX_ROLLER_POS);
 
             if (logger.isDebugEnabled()) {
                 logger.debug("{}: Changing roller position to {}", thingName, position);

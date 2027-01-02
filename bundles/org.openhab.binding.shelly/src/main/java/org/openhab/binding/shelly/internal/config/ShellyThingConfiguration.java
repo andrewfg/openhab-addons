@@ -12,6 +12,8 @@
  */
 package org.openhab.binding.shelly.internal.config;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
+
 import org.eclipse.jdt.annotation.NonNullByDefault;
 
 /**
@@ -130,11 +132,11 @@ public class ShellyThingConfiguration {
 
     @Override
     public String toString() {
-        return "Device address=" + deviceAddress + ", HTTP user/password=" + userId + "/"
+        return "Device address=" + deviceAddress + MSG_COMMA_HTTP_USER_SLASH_PASSWORD_EQ + userId + "/"
                 + (password.isEmpty() ? "<none>" : "***") + ", update interval=" + updateInterval + "\n"
-                + "Events: Button: " + eventsButton + ", Switch (on/off): " + eventsSwitch + ", Push: " + eventsPush
-                + ", Roller: " + eventsRoller + "Sensor: " + eventsSensorReport + ", CoIoT: " + eventsCoIoT + "\n"
-                + "Blu Gateway=" + enableBluGateway + ", Range Extender: " + enableRangeExtender + "\n" + "Altitude="
-                + altitude;
+                + "Events: Button: " + eventsButton + MSG_COMMA_SWITCH_LPAREN_ON_SLASH_OFF_RPAREN_COLON + eventsSwitch
+                + ", Push: " + eventsPush + ", Roller: " + eventsRoller + "Sensor: " + eventsSensorReport + ", CoIoT: "
+                + eventsCoIoT + "\n" + "Blu Gateway=" + enableBluGateway + ", Range Extender: " + enableRangeExtender
+                + "\n" + "Altitude=" + altitude;
     }
 }

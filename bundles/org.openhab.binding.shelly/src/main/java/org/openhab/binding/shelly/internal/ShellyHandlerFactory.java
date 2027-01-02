@@ -92,7 +92,7 @@ public class ShellyHandlerFactory extends BaseThingHandlerFactory {
         this.thingTable = thingTable;
         this.locationProvider = locationProvider;
         this.stateDescriptionProvider = stateDescriptionProvider;
-        WebSocketClient client = Shelly2RpcSocket.createWebSocketClient(webSocketFactory, "shelly2api");
+        WebSocketClient client = Shelly2RpcSocket.createWebSocketClient(webSocketFactory, ALIAS_SHELLY2API);
         this.webSocketClient = client;
         try {
             client.start();

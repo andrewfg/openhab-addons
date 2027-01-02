@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
 
@@ -84,15 +85,15 @@ public class ShellyManagerServlet extends HttpServlet {
         }
 
         String path = getString(request.getRequestURI()).toLowerCase(Locale.ROOT);
-        response.setHeader("Cache-Control", "no-store");
-        response.setHeader("X-Frame-Options", "SAMEORIGIN");
+        response.setHeader(HTTP_CACHE_CONTROL, HTTP_NO_STORE);
+        response.setHeader(HTTP_X_FRAME_OPTIONS, HTTP_SAMEORIGIN);
         if (ShellyManagerAuth.LOGIN_URI.equals(path)) {
             auth.handleLogin(request, response);
             return;
         }
 
-        boolean get = "GET".equals(request.getMethod());
-        boolean post = "POST".equals(request.getMethod());
+        boolean get = HTTP_GET.equals(request.getMethod());
+        boolean post = HTTP_POST.equals(request.getMethod());
         if (!get && !post) {
             response.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
             return;
@@ -139,7 +140,7 @@ public class ShellyManagerServlet extends HttpServlet {
             ShellyMgrResponse output = manager.generateContent(path, parameters);
             response.setStatus(output.code);
             response.setContentType(output.mimeType);
-            if ("text/html".equals(output.mimeType)) {
+            if (MEDIA_TEXT_HTML.equals(output.mimeType)) {
                 // Make sure it's UTF-8 encoded
                 response.setCharacterEncoding(UTF_8);
                 print = response.getWriter();
@@ -155,7 +156,7 @@ public class ShellyManagerServlet extends HttpServlet {
             }
         } catch (ShellyApiException | RuntimeException e) {
             logger.debug("{}: Request failed for {} ({})", className, path, e.getClass().getSimpleName());
-            response.setContentType("text/html");
+            response.setContentType(MEDIA_TEXT_HTML);
             print = response.getWriter();
             print.write("Shelly Manager could not complete the request."
                     + "<p/><a href=\"/shelly/manager\">Return to Overview</a>");

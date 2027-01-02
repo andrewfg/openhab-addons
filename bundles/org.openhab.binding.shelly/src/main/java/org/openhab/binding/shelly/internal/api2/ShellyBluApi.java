@@ -91,7 +91,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
     private long lastTimeStampPacket = 0;
     private static final int PACKET_TIMESTAMP_TRESHOLD = 10;
     private static final String[] COMPASS_POINTS = { "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW",
-            "WSW", "W", "WNW", "NW", "NNW" };
+            KEY_WSW, "W", KEY_WNW, KEY_NW, KEY_NNW };
     private @Nullable Integer warnedDataVersion;
     private boolean warnedDataVersionSet;
     private final LocationProvider locationProvider;
@@ -137,7 +137,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
         ShellySettingsDevice info = new ShellySettingsDevice();
         info.hostname = config.getRealm();
         info.fw = "";
-        info.type = "BLU";
+        info.type = DEVICE_TYPE_BLU;
         info.mac = config.getBdAddr() instanceof String bdAddr ? bdAddr : "";
         info.auth = false;
         info.gen = 2;
@@ -183,7 +183,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
     @Override
     public ShellySettingsStatus getStatus() throws ShellyApiException {
         if (!connected) {
-            throw new ShellyApiException("offline.status-error-blu-not-connected");
+            throw new ShellyApiException(MSG_OFFLINE_STATUS_ERROR_BLU_NOT_CONNECTED);
         }
         return deviceStatus;
     }
@@ -191,7 +191,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
     @Override
     public ShellyStatusSensor getSensorStatus() throws ShellyApiException {
         if (!connected) {
-            throw new ShellyApiException("offline.status-error-blu-sensor-unavailable");
+            throw new ShellyApiException(MSG_OFFLINE_STATUS_ERROR_BLU_SENSOR_UNAVAILABLE);
         }
         return sensorData;
     }
@@ -323,7 +323,7 @@ public class ShellyBluApi extends Shelly2ApiRpc {
                         Shelly2NotifyBluEventDimmer dimmer = blu.dimmer;
                         if (dimmer != null) {
                             if (dimmer.direction != null) {
-                                sensorData.direction = dimmer.direction == 1 ? "up" : "down";
+                                sensorData.direction = dimmer.direction == 1 ? KEY_UP : KEY_DOWN;
                             }
                             if (dimmer.steps != null && dimmer.steps != 0) {
                                 sensorData.steps = getInteger(dimmer.steps); // 0-based

@@ -127,7 +127,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
 
             InetAddress deviceAddr = config.getDeviceIpAddress();
             if (deviceAddr == null) {
-                throw new ShellyApiException("Unknown/invalid host: " + config.getDeviceHostAddress());
+                throw new ShellyApiException(ERR_UNKNOWN_INVALID_HOST + config.getDeviceHostAddress());
             }
 
             logger.debug("{}: Starting CoAP Listener", thingName);
@@ -146,13 +146,13 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
             }
             if ((endpoint == null) || !endpoint.isStarted()) {
                 logger.warn("{}: Unable to initialize CoAP access (network error)", thingName);
-                throw new ShellyApiException("Network initialization failed");
+                throw new ShellyApiException(COIOT_NETWORK_INITIALIZATION_FAILED);
             }
 
             discover();
         } catch (SocketException e) {
             logger.warn("{}: Unable to initialize CoAP access (socket exception) - {}", thingName, e.getMessage());
-            throw new ShellyApiException("Network error", e);
+            throw new ShellyApiException(COIOT_NETWORK_ERROR, e);
         } catch (UnknownHostException e) {
             logger.info("{}: CoAP Exception (Unknown Host)", thingName, e);
             throw new ShellyApiException("Unknown Host: " + config.getDeviceHostAddress(), e);
@@ -295,7 +295,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
         // The device changes the serial on every update, receiving a message with the same serial is a
         // duplicate, excep for battery devices! Those reset the serial every time when they wake-up
         if ((serial == lastSerial) && payload.equals(lastPayload) && (!profile.hasBattery
-                || "ext_power".equalsIgnoreCase(coiot.getLastWakeup()) || ((serial & 0xFF) != 0))) {
+                || COIOT_EXT_POWER.equalsIgnoreCase(coiot.getLastWakeup()) || ((serial & 0xFF) != 0))) {
             logger.debug("{}: Serial {} was already processed, ignore update", thingName, serial);
             return;
         }
@@ -587,7 +587,7 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
             return false;
         }
         String sensorDesc = sen.desc.toLowerCase(Locale.ROOT);
-        if (!"state".equals(sensorDesc) && !"output".equals(sensorDesc)) {
+        if (!CHANNEL_STATE.equals(sensorDesc) && !CHANNEL_OUTPUT.equals(sensorDesc)) {
             return false;
         }
         CoIotDescrBlk blk = blkMap.get(sen.links);
@@ -736,6 +736,6 @@ public class Shelly1CoapHandler implements Shelly1CoapListener {
     }
 
     private static String completeUrl(InetAddress ipAddress, int port, String uri) {
-        return "coap://" + ipAddress.getHostAddress() + ":" + port + uri;
+        return URL_COAP + ipAddress.getHostAddress() + ":" + port + uri;
     }
 }

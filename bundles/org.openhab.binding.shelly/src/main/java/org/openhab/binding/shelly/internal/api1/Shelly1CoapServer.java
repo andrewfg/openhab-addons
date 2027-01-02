@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.api1;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.api1.Shelly1CoapJSonDTO.COIOT_PORT;
 
 import java.net.InetAddress;
@@ -61,7 +62,7 @@ public class Shelly1CoapServer {
 
         public ShellyStatusListener(String uri, Shelly1CoapServer listener) {
             super(uri, true);
-            getAttributes().setTitle("ShellyCoapListener");
+            getAttributes().setTitle(NAME_SHELLYCOAPLISTENER);
             this.listener = listener;
         }
 
@@ -94,7 +95,7 @@ public class Shelly1CoapServer {
             statusEndpoint = new CoapEndpoint.Builder().setConfiguration(nc).setConnector(statusConnector).build();
             server = new CoapServer(Configuration.getStandard(), port);
             server.addEndpoint(statusEndpoint);
-            CoapResource cit = new ShellyStatusListener("cit", this);
+            CoapResource cit = new ShellyStatusListener(KEY_CIT, this);
             CoapResource s = new ShellyStatusListener("s", this);
             cit.add(s);
             server.add(cit);

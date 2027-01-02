@@ -12,6 +12,7 @@
  */
 package org.openhab.binding.shelly.internal.manager;
 
+import static org.openhab.binding.shelly.internal.ShellyBindingConstants.*;
 import static org.openhab.binding.shelly.internal.manager.ShellyManagerConstants.*;
 import static org.openhab.binding.shelly.internal.util.ShellyUtils.getString;
 
@@ -115,6 +116,6 @@ public class ShellyManager {
                 return p.generateContent(path, parameters);
             }
         }
-        return new ShellyMgrResponse("Invalid URL or syntax", HttpStatus.BAD_REQUEST_400);
+        return new ShellyMgrResponse(LABEL_INVALID_URL_OR_SYNTAX, HttpStatus.BAD_REQUEST_400);
     }
 }

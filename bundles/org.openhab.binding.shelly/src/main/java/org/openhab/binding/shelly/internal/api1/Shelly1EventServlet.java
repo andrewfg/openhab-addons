@@ -87,12 +87,12 @@ public class Shelly1EventServlet extends HttpServlet {
             Map<String, String[]> parameters = request.getParameterMap();
             logger.debug("Shelly1EventServlet: {} Request from {}:{}{}?{}", request.getProtocol(), ipAddress,
                     request.getRemotePort(), path, parameters.toString());
-            if (!path.startsWith(SHELLY1_CALLBACK_URI) || !path.contains("/event/shelly")) {
+            if (!path.startsWith(SHELLY1_CALLBACK_URI) || !path.contains(PATH_EVENT_SHELLY)) {
                 logger.warn("Shelly1EventServlet received unknown request: path = {}", path);
                 return;
             }
 
-            deviceName = substringBetween(path, "/event/", "/").toLowerCase(Locale.ROOT);
+            deviceName = substringBetween(path, PATH_EVENT, "/").toLowerCase(Locale.ROOT);
             if (path.contains("/" + EVENT_TYPE_RELAY + "/") || path.contains("/" + EVENT_TYPE_ROLLER + "/")
                     || path.contains("/" + EVENT_TYPE_LIGHT + "/")) {
                 index = substringAfterLast(path, "/").toLowerCase(Locale.ROOT);

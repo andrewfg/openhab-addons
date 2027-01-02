@@ -32,6 +32,7 @@ import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.eclipse.jdt.annotation.Nullable;
 import org.openhab.binding.shelly.internal.api.ShellyApiLightUtil.ShellyLightApiComponent;
 import org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.ShellyInputState;
+import org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.ShellySensorSleepMode;
 import org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.ShellySettingsDevice;
 import org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.ShellySettingsDimmer;
 import org.openhab.binding.shelly.internal.api1.Shelly1ApiJsonDTO.ShellySettingsGlobal;
@@ -167,11 +168,11 @@ public class ShellyDeviceProfile {
         if (json.contains("\"ext_temperature\":{\"0\":[{") || json.contains("\"ext_temperature\":{\"1\":[{")
                 || json.contains("\"ext_temperature\":{\"2\":[{")) {
             // Shelly UNI uses ext_temperature array, reformat to avoid GSON exception
-            json = json.replace("ext_temperature", "ext_temperature_array");
+            json = json.replace(COIOT_EXT_TEMPERATURE, COIOT_EXT_TEMPERATURE_ARRAY);
         }
         if (json.contains("\"ext_humidity\":{\"0\":[{")) {
             // Shelly UNI uses ext_humidity array, reformat to avoid GSON exception
-            json = json.replace("ext_humidity", "ext_humidity_array");
+            json = json.replace(COIOT_EXT_HUMIDITY, COIOT_EXT_HUMIDITY_ARRAY);
         }
         settingsJson = json;
         settings = fromJson(gson, json, ShellySettingsGlobal.class);
@@ -714,8 +715,8 @@ public class ShellyDeviceProfile {
             // fix version e.g.
             // 20210319-122304/v.1.10-Dimmer1-gfd4cc10 (with v.1. instead of v1.)
             // 20220809-125346/v1.12-g99f7e0b (.0 in 1.12.0 missing)
-            String vers = version.replace("/v.1.10-", "/v1.10.0-") //
-                    .replace("/v1.12-", "/v1.12.0");
+            String vers = version.replace(V_1_10_, V1_10_0_) //
+                    .replace(V1_12_, V1_12_0);
 
             // Extract version from string, e.g. 20210226-091047/v1.10.0-rc2-89-g623b41ec0-master
             Matcher matcher = version.startsWith("v") ? GEN1_VERSION_PATTERN.matcher(vers)
@@ -744,7 +745,7 @@ public class ShellyDeviceProfile {
     }
 
     public static boolean isGeneration2(String serviceName) {
-        return (serviceName.startsWith("shelly") && (serviceName.contains("g3") || serviceName.contains("g4")))
+        return (serviceName.startsWith(BINDING_ID) && (serviceName.contains(GEN_G3) || serviceName.contains(GEN_G4)))
                 || isGeneration2(ShellyThingCreator.getThingTypeUID(serviceName));
     }
 
