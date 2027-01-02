@@ -68,7 +68,7 @@ public class ShellyApiConfiguration {
         private final String eventCallback;
 
         public ShellyApiUrls(String localIp, String localPort, String deviceIp) {
-            deviceApi = URL_SCHEME_HTTP + deviceIp;
+            deviceApi = URL_HTTP + deviceIp;
             if (localIp.isBlank()) {
                 websocketCallback = "";
                 eventCallback = "";

@@ -931,8 +931,8 @@ public class ShellyBindingConstants {
     public static final String URL_HTTP = "http://";
     public static final String URL_HTTPS = "https://";
     public static final String URL_WS = "ws://";
-    public static final String URL_SCHEME_HTTP = "http";
-    public static final String URL_SCHEME_HTTPS = "https";
+    public static final String URL_PREFIX_HTTP = "http";
+    public static final String URL_PREFIX_HTTPS = "https";
 
     public static final String VALUE_CONNECTED = "connected";
     public static final String VALUE_DISABLED = "disabled";

@@ -433,7 +433,7 @@ public class ShellyManagerPage {
     }
 
     private static boolean isApprovedFirmwareDownload(URI uri) {
-        return URL_SCHEME_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
+        return URL_PREFIX_HTTPS.equalsIgnoreCase(uri.getScheme()) && uri.getRawUserInfo() == null
                 && (uri.getPort() == -1 || uri.getPort() == 443)
                 && FIRMWARE_DOWNLOAD_HOSTS.contains(getString(uri.getHost()).toLowerCase(Locale.ROOT));
     }
@@ -446,7 +446,7 @@ public class ShellyManagerPage {
             }
 
             // The official catalog still publishes legacy HTTP links mirrored by the HTTPS repository.
-            if (URL_SCHEME_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
+            if (URL_PREFIX_HTTP.equalsIgnoreCase(uri.getScheme()) && uri.getPort() == -1 && uri.getRawUserInfo() == null
                     && uri.getRawQuery() == null && uri.getRawFragment() == null) {
                 String host = getString(uri.getHost()).toLowerCase(Locale.ROOT);
                 String path = getString(uri.getRawPath());
