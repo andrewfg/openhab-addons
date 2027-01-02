@@ -145,7 +145,8 @@ public class ShellyManagerOtaPage extends ShellyManagerPage {
 
             if (VALUE_YES.equalsIgnoreCase(update)) {
                 // do the update
-                th.setThingOfflineAndDisconnect(ThingStatusDetail.FIRMWARE_UPDATING, MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
+                th.setThingOfflineAndDisconnect(ThingStatusDetail.FIRMWARE_UPDATING,
+                        MSG_OFFLINE_STATUS_ERROR_FWUPGRADE);
                 html += loadHTML(FWUPDATE2_HTML, properties);
 
                 new Thread(() -> { // schedule asynchronous reboot

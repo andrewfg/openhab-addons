@@ -377,7 +377,8 @@ public class Shelly1CoIoTProtocol {
         int idx = 0;
         for (Map.Entry<String, CoIotDescrSen> se : sensorMap.entrySet()) {
             CoIotDescrSen sen = se.getValue();
-            if (COIOT_EXTERNAL_TEMPERATURE.equalsIgnoreCase(sen.desc) || COIOT_EXTERNAL_TEMPERATURE_C.equalsIgnoreCase(sen.desc)
+            if (COIOT_EXTERNAL_TEMPERATURE.equalsIgnoreCase(sen.desc)
+                    || COIOT_EXTERNAL_TEMPERATURE_C.equalsIgnoreCase(sen.desc)
                     || ("extTemp".equalsIgnoreCase(sen.desc) && !sen.unit.equalsIgnoreCase(SHELLY_TEMP_FAHRENHEIT))) {
                 idx++; // iterate from temperature1..2..n
             }
