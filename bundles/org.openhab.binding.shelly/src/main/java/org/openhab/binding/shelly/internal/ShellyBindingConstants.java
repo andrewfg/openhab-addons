@@ -602,10 +602,8 @@ public class ShellyBindingConstants {
     public static final String CHANNEL_TYPE_TIMERAUTOOFF = "timerAutoOff";
     public static final String CHANNEL_TYPE_TIMERAUTOON = "timerAutoOn";
     public static final String CHANNEL_TYPE_WHITEBRIGHTNESS = "whiteBrightness";
-    public static final String CHARSET_UTF_8 = "UTF-8";
     public static final String COIOT_ALARM_STATE = "alarm state";
     public static final String COIOT_BRIGHTNESS = "Brightness";
-    public static final String COIOT_COLORTEMP = "colorTemp";
     public static final String COIOT_COLORTEMPERATURE = "colortemperature";
     public static final String COIOT_CONCENTRATION = "concentration";
     public static final String COIOT_ENERGY_COUNTER = "energy counter";
@@ -670,7 +668,6 @@ public class ShellyBindingConstants {
     public static final String I18N_OFFLINE_STATUS_ERROR_UNEXPECTED_ERROR = "offline.status-error-unexpected-error";
     public static final String I18N_OFFLINE_STATUS_ERROR_WATCHDOG = "offline.status-error-watchdog";
     public static final String KEY_ALARMCOUNT = "alarmCount";
-    public static final String KEY_AUDIO = "AUDIO";
     public static final String KEY_BLUETOOTH = "Bluetooth";
     public static final String KEY_BRIGHTNESSADVANCED = "brightnessAdvanced";
     public static final String KEY_BYE = "Bye";
@@ -680,15 +677,11 @@ public class ShellyBindingConstants {
     public static final String KEY_COIOT_DISABLED = "COIOT_DISABLED";
     public static final String KEY_DENY = "DENY";
     public static final String KEY_DEVICERESTARTS = "deviceRestarts";
-    public static final String KEY_DISABLE = "Disable";
-    public static final String KEY_DISCONNECTED = "disconnected";
     public static final String KEY_DOWN = "down";
     public static final String KEY_DOWNLOAD = "download";
-    public static final String KEY_ENABLE = "Enable";
     public static final String KEY_ERROR = "error";
     public static final String KEY_GEN = "gen";
     public static final String KEY_IMGWIFI = "imgWiFi";
-    public static final String KEY_INSTALLED = "installed";
     public static final String KEY_LASTUPTIME = "lastUptime";
     public static final String KEY_LOG = "log";
     public static final String KEY_LOG1 = "log1";
@@ -702,7 +695,6 @@ public class ShellyBindingConstants {
     public static final String KEY_POWERADVANCED = "powerAdvanced";
     public static final String KEY_PRODUCTION_TEST = "production_test";
     public static final String KEY_PROTOCOLMESSAGES = "protocolMessages";
-    public static final String KEY_RADIO = "RADIO";
     public static final String KEY_READ = "read";
     public static final String KEY_REMAININGWATCHDOG = "remainingWatchdog";
     public static final String KEY_SHORT_LONG_PRESSED = "SHORT_LONG_PRESSED";
@@ -715,7 +707,6 @@ public class ShellyBindingConstants {
     public static final String KEY_TIMEOUT = "timeout";
     public static final String KEY_TIMEOUTSRECOVERED = "timeoutsRecovered";
     public static final String KEY_TRIPLE_PRESSED = "TRIPLE_PRESSED";
-    public static final String KEY_UN = "un";
     public static final String KEY_UP = "up";
     public static final String KEY_USB = "USB";
     public static final String KEY_WIFIRSSI = "wifiRssi";
@@ -761,7 +752,6 @@ public class ShellyBindingConstants {
     public static final String LABEL_SHA_256_IS_UNAVAILABLE = "SHA-256 is unavailable";
     public static final String LABEL_THING_STATUS = "Thing Status";
     public static final String LABEL_WEAK_WIFI_SIGNAL = "Weak WiFi Signal";
-    public static final String LANG_EN = "en";
     public static final String MODEL_PLUGMG3 = "plugmg3";
     public static final String MODEL_PLUGPM = "plugpm";
     public static final String MODEL_PLUGSG3 = "plugsg3";
@@ -989,15 +979,12 @@ public class ShellyBindingConstants {
     public static final String MSG_SCRIPT_CREATE_RETURNED_NO_SCRIPT_ID = "Script.Create returned no script id";
     public static final String MSG_SOCKET_CLOSED = "Socket closed";
     public static final String MSG_STATUS_CONFIG_PENDING = "status.config_pending";
-    public static final String MSG_S_WERE = "s were";
     public static final String MSG_THING_DISPOSED = "Thing disposed";
     public static final String MSG_THING_NOT_ACTIVE = "Thing not active";
     public static final String MSG_UNABLE_TO_CREATE_JSON_OBJECT = "Unable to create JSON object";
     public static final String MSG_UNABLE_TO_CREATE_OBJECT_OF_TYPE = "Unable to create object of type";
     public static final String MSG_UPDATE_FOR_INVALID_ROLLER_INDEX = "Update for invalid roller index";
     public static final String MSG_UPDATE_INITIATED = "Update initiated";
-    public static final String MSG_VERSIONCHECK_TOOOLD = "versioncheck.tooold";
-    public static final String MSG_VERSIONCHECK_UPDATE = "versioncheck.update";
     public static final String MSG_VERSIONSTRING_IS_NULL = "versionString is null";
     public static final String MSG_WEBSOCKET_CONNECTION_CLOSED_ABNORMALLY = "WebSocket connection closed abnormally";
     public static final String MSG_WEBSOCKET_ERROR = "WebSocket error";
