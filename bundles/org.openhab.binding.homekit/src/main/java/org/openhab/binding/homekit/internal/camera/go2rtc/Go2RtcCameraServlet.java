@@ -56,8 +56,9 @@ import jakarta.ws.rs.core.SecurityContext;
  * therefore never contacts go2rtc directly, so its certificate and scheme do not matter to the browser.
  *
  * @author Andrew Fiddian-Green - Initial contribution
- * @author Andrew Fiddian-Green - Mobile viewer controls, start muted and stop when hidden
  */
+@NonNullByDefault
+@Component(immediate = true, service = { Servlet.class, Go2RtcCameraServlet.class }, property = {
         HttpWhiteboardConstants.HTTP_WHITEBOARD_SERVLET_PATTERN + "=" + Go2RtcCameraServlet.PATH + "/*",
         HttpWhiteboardConstants.HTTP_WHITEBOARD_SERVLET_NAME + "=homekit-camera",
         // The Main UI context also owns "/". Without this select the UI servlet handles a camera path the default
